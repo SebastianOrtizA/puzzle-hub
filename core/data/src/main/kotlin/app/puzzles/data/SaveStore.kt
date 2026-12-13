@@ -5,7 +5,6 @@ import app.puzzles.core.engine.game.History
 import app.puzzles.core.engine.game.LoadResult
 import app.puzzles.core.engine.game.SaveCodec
 import java.io.File
-import java.io.FileOutputStream
 
 /**
  * One JSON save file per game under [root]`/saves/<gameId>.json`. Writes are atomic (temp file, fsync,
@@ -19,18 +18,7 @@ class SaveStore(root: File) {
     private fun fileFor(gameId: String) = File(dir, "$gameId.json")
 
     fun <S : Any, A : Any> save(engine: GameEngine<S, A, *>, history: History<S, A>) {
-        dir.mkdirs()
-        val target = fileFor(engine.id.value)
-        val tmp = File(dir, "${engine.id.value}.json.tmp")
-        FileOutputStream(tmp).use { out ->
-            out.write(SaveCodec.encode(engine, history).toByteArray(Charsets.UTF_8))
-            out.fd.sync()
-        }
-        if (!tmp.renameTo(target)) {
-            // Some filesystems refuse to rename over an existing file.
-            target.delete()
-            check(tmp.renameTo(target)) { "cannot replace ${target.name}" }
-        }
+        writeAtomically(fileFor(engine.id.value), SaveCodec.encode(engine, history))
     }
 
     /** Null when there is no save or it was broken (and quarantined). */
