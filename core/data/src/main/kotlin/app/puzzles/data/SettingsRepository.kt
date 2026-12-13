@@ -1,0 +1,48 @@
+package app.puzzles.data
+
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.stringPreferencesKey
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
+
+enum class ThemeMode { SYSTEM, LIGHT, DARK }
+
+/** User settings. Defaults apply until the user changes something: haptics on, sounds off (see docs/design.md). */
+data class Settings(
+    val theme: ThemeMode = ThemeMode.SYSTEM,
+    val haptics: Boolean = true,
+    val sounds: Boolean = false,
+)
+
+/** Settings over a Preferences [DataStore]. The store is created by the app (one instance per file). */
+class SettingsRepository(private val store: DataStore<Preferences>) {
+    val settings: Flow<Settings> = store.data.map { p ->
+        Settings(
+            theme = p[THEME]?.let { name -> ThemeMode.entries.firstOrNull { it.name == name } } ?: ThemeMode.SYSTEM,
+            haptics = p[HAPTICS] ?: true,
+            sounds = p[SOUNDS] ?: false,
+        )
+    }
+
+    suspend fun setTheme(mode: ThemeMode) {
+        store.edit { it[THEME] = mode.name }
+    }
+
+    suspend fun setHaptics(enabled: Boolean) {
+        store.edit { it[HAPTICS] = enabled }
+    }
+
+    suspend fun setSounds(enabled: Boolean) {
+        store.edit { it[SOUNDS] = enabled }
+    }
+
+    // Key names are part of the stored format: never rename.
+    private companion object {
+        val THEME = stringPreferencesKey("theme")
+        val HAPTICS = booleanPreferencesKey("haptics")
+        val SOUNDS = booleanPreferencesKey("sounds")
+    }
+}

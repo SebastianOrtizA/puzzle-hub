@@ -20,6 +20,7 @@ kotlin {
 dependencies {
     api(project(":core:engine"))
     implementation(libs.kotlinx.coroutines.core)
+    implementation(libs.androidx.datastore.preferences)
     testImplementation(kotlin("test-junit"))
     testImplementation(libs.junit)
 }
