@@ -23,8 +23,11 @@ jobs:
       - name: Build Direct release
         run: ./gradlew assembleDirectRelease
 
+      - name: Guard - frozen generators unchanged
+        run: scripts/check-frozen.sh
+
       - name: Unit tests
-        run: ./gradlew testDirectDebugUnitTest :core:board:testDebugUnitTest :core:data:testDebugUnitTest :core:engine:check
+        run: ./gradlew testDirectDebugUnitTest :core:board:testDebugUnitTest :core:data:testDebugUnitTest :core:engine:check :games:switches:engine:check
 
       - name: Guard - Direct APK has no network permissions
         run: |
