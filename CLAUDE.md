@@ -3,13 +3,13 @@
 Offline Android-first hub of classic logic games. Free, AGPL-3.0, no ads, no trackers, no login. Plan and rationale: `docs/`. Final name and package id are decided in Phase 0 (`docs/roadmap.md`); until then the package is `app.puzzles`.
 
 ## Current status and next step
-Phase 0 is done except: final app name + trademark check. No low-end reference phones: benchmarks run on the emulator + founder's Xiaomi 15 (see `docs/roadmap.md`). Token pipeline: a `buildSrc` Gradle task generates Kotlin from `design/tokens/tokens.json`.
+Phase 0 is done except: final app name + trademark check. No low-end reference phones: benchmarks run on the emulator + founder's Xiaomi 15 (see `docs/roadmap.md`). Token pipeline: a `buildSrc` Gradle task (registered in `:core:designsystem`) generates Kotlin from `design/tokens/tokens.json`.
 
 Repo: https://github.com/SebastianOrtizA/puzzle-hub (public, `origin/main`). CI (`.github/workflows/pr.yml`) runs on JDK 21: Direct-build guards (no network permissions, no Play/Firebase code, size ≤ 8 MB), `testDirectDebugUnitTest` and `:core:engine:jvmTest`. Git has no global identity on this machine; commit with `git -c user.name=sebas -c user.email=sbstnrtzcvd@gmail.com`. Several local commits may not be pushed yet: check `git status` / `git log origin/main..`.
 
 **Week-1 technology test: done except the founder task** (details and numbers in `docs/roadmap.md`). The spike lives in `app/src/main/java/app/puzzles/spike/` (Switches canvas, mock 30×16 Mines with pinch/pan and TalkBack layer, 4×4 Slide with 100 ms slide) and is throwaway. Results: cold start 232 ms (Xiaomi 15), Mines pinch/pan passes, Slide provisional pass (trace coverage partial), APK 0.79 MB. TalkBack custom actions on a real device were deprioritised. Criterion 6 (founder writes Switches `reduce`, undo and save in ≤ 2 days, hook `onCellTap` in `SwitchesBoard.kt`) is pending and decides whether Kotlin stays.
 
-**`:core:engine` (KMP, JVM target only) has:** `SplitMix64`, `Pcg32`, `fnv1a64`, `dailySeed` with reference-vector tests, plus `GameEngine` (with serializers and `migrate`; no `describe`/`hint` yet), `Reduction`, `GameEvent`, `History` (event-sourced undo with snapshots), `SaveEnvelope`/`SaveCodec` (migrations stepwise, fixtures in `SaveCodecTest`). Lint: detekt 2.0.0-alpha.8 (`config/detekt/detekt.yml`, `ForbiddenImport` bans `kotlin.random`, `java.util.Random` etc.) and ktlint plugin 15.0.1 (`.editorconfig`, `intellij_idea` style, 140 cols), wired into `:core:engine:check` and CI; copy the setup in `core/engine/build.gradle.kts` into every new KMP module. **Next:** `:core:board` and `:core:designsystem` extracted from the spike. Full plan: `docs/`.
+**`:core:engine` (KMP, JVM target only) has:** `SplitMix64`, `Pcg32`, `fnv1a64`, `dailySeed` with reference-vector tests, plus `GameEngine` (with serializers and `migrate`; no `describe`/`hint` yet), `Reduction`, `GameEvent`, `History` (event-sourced undo with snapshots), `SaveEnvelope`/`SaveCodec` (migrations stepwise, fixtures in `SaveCodecTest`). Lint: detekt 2.0.0-alpha.8 (`config/detekt/detekt.yml`, `ForbiddenImport` bans `kotlin.random`, `java.util.Random` etc.) and ktlint plugin 15.0.1 (`.editorconfig`, `intellij_idea` style, 140 cols), wired into `:core:engine:check` and CI; copy the setup in `core/engine/build.gradle.kts` into every new KMP module. **Next:** `:core:board` extracted from the spike (`:core:designsystem` is done). Full plan: `docs/`.
 
 ## Code research
 Whenever you need to find, understand or assess the impact of code, invoke the `codegraph-research` skill (`.claude/skills/codegraph-research/`) and query CodeGraph before grep/Read. The index in `.codegraph/` is local and git-ignored: build it with `codegraph init -y` (PowerShell).
@@ -30,7 +30,7 @@ Whenever you need to find, understand or assess the impact of code, invoke the `
 Kotlin + Jetpack Compose (Material 3). Game logic in pure Kotlin Multiplatform modules (`commonMain` only, no Android imports). Hilt for DI, Navigation 3, Room (stats), DataStore (settings), kotlinx.serialization (saves).
 
 ## Module layout (target)
-`:app` · `:core:engine` (KMP) · `:core:board` · `:core:designsystem` · `:core:data` · `:core:testing` · `:feature:hub|stats|settings|tipjar` · `:tipjar:play` / `:tipjar:noop` · `:games:<id>:engine` (KMP) · `:games:<id>:ui` · `:benchmark`. Exist so far: `:app`, `:benchmark`, `:core:engine`.
+`:app` · `:core:engine` (KMP) · `:core:board` · `:core:designsystem` · `:core:data` · `:core:testing` · `:feature:hub|stats|settings|tipjar` · `:tipjar:play` / `:tipjar:noop` · `:games:<id>:engine` (KMP) · `:games:<id>:ui` · `:benchmark`. Exist so far: `:app`, `:benchmark`, `:core:engine`, `:core:designsystem` (Android library: theme + generated tokens; copy its `build.gradle.kts` for new Android libraries).
 
 ## Rules
 - Engines are pure `commonMain`. A game implements `GameEngine<S, A, C>`; `reduce` is synchronous, pure and under 1 ms.

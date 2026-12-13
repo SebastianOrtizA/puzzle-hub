@@ -30,7 +30,7 @@ abstract class GenerateTokensTask : DefaultTask() {
         check(light.keys == dark.keys) { "light and dark colour tokens differ: ${light.keys xor dark.keys}" }
 
         val out = StringBuilder()
-        out.appendLine("// GENERATED from design/tokens/tokens.json by :app:generateTokens. Do not edit.")
+        out.appendLine("// GENERATED from design/tokens/tokens.json by :core:designsystem:generateTokens. Do not edit.")
         out.appendLine("package app.puzzles.design")
         out.appendLine()
         out.appendLine("import androidx.compose.ui.graphics.Color")

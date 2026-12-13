@@ -18,3 +18,4 @@ rootProject.name = "Puzzles"
 include(":app")
 include(":benchmark")
 include(":core:engine")
+include(":core:designsystem")
