@@ -35,15 +35,16 @@ interface GameEngine<S : Any, A : Any, C : Any> {
   fun newGame(config: C, seed: Long, isActive: () -> Boolean = { true }): S
   fun reduce(state: S, action: A): Reduction<S>   // new state + events
   fun isSolved(state: S): Boolean
-  fun hint(state: S): Hint<A>?
-  fun describe(state: S, focus: CellRef?): A11yModel   // string keys, never text
+  // not yet implemented, arrive with the first real game:
+  // fun hint(state: S): Hint<A>?
+  // fun describe(state: S, focus: CellRef?): A11yModel   // string keys, never text
   val stateSerializer: KSerializer<S>; val actionSerializer: KSerializer<A>
-  fun migrate(from: Int, json: JsonElement): JsonElement
+  fun migrate(from: Int, json: JsonElement): JsonElement   // payload vN -> vN+1, pure; SaveCodec chains them
 }
 ```
-Events: `Moved`, `Rejected`, `Merged`, `Won`, `Lost`, `Stat`. MVI: ViewModel holds `StateFlow<UiState>`; events map to haptics, animations, announcements, stats writes. Games register through Hilt `@IntoSet`; adding a game = one module + one line in `:app`.
+Events: `Moved`, `Rejected(reasonKey)`, `Merged(count)`, `Won`, `Lost`, `Stat(key, value)`. A rejected `Reduction` leaves state unchanged and is never logged. MVI: ViewModel holds `StateFlow<UiState>`; events map to haptics, animations, announcements, stats writes. Games register through Hilt `@IntoSet`; adding a game = one module + one line in `:app`.
 
-**Undo** is event-sourced: save = initial state + action log + cursor; in memory a snapshot ring. RNG state lives in the game state, so undo cannot re-roll Merge spawns.
+**Undo** is event-sourced (`History`, immutable): save = initial state + action log + cursor; in memory a snapshot every 16 actions (max 64) bounds replay cost. RNG state lives in the game state, so undo cannot re-roll Merge spawns.
 
 ## Puzzle generation
 - PRNG: in-house `SplitMix64` (seeding) + `Pcg32` (streams), Lemire bounded ints, Fisher–Yates; frozen.
@@ -57,7 +58,7 @@ Events: `Moved`, `Rejected`, `Merged`, `Won`, `Lost`, `Stat`. MVI: ViewModel hol
 - Saves: one JSON file per game via `AtomicFile`, written by one conflated writer coroutine after every move; flush on `ON_STOP`; thumbnail PNG on stop/exit.
 - `hub.json` (~1 KB) for fast cold start; Room not opened at startup.
 - Stats/streaks: Room. Settings: DataStore.
-- Envelope `{format, gameId, saveVersion, generatorVersion, payload}`; pure JSON migrations tested against fixtures from every release; unmigratable saves go to `saves/broken/`, game starts fresh.
+- Envelope `{format, gameId, saveVersion, generatorVersion, payload}`; payload = `SavedHistory(initial, actions, cursor)`. `SaveCodec.decode` returns `Loaded(history, migratedFrom)` or `Broken(reason)` (corrupt, other game, newer version, bad cursor, failing migration); the caller moves broken files to `saves/broken/` and starts fresh. Pure JSON migrations tested against fixtures from every release (kept forever). `@SerialName`s of actions and state fields are part of the format.
 - Auto Backup rules (saves, DB, DataStore; not thumbnails/caches); zip export/import via SAF.
 
 ## Build and distribution
@@ -68,4 +69,4 @@ Events: `Moved`, `Rejected`, `Merged`, `Won`, `Lost`, `Stat`. MVI: ViewModel hol
 - From MoneyRecord: `cut-release.yml`, `backport.yml`, `release-version.ps1`, signing step, mapping check, Play upload, fastlane layout. Sentry dropped; Direct build keeps a local crash log with "Copy report".
 
 ## Quality
-Property tests (unique Sudoku, independent Mines solver, replay determinism, serialize round-trip); golden seeds; Roborazzi screenshots (light/dark × 3 font scales × 2 locales) with accessibility checks; Compose semantics tests; Macrobenchmark on a Galaxy A52 and a Helio G35-class phone; detekt, ktlint, Android Lint; translation parity test (port of MoneyRecord's ResourceParityTests).
+Property tests (unique Sudoku, independent Mines solver, replay determinism, serialize round-trip); golden seeds; Roborazzi screenshots (light/dark × 3 font scales × 2 locales) with accessibility checks; Compose semantics tests; Macrobenchmark on a Galaxy A52 and a Helio G35-class phone; detekt 2.x (`ForbiddenImport` bans `kotlin.random`/`java.util.Random`; type-resolution rules partly degraded because detekt bundles Kotlin 2.1), ktlint (`intellij_idea` style, 140 cols), Android Lint; translation parity test (port of MoneyRecord's ResourceParityTests).
