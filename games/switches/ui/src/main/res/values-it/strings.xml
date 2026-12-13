@@ -10,4 +10,5 @@
     <string name="switches_new_game">Nuova partita</string>
     <string name="switches_hint">Suggerimento</string>
     <string name="switches_solved_message">Risolto!</string>
+    <string name="switches_name">Switches</string>
 </resources>
