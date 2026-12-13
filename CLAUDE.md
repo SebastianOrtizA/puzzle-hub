@@ -11,6 +11,9 @@ Repo: https://github.com/SebastianOrtizA/puzzle-hub (public, `origin/main`). CI 
 
 **`:core:engine` (KMP, JVM target only) has:** `SplitMix64`, `Pcg32`, `fnv1a64`, `dailySeed` with reference-vector tests, plus `GameEngine` (with serializers and `migrate`; no `describe`/`hint` yet), `Reduction`, `GameEvent`, `History` (event-sourced undo with snapshots), `SaveEnvelope`/`SaveCodec` (migrations stepwise, fixtures in `SaveCodecTest`). Lint: detekt 2.0.0-alpha.8 (`config/detekt/detekt.yml`, `ForbiddenImport` bans `kotlin.random`, `java.util.Random` etc.) and ktlint plugin 15.0.1 (`.editorconfig`, `intellij_idea` style, 140 cols), wired into `:core:engine:check` and CI; copy the setup in `core/engine/build.gradle.kts` into every new KMP module. **Next:** `:core:board` and `:core:designsystem` extracted from the spike. Full plan: `docs/`.
 
+## Code research
+Whenever you need to find, understand or assess the impact of code, invoke the `codegraph-research` skill (`.claude/skills/codegraph-research/`) and query CodeGraph before grep/Read. The index in `.codegraph/` is local and git-ignored: build it with `codegraph init -y` (PowerShell).
+
 ## Dev machine notes (Windows)
 - Build in PowerShell with `JAVA_HOME` set: `$env:JAVA_HOME="C:\Program Files\Eclipse Adoptium\jdk-25.0.4.101-hotspot"; .\gradlew.bat assembleDirectDebug`. `java` is not on the Git Bash PATH, so `./gradlew` fails there. Do not use `cmd /c` (it resolves to msys).
 - Android SDK: `%LOCALAPPDATA%\Android\Sdk` (path in git-ignored `local.properties`). No cmdline-tools installed.
