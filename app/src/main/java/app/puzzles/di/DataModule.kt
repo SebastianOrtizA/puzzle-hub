@@ -4,6 +4,9 @@ import android.content.Context
 import app.puzzles.data.HubStore
 import app.puzzles.data.SaveStore
 import app.puzzles.data.SaveWriter
+import app.puzzles.data.SessionStore
+import app.puzzles.data.stats.StatsDatabase
+import app.puzzles.data.stats.StatsRepository
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -22,7 +25,14 @@ object DataModule {
     @Provides @Singleton
     fun hubStore(@ApplicationContext context: Context) = HubStore(context.filesDir)
 
+    @Provides @Singleton
+    fun sessionStore(@ApplicationContext context: Context) = SessionStore(context.filesDir)
+
     /** Lives as long as the process, so the last move is written even after the screen is gone. */
     @Provides @Singleton
     fun saveWriter(store: SaveStore) = SaveWriter(CoroutineScope(SupervisorJob()), store)
+
+    /** Room opens the file lazily on the first query, so this costs nothing at cold start. */
+    @Provides @Singleton
+    fun statsRepository(@ApplicationContext context: Context) = StatsRepository(StatsDatabase.create(context).results())
 }

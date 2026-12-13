@@ -57,6 +57,8 @@ fun SwitchesGame(colors: PuzzleColors, modifier: Modifier = Modifier) {
         history = history,
         onHistoryChange = ::update,
         onNewGame = { update(newGame(System.nanoTime())) },
+        onDaily = {},
+        daily = false,
         modifier = modifier,
     )
 }

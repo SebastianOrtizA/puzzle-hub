@@ -11,4 +11,6 @@
     <string name="switches_hint">Suggerimento</string>
     <string name="switches_solved_message">Risolto!</string>
     <string name="switches_name">Switches</string>
+    <string name="switches_daily">Del giorno</string>
+    <string name="switches_daily_label">Puzzle del giorno</string>
 </resources>

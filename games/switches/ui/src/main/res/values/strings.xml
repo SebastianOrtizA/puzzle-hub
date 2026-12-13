@@ -11,4 +11,6 @@
     <string name="switches_hint">Hint</string>
     <string name="switches_solved_message">Solved!</string>
     <string name="switches_name">Switches</string>
+    <string name="switches_daily">Daily</string>
+    <string name="switches_daily_label">Daily puzzle</string>
 </resources>

@@ -11,4 +11,6 @@
     <string name="switches_hint">Indice</string>
     <string name="switches_solved_message">Résolu !</string>
     <string name="switches_name">Switches</string>
+    <string name="switches_daily">Du jour</string>
+    <string name="switches_daily_label">Défi du jour</string>
 </resources>

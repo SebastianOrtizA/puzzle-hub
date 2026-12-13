@@ -1,11 +1,14 @@
 package app.puzzles.nav
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -19,7 +22,9 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.puzzles.feature.hub.HubRoute
+import app.puzzles.feature.hub.GameStatsLine
 import app.puzzles.games.switches.ui.SwitchesGameScreen
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
@@ -53,17 +58,30 @@ private fun SwitchesRoute(viewModel: SwitchesViewModel = hiltViewModel()) {
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     DisposableEffect(lifecycle) {
         val observer = LifecycleEventObserver { _, event ->
-            if (event == Lifecycle.Event.ON_STOP) scope.launch { viewModel.flush() }
+            when (event) {
+                Lifecycle.Event.ON_START -> viewModel.onVisible(true)
+                Lifecycle.Event.ON_STOP -> {
+                    viewModel.onVisible(false)
+                    scope.launch { viewModel.flush() }
+                }
+                else -> Unit
+            }
         }
         lifecycle.addObserver(observer)
         onDispose { lifecycle.removeObserver(observer) }
     }
+    val summary by viewModel.summary.collectAsStateWithLifecycle()
+    val streaks by viewModel.streaks.collectAsStateWithLifecycle()
     Surface(Modifier.fillMaxSize()) {
-        SwitchesGameScreen(
-            history = viewModel.history,
-            onHistoryChange = viewModel::onHistoryChange,
-            onNewGame = viewModel::onNewGame,
-            modifier = Modifier.safeDrawingPadding().padding(16.dp),
-        )
+        Column(Modifier.safeDrawingPadding().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            SwitchesGameScreen(
+                history = viewModel.history,
+                onHistoryChange = viewModel::onHistoryChange,
+                onNewGame = viewModel::onNewGame,
+                onDaily = viewModel::onDaily,
+                daily = viewModel.daily,
+            )
+            GameStatsLine(summary, streaks)
+        }
     }
 }

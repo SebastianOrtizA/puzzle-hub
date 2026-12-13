@@ -45,4 +45,14 @@ class StatsRepositoryTest {
         repo.record(result(won = true, ms = 1, day = 100, daily = true, game = "mines"))
         assertEquals(Streaks(2, 2), repo.streaks("switches") { 100 }.first())
     }
+
+    @Test fun hasDailyWinOnlyForThatDayGameAndWins() = runBlocking {
+        repo.record(result(won = false, ms = 1, day = 100, daily = true))
+        repo.record(result(won = true, ms = 1, day = 100, daily = false))
+        assertEquals(false, repo.hasDailyWin("switches", 100))
+        repo.record(result(won = true, ms = 1, day = 100, daily = true))
+        assertEquals(true, repo.hasDailyWin("switches", 100))
+        assertEquals(false, repo.hasDailyWin("switches", 101))
+        assertEquals(false, repo.hasDailyWin("mines", 100))
+    }
 }

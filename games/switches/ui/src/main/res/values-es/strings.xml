@@ -11,4 +11,6 @@
     <string name="switches_hint">Pista</string>
     <string name="switches_solved_message">¡Resuelto!</string>
     <string name="switches_name">Switches</string>
+    <string name="switches_daily">Diario</string>
+    <string name="switches_daily_label">Puzzle diario</string>
 </resources>

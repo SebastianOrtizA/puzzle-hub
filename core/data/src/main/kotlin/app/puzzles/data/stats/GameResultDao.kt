@@ -22,6 +22,9 @@ interface GameResultDao {
     @Query("SELECT DISTINCT epochDay FROM game_result WHERE gameId = :gameId AND daily = 1 AND won = 1 ORDER BY epochDay")
     fun observeDailyWinDays(gameId: String): Flow<List<Long>>
 
+    @Query("SELECT COUNT(*) FROM game_result WHERE gameId = :gameId AND daily = 1 AND won = 1 AND epochDay = :epochDay")
+    suspend fun dailyWinsOn(gameId: String, epochDay: Long): Int
+
     @Query("DELETE FROM game_result")
     suspend fun clear()
 }

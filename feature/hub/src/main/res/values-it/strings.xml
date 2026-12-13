@@ -4,4 +4,6 @@
     <string name="hub_continue">Continua</string>
     <string name="hub_resume">Riprendi</string>
     <string name="hub_all_games">Tutti i giochi</string>
+    <string name="stats_line">Giocate %1$d · Vinte %2$d · Migliore %3$s · Serie giornaliera %4$d</string>
+    <string name="stats_none">–</string>
 </resources>

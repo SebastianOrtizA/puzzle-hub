@@ -2,7 +2,8 @@ package app.puzzles.games.switches.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -27,10 +28,13 @@ import app.puzzles.games.switches.SwitchesState
  * through [onHistoryChange]. The hint highlight lasts until the board changes.
  */
 @Composable
+@OptIn(ExperimentalLayoutApi::class)
 fun SwitchesGameScreen(
     history: History<SwitchesState, SwitchesAction>,
     onHistoryChange: (History<SwitchesState, SwitchesAction>) -> Unit,
     onNewGame: () -> Unit,
+    onDaily: () -> Unit,
+    daily: Boolean,
     modifier: Modifier = Modifier,
     onEvents: (List<GameEvent>) -> Unit = {},
 ) {
@@ -52,9 +56,10 @@ fun SwitchesGameScreen(
         Column(Modifier.semantics { liveRegion = LiveRegionMode.Polite }) {
             Text(SwitchesEngine.describe(state).summary.resolve())
             if (hint != null) Text(resolveKey(hint.reasonKey))
+            if (daily) Text(stringResource(R.string.switches_daily_label))
             if (solved) Text(stringResource(R.string.switches_solved_message))
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Button(onClick = { onHistoryChange(history.undo(SwitchesEngine)) }, enabled = history.canUndo) {
                 Text(stringResource(R.string.switches_undo))
             }
@@ -63,6 +68,7 @@ fun SwitchesGameScreen(
             }
             Button(onClick = { hintedState = state }, enabled = !solved) { Text(stringResource(R.string.switches_hint)) }
             Button(onClick = onNewGame) { Text(stringResource(R.string.switches_new_game)) }
+            Button(onClick = onDaily) { Text(stringResource(R.string.switches_daily)) }
         }
     }
 }
