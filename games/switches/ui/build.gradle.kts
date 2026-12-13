@@ -1,4 +1,5 @@
 plugins {
+    alias(libs.plugins.roborazzi)
     alias(libs.plugins.android.library)
     alias(libs.plugins.kotlin.compose)
 }
@@ -12,6 +13,7 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     buildFeatures { compose = true }
+    testOptions { unitTests { isIncludeAndroidResources = true } }
 }
 
 kotlin {
@@ -19,6 +21,10 @@ kotlin {
 }
 
 dependencies {
+    testImplementation(libs.junit)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.roborazzi)
+    testImplementation(libs.roborazzi.compose)
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.ui)
     implementation(libs.compose.foundation)

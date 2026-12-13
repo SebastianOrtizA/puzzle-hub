@@ -59,7 +59,7 @@ fun SwitchesGameScreen(
             if (daily) Text(stringResource(R.string.switches_daily_label))
             if (solved) Text(stringResource(R.string.switches_solved_message))
         }
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Button(onClick = { onHistoryChange(history.undo(SwitchesEngine)) }, enabled = history.canUndo) {
                 Text(stringResource(R.string.switches_undo))
             }
