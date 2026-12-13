@@ -1,50 +1,38 @@
 package app.puzzles.spike
 
 import android.content.Context
-import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.gestures.detectTapGestures
-import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.layout.Layout
-import androidx.compose.ui.layout.layout
-import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
-import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextLayoutResult
-import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
-import androidx.compose.ui.unit.Constraints
-import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import app.puzzles.R
+import app.puzzles.board.ZoomPanGrid
+import app.puzzles.board.rememberCellPx
 import app.puzzles.design.PuzzleColors
 
 const val MINES_COLS = 30
@@ -113,82 +101,28 @@ class MockMines(private val context: Context) {
 fun row(i: Int) = i / MINES_COLS
 fun col(i: Int) = i % MINES_COLS
 
+
 @Composable
 fun MinesBoard(mines: MockMines, colors: PuzzleColors, modifier: Modifier = Modifier) {
-    val cellPx = with(androidx.compose.ui.platform.LocalDensity.current) { CellSize.toPx() }
-    val boardW = (MINES_COLS * cellPx).toInt()
-    val boardH = (MINES_ROWS * cellPx).toInt()
-
-    // Transform lives in state read ONLY inside graphicsLayer {} -> pinch/pan never recomposes.
-    var scale by remember { mutableFloatStateOf(0f) }
-    var offX by remember { mutableFloatStateOf(0f) }
-    var offY by remember { mutableFloatStateOf(0f) }
-    var viewport by remember { mutableStateOf(IntSize.Zero) }
-
-    fun clamp() {
-        val w = boardW * scale; val h = boardH * scale
-        offX = if (w <= viewport.width) (viewport.width - w) / 2 else offX.coerceIn(viewport.width - w, 0f)
-        offY = if (h <= viewport.height) 0f else offY.coerceIn(viewport.height - h, 0f)
-    }
-
-    val fitScale = if (viewport.width == 0) 1f else viewport.width / boardW.toFloat()
-
+    val cellPx = rememberCellPx(CellSize)
     val digits = rememberDigitLayouts(cellPx, colors)
-    val boardDescription = androidx.compose.ui.res.stringResource(R.string.spike_mines_board)
-
-    Box(
-        modifier
-            .clipToBounds()
-            .onSizeChanged {
-                viewport = it
-                if (scale == 0f) { scale = it.width / boardW.toFloat(); clamp() }
-            }
-            .pointerInput(Unit) {
-                detectTransformGestures { centroid, pan, zoom, _ ->
-                    val newScale = (scale * zoom).coerceIn(fitScale, MAX_ZOOM * fitScale)
-                    val k = newScale / scale
-                    // Keep the point under the fingers fixed while zooming, then apply pan.
-                    offX = centroid.x - (centroid.x - offX) * k + pan.x
-                    offY = centroid.y - (centroid.y - offY) * k + pan.y
-                    scale = newScale
-                    clamp()
-                }
-            }
-            .pointerInput(Unit) {
-                fun hit(p: Offset): Int? {
-                    val c = ((p.x - offX) / scale / cellPx).toInt()
-                    val r = ((p.y - offY) / scale / cellPx).toInt()
-                    return if (c in 0 until MINES_COLS && r in 0 until MINES_ROWS) r * MINES_COLS + c else null
-                }
-                detectTapGestures(
-                    onTap = { hit(it)?.let(mines::tap) },
-                    onLongPress = { hit(it)?.let(mines::toggleFlag) },
-                )
-            }
-            .semantics { contentDescription = boardDescription; isTraversalGroup = true },
-    ) {
-        Box(
-            Modifier
-                .layout { m, c ->
-                    val p = m.measure(Constraints.fixed(boardW, boardH))
-                    layout(c.maxWidth, c.maxHeight) { p.place(0, 0) }
-                }
-                .graphicsLayer {
-                    transformOrigin = TransformOrigin(0f, 0f)
-                    scaleX = scale; scaleY = scale
-                    translationX = offX; translationY = offY
-                },
-        ) {
-            Canvas(Modifier.fillMaxSize()) { drawMines(mines, colors, digits, cellPx) }
-            MinesSemanticsLayer(mines, cellPx)
-        }
-    }
+    ZoomPanGrid(
+        cols = MINES_COLS,
+        rows = MINES_ROWS,
+        cellPx = cellPx,
+        description = stringResource(R.string.spike_mines_board),
+        modifier = modifier,
+        maxZoom = MAX_ZOOM,
+        onTap = mines::tap,
+        onLongPress = mines::toggleFlag,
+        cellSemantics = { MineCellNode(mines, it) },
+    ) { drawMines(mines, colors, digits, cellPx) }
 }
 
 @Composable
 private fun rememberDigitLayouts(cellPx: Float, colors: PuzzleColors): List<TextLayoutResult> {
-    val measurer: TextMeasurer = rememberTextMeasurer()
-    val density = androidx.compose.ui.platform.LocalDensity.current
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
     return remember(cellPx, colors, density) {
         (1..8).map { d ->
             measurer.measure(
@@ -203,7 +137,7 @@ private fun rememberDigitLayouts(cellPx: Float, colors: PuzzleColors): List<Text
     }
 }
 
-private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawMines(
+private fun DrawScope.drawMines(
     mines: MockMines,
     colors: PuzzleColors,
     digits: List<TextLayoutResult>,
@@ -240,36 +174,18 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawMines(
     }
 }
 
-/**
- * One semantics node per cell, laid out in row-major order over the canvas. They draw nothing; they
- * exist so TalkBack can focus each cell, read it, and offer Flag / Chord custom actions.
- */
-@Composable
-private fun MinesSemanticsLayer(mines: MockMines, cellPx: Float) {
-    val cell = cellPx.toInt()
-    Layout(
-        content = { repeat(MINES_COLS * MINES_ROWS) { MineCellNode(mines, it) } },
-        modifier = Modifier.fillMaxSize().semantics { isTraversalGroup = true },
-    ) { measurables, _ ->
-        val placeables = measurables.map { it.measure(Constraints.fixed(cell, cell)) }
-        layout(cell * MINES_COLS, cell * MINES_ROWS) {
-            placeables.forEachIndexed { i, p -> p.place(col(i) * cell, row(i) * cell) }
-        }
-    }
-}
-
 @Composable
 private fun MineCellNode(mines: MockMines, i: Int) {
     val r = row(i) + 1; val c = col(i) + 1
     // Reads happen in this composable only, so a state change recomposes just this one node.
     val description = when {
-        mines.flagged[i] -> androidx.compose.ui.res.stringResource(R.string.spike_cell_flagged, r, c)
-        !mines.revealed[i] -> androidx.compose.ui.res.stringResource(R.string.spike_cell_hidden, r, c)
-        mines.number(i) == 0 -> androidx.compose.ui.res.stringResource(R.string.spike_cell_empty, r, c)
-        else -> androidx.compose.ui.res.stringResource(R.string.spike_cell_number, r, c, mines.number(i))
+        mines.flagged[i] -> stringResource(R.string.spike_cell_flagged, r, c)
+        !mines.revealed[i] -> stringResource(R.string.spike_cell_hidden, r, c)
+        mines.number(i) == 0 -> stringResource(R.string.spike_cell_empty, r, c)
+        else -> stringResource(R.string.spike_cell_number, r, c, mines.number(i))
     }
-    val flagLabel = androidx.compose.ui.res.stringResource(R.string.spike_action_flag)
-    val chordLabel = androidx.compose.ui.res.stringResource(R.string.spike_action_chord)
+    val flagLabel = stringResource(R.string.spike_action_flag)
+    val chordLabel = stringResource(R.string.spike_action_chord)
     Box(
         Modifier.semantics {
             contentDescription = description
