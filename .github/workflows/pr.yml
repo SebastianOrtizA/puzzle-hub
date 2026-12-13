@@ -24,7 +24,7 @@ jobs:
         run: ./gradlew assembleDirectRelease
 
       - name: Unit tests
-        run: ./gradlew testDirectDebugUnitTest :core:board:testDebugUnitTest :core:engine:check
+        run: ./gradlew testDirectDebugUnitTest :core:board:testDebugUnitTest :core:data:testDebugUnitTest :core:engine:check
 
       - name: Guard - Direct APK has no network permissions
         run: |
