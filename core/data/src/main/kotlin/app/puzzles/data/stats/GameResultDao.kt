@@ -1,0 +1,27 @@
+package app.puzzles.data.stats
+
+import androidx.room.Dao
+import androidx.room.Insert
+import androidx.room.Query
+import kotlinx.coroutines.flow.Flow
+
+/** Raw row of the summary query; mapped to [StatsSummary]. */
+data class SummaryRow(val played: Int, val won: Int?, val bestMs: Long?, val averageMs: Double?)
+
+@Dao
+interface GameResultDao {
+    @Insert
+    suspend fun insert(result: GameResult)
+
+    @Query(
+        "SELECT COUNT(*) AS played, SUM(won) AS won, MIN(CASE WHEN won THEN durationMs END) AS bestMs, " +
+            "AVG(CASE WHEN won THEN durationMs END) AS averageMs FROM game_result WHERE gameId = :gameId AND difficulty = :difficulty",
+    )
+    fun observeSummary(gameId: String, difficulty: String): Flow<SummaryRow>
+
+    @Query("SELECT DISTINCT epochDay FROM game_result WHERE gameId = :gameId AND daily = 1 AND won = 1 ORDER BY epochDay")
+    fun observeDailyWinDays(gameId: String): Flow<List<Long>>
+
+    @Query("DELETE FROM game_result")
+    suspend fun clear()
+}
