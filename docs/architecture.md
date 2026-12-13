@@ -35,9 +35,8 @@ interface GameEngine<S : Any, A : Any, C : Any> {
   fun newGame(config: C, seed: Long, isActive: () -> Boolean = { true }): S
   fun reduce(state: S, action: A): Reduction<S>   // new state + events
   fun isSolved(state: S): Boolean
-  // not yet implemented, arrive with the first real game:
-  // fun hint(state: S): Hint<A>?
-  // fun describe(state: S, focus: CellRef?): A11yModel   // string keys, never text
+  fun hint(state: S): Hint<A>? = null                       // reasonKey + cells to highlight
+  fun describe(state: S, focus: CellRef? = null): A11yModel  // string keys + int args, never text
   val stateSerializer: KSerializer<S>; val actionSerializer: KSerializer<A>
   fun migrate(from: Int, json: JsonElement): JsonElement   // payload vN -> vN+1, pure; SaveCodec chains them
 }

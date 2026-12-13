@@ -44,6 +44,12 @@ interface GameEngine<S : Any, A : Any, C : Any> {
     fun reduce(state: S, action: A): Reduction<S>
     fun isSolved(state: S): Boolean
 
+    /** A move that makes progress, or null if there is none (or the game has no hints). Pure. */
+    fun hint(state: S): Hint<A>? = null
+
+    /** Accessibility description as string keys, never text. [focus] is the cell TalkBack is on, if any. Pure. */
+    fun describe(state: S, focus: CellRef? = null): A11yModel
+
     val stateSerializer: KSerializer<S>
     val actionSerializer: KSerializer<A>
 

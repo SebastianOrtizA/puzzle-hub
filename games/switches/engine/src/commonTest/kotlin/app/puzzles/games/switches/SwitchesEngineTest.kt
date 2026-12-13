@@ -1,5 +1,7 @@
 package app.puzzles.games.switches
 
+import app.puzzles.core.engine.game.A11yText
+import app.puzzles.core.engine.game.CellRef
 import app.puzzles.core.engine.game.GameEvent
 import app.puzzles.core.engine.game.History
 import app.puzzles.core.engine.game.LoadResult
@@ -8,6 +10,8 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertIs
+import kotlin.test.assertNotNull
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class SwitchesEngineTest {
@@ -51,8 +55,30 @@ class SwitchesEngineTest {
             assertFalse(engine.isSolved(a), "seed $seed")
             // Solvable by construction: the generator's taps (any order) undo it, so a solution exists.
             // Check via Gaussian elimination over GF(2).
-            assertTrue(solvable(a), "seed $seed")
+            assertNotNull(engine.solveTaps(a), "seed $seed")
         }
+    }
+
+    @Test fun hintsSolveTheBoardWhenFollowed() {
+        for (seed in 0L until 50L) {
+            var s = engine.newGame(SwitchesConfig(), seed)
+            var steps = 0
+            while (!engine.isSolved(s)) {
+                val hint = assertNotNull(engine.hint(s), "seed $seed")
+                s = engine.reduce(s, hint.action).state
+                assertTrue(++steps <= 25, "seed $seed")
+            }
+        }
+        assertNull(engine.hint(board(3)))
+    }
+
+    @Test fun describeUsesKeysAndOneBasedPositions() {
+        val s = board(3, 4)
+        val m = engine.describe(s, CellRef(1, 1))
+        assertEquals(A11yText("switches_a11y_summary", listOf(3, 3, 1)), m.summary)
+        assertEquals(A11yText("switches_a11y_cell_on", listOf(2, 2)), m.focus)
+        assertEquals("switches_a11y_solved", engine.describe(board(3)).summary.key)
+        assertNull(engine.describe(s, CellRef(5, 5)).focus)
     }
 
     @Test fun undoRedoAndSaveRoundTrip() {
@@ -64,21 +90,5 @@ class SwitchesEngineTest {
         )
         assertEquals(undone.current, loaded.history.current)
         assertEquals(h.current, loaded.history.redo(engine).redo(engine).current)
-    }
-
-    /** True if some set of taps turns [s] all off (linear system over GF(2)). */
-    private fun solvable(s: SwitchesState): Boolean {
-        val n = s.size
-        val m = n * n
-        // Row i: which taps affect cell i, plus the augmented column.
-        val rows = Array(m) { i -> BooleanArray(m + 1) { j -> if (j == m) s.lit[i] else engine.toggle(List(m) { false }, n, j)[i] } }
-        var rank = 0
-        for (col in 0 until m) {
-            val pivot = (rank until m).firstOrNull { rows[it][col] } ?: continue
-            rows[pivot] = rows[rank].also { rows[rank] = rows[pivot] }
-            for (r in 0 until m) if (r != rank && rows[r][col]) for (k in col..m) rows[r][k] = rows[r][k] xor rows[rank][k]
-            rank++
-        }
-        return (rank until m).none { rows[it][m] }
     }
 }

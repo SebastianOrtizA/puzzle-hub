@@ -1,5 +1,8 @@
 package app.puzzles.data
 
+import app.puzzles.core.engine.game.A11yModel
+import app.puzzles.core.engine.game.A11yText
+import app.puzzles.core.engine.game.CellRef
 import app.puzzles.core.engine.game.GameEngine
 import app.puzzles.core.engine.game.GameEvent
 import app.puzzles.core.engine.game.GameId
@@ -33,6 +36,7 @@ internal object CountEngine : GameEngine<Count, Inc, Unit> {
     override fun newGame(config: Unit, seed: Long, isActive: () -> Boolean) = Count(0)
     override fun reduce(state: Count, action: Inc) = Reduction(Count(state.n + 1), listOf(GameEvent.Moved))
     override fun isSolved(state: Count) = false
+    override fun describe(state: Count, focus: CellRef?) = A11yModel(A11yText("count", listOf(state.n)))
     override fun migrate(from: Int, json: JsonElement): JsonElement = error("no migrations")
 }
 

@@ -1,8 +1,12 @@
 package app.puzzles.games.switches
 
+import app.puzzles.core.engine.game.A11yModel
+import app.puzzles.core.engine.game.A11yText
+import app.puzzles.core.engine.game.CellRef
 import app.puzzles.core.engine.game.GameEngine
 import app.puzzles.core.engine.game.GameEvent
 import app.puzzles.core.engine.game.GameId
+import app.puzzles.core.engine.game.Hint
 import app.puzzles.core.engine.game.Reduction
 import app.puzzles.games.switches.generators.v1.SwitchesGeneratorV1
 import kotlinx.serialization.KSerializer
@@ -51,6 +55,49 @@ object SwitchesEngine : GameEngine<SwitchesState, SwitchesAction, SwitchesConfig
     }
 
     override fun isSolved(state: SwitchesState) = state.lit.none { it }
+
+    override fun hint(state: SwitchesState): Hint<SwitchesAction>? {
+        val cell = solveTaps(state)?.indexOfFirst { it } ?: -1
+        val n = state.size
+        return if (cell < 0) null else Hint(SwitchesAction.Tap(cell), "switches_hint_tap", listOf(CellRef(cell / n, cell % n)))
+    }
+
+    override fun describe(state: SwitchesState, focus: CellRef?): A11yModel {
+        val n = state.size
+        val on = state.lit.count { it }
+        val summary = A11yText(if (on == 0) "switches_a11y_solved" else "switches_a11y_summary", listOf(n, n, on))
+        val focusText = focus?.takeIf { it.row in 0 until n && it.col in 0 until n }?.let {
+            A11yText(
+                if (state.lit[it.row * n + it.col]) "switches_a11y_cell_on" else "switches_a11y_cell_off",
+                listOf(it.row + 1, it.col + 1),
+            )
+        }
+        return A11yModel(summary, focusText)
+    }
+
+    /**
+     * A set of taps (index = cell) that turns [state] all off, found by Gaussian elimination over GF(2);
+     * free variables are left untapped. Null if the board is unsolvable.
+     */
+    internal fun solveTaps(state: SwitchesState): BooleanArray? {
+        val n = state.size
+        val m = n * n
+        val blank = List(m) { false }
+        // Row i: which taps affect cell i, plus the augmented column.
+        val rows = Array(m) { i -> BooleanArray(m + 1) { j -> if (j == m) state.lit[i] else toggle(blank, n, j)[i] } }
+        val pivotCol = IntArray(m) { -1 }
+        var rank = 0
+        for (col in 0 until m) {
+            val pivot = (rank until m).firstOrNull { rows[it][col] } ?: continue
+            rows[pivot] = rows[rank].also { rows[rank] = rows[pivot] }
+            for (r in 0 until m) if (r != rank && rows[r][col]) for (k in col..m) rows[r][k] = rows[r][k] xor rows[rank][k]
+            pivotCol[rank++] = col
+        }
+        if ((rank until m).any { rows[it][m] }) return null
+        val taps = BooleanArray(m)
+        for (r in 0 until rank) taps[pivotCol[r]] = rows[r][m]
+        return taps
+    }
 
     override fun migrate(from: Int, json: JsonElement): JsonElement = error("no migrations from $from")
 

@@ -46,6 +46,8 @@ internal object ToyEngine : GameEngine<Toy, ToyAction, Unit> {
 
     override fun isSolved(state: Toy) = false
 
+    override fun describe(state: Toy, focus: CellRef?) = A11yModel(A11yText("toy_total", listOf(state.total)))
+
     override fun migrate(from: Int, json: JsonElement): JsonElement {
         require(from == 1) { "no migration from $from" }
         val root = json as JsonObject
