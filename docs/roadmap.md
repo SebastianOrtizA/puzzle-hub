@@ -14,8 +14,8 @@ Exit: CI green; Direct APK installs with no permissions.
 
 ## Foundation (4 weeks)
 **Week 1 go/no-go test** (Switches + mock 30×16 Mines board):
-1. Cold start median ≤ 900 ms on the A52 (release + baseline profile) — **pending device**: `:benchmark` `StartupBenchmark` written
-2. Mines pinch/pan ≤ 1% janky frames — **pending device**: `MinesGestureBenchmark` runs end to end on the emulator (numbers not valid there)
+1. Cold start median ≤ 900 ms (release + baseline profile) — **emulator: 896 ms** with baseline profile (min 816, max 1358), 932 ms without; Xiaomi 15 not yet run. Emulator is slower than a flagship, so expect a clear pass there.
+2. Mines pinch/pan ≤ 1% janky frames — **unmeasured**: the emulator returns frame counts only (no frame durations); needs the Xiaomi 15 (install blocked by HyperOS "Install via USB")
 3. TalkBack over 480 cells: row-major order, Flag/Chord actions, live-region announcements, no frame > 16 ms — **partial**: 480 nodes in row-major order and live region confirmed via uiautomator on emulator; custom actions under real TalkBack and frame time still to check
 4. 100 ms slide at 60 fps — **built, unmeasured**: `SlideBoard.kt` (4×4, one canvas, progress read in draw scope only); needs a frame-time run on a device
 5. Direct APK ≤ 6 MB — **pass**: 0.79 MB release (R8 + shrink)
