@@ -7,7 +7,7 @@
 - [x] `direct` and `play` flavours; `assembleDirectRelease` builds (658 KB, no network permissions). Not yet run on an emulator or device.
 - [x] PR CI with the Direct-permission guard (`.github/workflows/pr.yml`); guards verified locally, workflow itself not yet run on GitHub
 - [x] Token pipeline: `buildSrc` `GenerateTokensTask` turns `design/tokens/tokens.json` into `Tokens.kt` (colours, spacing, radii, durations). A Gradle task instead of Style Dictionary, so no Node or extra dependency.
-- [ ] Buy two reference phones (Galaxy A52-class and Helio G35-class)
+- [x] Reference phones: **decision (Dec 2026)** — no low-end phone will be bought; benchmarks use the emulator plus the founder's Xiaomi 15 (flagship). Low-end budgets (A52 cold start, Helio G35 timings) are therefore unverified: keep them as design targets, use the emulator with CPU throttling/`-cpu-delay` where possible, and re-check from beta-tester reports.
 - [ ] Design: principles, screen map, shared game-frame wireframes
 
 Exit: CI green; Direct APK installs with no permissions.
