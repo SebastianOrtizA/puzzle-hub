@@ -4,8 +4,8 @@
 - [ ] Final name + trademark check (EU, US, BR) and package id (temporary: `app.puzzles`)
 - [x] Repo, AGPL-3.0 licence, CLAUDE.md, docs
 - [x] Gradle wrapper (9.6.0) + version catalog (AGP 9.5.0, Kotlin 2.4.21, Compose BOM 2026.08.00); convention plugins still to do once there is a second module
-- [x] `direct` and `play` flavours; `assembleDirectRelease` builds (658 KB, no network permissions). Not yet run on an emulator or device.
-- [x] PR CI with the Direct-permission guard (`.github/workflows/pr.yml`); guards verified locally, workflow itself not yet run on GitHub
+- [x] `direct` and `play` flavours; `assembleDirectRelease` builds (no network permissions); runs on the emulator and the Xiaomi 15.
+- [x] PR CI with the Direct-permission guard (`.github/workflows/pr.yml`); green on GitHub
 - [x] Token pipeline: `buildSrc` `GenerateTokensTask` turns `design/tokens/tokens.json` into `Tokens.kt` (colours, spacing, radii, durations). A Gradle task instead of Style Dictionary, so no Node or extra dependency.
 - [x] Reference phones: **decision (Dec 2026)** — no low-end phone will be bought; benchmarks use the emulator plus the founder's Xiaomi 15 (flagship). Low-end budgets (A52 cold start, Helio G35 timings) are therefore unverified: keep them as design targets, use the emulator with CPU throttling/`-cpu-delay` where possible, and re-check from beta-tester reports.
 - [ ] Design: principles, screen map, shared game-frame wireframes
@@ -16,12 +16,14 @@ Exit: CI green; Direct APK installs with no permissions.
 **Week 1 go/no-go test** (Switches + mock 30×16 Mines board):
 1. Cold start median ≤ 900 ms (release) — **PASS on Xiaomi 15: 232 ms median** with no AOT compilation (the worst case; min 221, max 253, 10 runs). Emulator: 896 ms with baseline profile, 932 without. A flagship says nothing about low-end phones: keep 900 ms as the design target, re-check from beta reports.
 2. Mines pinch/pan ≤ 1% janky frames — **PASS on Xiaomi 15** (60 Hz mode, Perfetto FrameTimeline, 3 of 8 runs checked): 0–1 app deadline misses in ~590 frames (≤ 0.2%), worst frame 16–24 ms. CPU frame time p50 4.0 / p99 8.9 ms. The earlier "frame overrun p90 +1 ms" reading was **Buffer Stuffing** (35–67% of frames: queue latency, not the app missing deadlines), so it is not app jank, but it adds input-to-photon latency worth watching. Lesson: judge jank from FrameTimeline `jank_type`, not the overrun percentiles. Emulator gives no frame durations.
-3. TalkBack over 480 cells: row-major order, Flag/Chord actions, live-region announcements, no frame > 16 ms — **partial**: 480 nodes in row-major order and live region confirmed via uiautomator on emulator; custom actions under real TalkBack and frame time still to check
+3. TalkBack over 480 cells: row-major order, Flag/Chord actions, live-region announcements, no frame > 16 ms — **partial, deprioritised (Dec 2026)**: 480 nodes in row-major order and live region confirmed via uiautomator on the emulator; custom actions under real TalkBack never tested on a device. Not blocking; revisit during the Switches/Mines definition-of-done TalkBack walkthrough. Fallback if it fails: `ExploreByTouchHelper`.
 4. 100 ms slide at 60 fps — **provisional PASS on Xiaomi 15** (`SlideBenchmark`, 3 runs, self-checks that ≥ 24 slides happened): FrameTimeline shows 0 app deadline misses in 2 of 3 runs and 1 in the third (first frame after the tab switch, 16.6 ms); every other frame ≤ 7 ms. **Caveat:** the trace covered only ~100 frames (~0.85 s, 120 Hz) where ~290 were expected for 24 slides, so coverage is partial; re-verify with frame-callback logging before treating as final. `dumpsys gfxinfo` reports 0 frames on this phone, so do not use it here.
 5. Direct APK ≤ 6 MB — **pass**: 0.79 MB release (R8 + shrink)
 6. Founder writes Switches `reduce`, undo and save in ≤ 2 days — **pending founder** (hook: `onCellTap` in `SwitchesBoard.kt`)
 
 If (3) fails → `ExploreByTouchHelper` fallback; if (6) fails badly → Flutter re-spike.
+
+**Foundation progress (Dec 2026):** `:core:engine` started: `SplitMix64`, `Pcg32` (Lemire + Fisher–Yates), `fnv1a64`, `dailySeed` done and tested against reference vectors (commit `f3fdcf6`). Next: `GameEngine`/`Reduction`/events, `History`, `SaveEnvelope` (adds kotlinx.serialization, Apache-2.0), then detekt/ktlint with the `ForbiddenImport` rule, then `:core:board` and `:core:designsystem` extracted from the spike.
 
 Weeks 2–4: `:core:engine`, `:core:board`, `:core:data`, `:core:designsystem`; Hub with Continue + thumbnails; settings; stats; daily framework; Switches to full definition of done; release pipeline to Play internal. In parallel (agents): Sudoku engine; tokens v1; locale scaffolding.
 

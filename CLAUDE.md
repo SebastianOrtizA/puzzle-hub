@@ -3,11 +3,13 @@
 Offline Android-first hub of classic logic games. Free, AGPL-3.0, no ads, no trackers, no login. Plan and rationale: `docs/`. Final name and package id are decided in Phase 0 (`docs/roadmap.md`); until then the package is `app.puzzles`.
 
 ## Current status and next step
-Phase 0 is done except: final app name + trademark check. No low-end reference phones: benchmarks run on the emulator + founder's Xiaomi 15 (see `docs/roadmap.md`). A token pipeline was added outside the planning session (commit `cd963fc`: a `buildSrc` Gradle task that generates Kotlin from `design/tokens/tokens.json`, instead of Style Dictionary); CI builds it and passes.
+Phase 0 is done except: final app name + trademark check. No low-end reference phones: benchmarks run on the emulator + founder's Xiaomi 15 (see `docs/roadmap.md`). Token pipeline: a `buildSrc` Gradle task generates Kotlin from `design/tokens/tokens.json`.
 
-Repo: https://github.com/SebastianOrtizA/puzzle-hub (public, `origin/main`). CI (`.github/workflows/pr.yml`) is green on JDK 21 with the Direct-build guards (no network permissions, no Play/Firebase code, size ≤ 8 MB). Git has no global identity on this machine; commit with `git -c user.name=sebas -c user.email=sbstnrtzcvd@gmail.com`. The skeleton builds and the debug app launches on the emulator (placeholder screen only, no app theme yet).
+Repo: https://github.com/SebastianOrtizA/puzzle-hub (public, `origin/main`). CI (`.github/workflows/pr.yml`) runs on JDK 21: Direct-build guards (no network permissions, no Play/Firebase code, size ≤ 8 MB), `testDirectDebugUnitTest` and `:core:engine:jvmTest`. Git has no global identity on this machine; commit with `git -c user.name=sebas -c user.email=sbstnrtzcvd@gmail.com`. Several local commits may not be pushed yet: check `git status` / `git log origin/main..`.
 
-**Next: week-1 technology test** (`docs/roadmap.md`, Foundation): an app theme with no title bar, the Switches 5×5 board drawn on a canvas, a mock 30×16 Mines board with pinch/pan, and a TalkBack layer over 480 cells with Flag/Chord custom actions. Measure against the six go/no-go criteria, then decide whether Kotlin stays. Full plan: `docs/`.
+**Week-1 technology test: done except the founder task** (details and numbers in `docs/roadmap.md`). The spike lives in `app/src/main/java/app/puzzles/spike/` (Switches canvas, mock 30×16 Mines with pinch/pan and TalkBack layer, 4×4 Slide with 100 ms slide) and is throwaway. Results: cold start 232 ms (Xiaomi 15), Mines pinch/pan passes, Slide provisional pass (trace coverage partial), APK 0.79 MB. TalkBack custom actions on a real device were deprioritised. Criterion 6 (founder writes Switches `reduce`, undo and save in ≤ 2 days, hook `onCellTap` in `SwitchesBoard.kt`) is pending and decides whether Kotlin stays.
+
+**`:core:engine` (KMP, JVM target only) has:** `SplitMix64`, `Pcg32`, `fnv1a64`, `dailySeed` with reference-vector tests. **Next:** `GameEngine` / `Reduction` / events, `History` (event-sourced undo), `SaveEnvelope` (adds kotlinx.serialization, Apache-2.0), then detekt + ktlint with the `ForbiddenImport` rule, then `:core:board` and `:core:designsystem` extracted from the spike. Full plan: `docs/`.
 
 ## Dev machine notes (Windows)
 - Build in PowerShell with `JAVA_HOME` set: `$env:JAVA_HOME="C:\Program Files\Eclipse Adoptium\jdk-25.0.4.101-hotspot"; .\gradlew.bat assembleDirectDebug`. `java` is not on the Git Bash PATH, so `./gradlew` fails there. Do not use `cmd /c` (it resolves to msys).
@@ -15,12 +17,17 @@ Repo: https://github.com/SebastianOrtizA/puzzle-hub (public, `origin/main`). CI 
 - Emulator: AVD `pixel_7_-_api_36_0`, start it from Android Studio Device Manager. Install and launch: `adb install -r app\build\outputs\apk\direct\debug\app-direct-debug.apk` then `adb shell am start -n app.puzzles/.MainActivity`.
 - Screenshots: `adb shell screencap -p /sdcard/s.png` then `adb pull`. Do not redirect `adb exec-out` in PowerShell (corrupts binary).
 - Versions: Gradle 9.6.0, AGP 9.5.0 (built-in Kotlin, so no kotlin-android plugin), Kotlin 2.4.21, compileSdk 37.
+- Two devices are usually attached (emulator + Xiaomi 15, serial `17b8fd13`): always pass `adb -s <serial>` and set `$env:ANDROID_SERIAL` for Gradle.
+- Xiaomi 15 (HyperOS) needs Developer options → **Install via USB** and **USB debugging (Security settings)** both on, or installs and input injection fail (`INSTALL_GRANT_RUNTIME_PERMISSIONS` / `INJECT_EVENTS`). Toggling can drop the USB connection: replug and accept the prompt. Gradle `connected*AndroidTest` may still fail on the `-g` flag; install the APKs by hand instead.
+- Benchmarks: build with `.\gradlew.bat :benchmark:assembleBenchmarkRelease`, `adb install -r` both `app\build\outputs\apk\direct\benchmarkRelease\app-direct-benchmarkRelease.apk` and `benchmark\build\outputs\apk\benchmarkRelease\benchmark-benchmarkRelease.apk`, then `adb -s <serial> shell am instrument -w -e class app.puzzles.benchmark.<Class> -e additionalTestOutputDir /sdcard/Download -e no-isolated-storage true app.puzzles.benchmark/androidx.test.runner.AndroidJUnitRunner`. Classes: `StartupBenchmark`, `MinesGestureBenchmark`, `SlideBenchmark`. On the emulator add `-e androidx.benchmark.suppressErrors EMULATOR`. Do not pipe the output through `Select-Object -Last N` if you need every test's result.
+- Judge jank from Perfetto FrameTimeline `jank_type` (pull the `.perfetto-trace` from `/sdcard/Download`, query with the `perfetto` Python package), not from `frameOverrunMs` percentiles: Buffer Stuffing inflates those. `dumpsys gfxinfo` reports 0 frames on the Xiaomi. The phone runs 60 or 120 Hz depending on the moment.
+- Git Bash has no `python`; use PowerShell for Python.
 
 ## Stack
 Kotlin + Jetpack Compose (Material 3). Game logic in pure Kotlin Multiplatform modules (`commonMain` only, no Android imports). Hilt for DI, Navigation 3, Room (stats), DataStore (settings), kotlinx.serialization (saves).
 
 ## Module layout (target)
-`:app` · `:core:engine` (KMP) · `:core:board` · `:core:designsystem` · `:core:data` · `:core:testing` · `:feature:hub|stats|settings|tipjar` · `:tipjar:play` / `:tipjar:noop` · `:games:<id>:engine` (KMP) · `:games:<id>:ui` · `:benchmark`. Only `:app` exists so far.
+`:app` · `:core:engine` (KMP) · `:core:board` · `:core:designsystem` · `:core:data` · `:core:testing` · `:feature:hub|stats|settings|tipjar` · `:tipjar:play` / `:tipjar:noop` · `:games:<id>:engine` (KMP) · `:games:<id>:ui` · `:benchmark`. Exist so far: `:app`, `:benchmark`, `:core:engine`.
 
 ## Rules
 - Engines are pure `commonMain`. A game implements `GameEngine<S, A, C>`; `reduce` is synchronous, pure and under 1 ms.
