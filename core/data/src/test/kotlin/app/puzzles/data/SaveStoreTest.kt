@@ -19,12 +19,12 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 @Serializable
-data class Count(val n: Int)
+internal data class Count(val n: Int)
 
 @Serializable
-data object Inc
+internal data object Inc
 
-private object CountEngine : GameEngine<Count, Inc, Unit> {
+internal object CountEngine : GameEngine<Count, Inc, Unit> {
     override val id = GameId("count")
     override val generatorVersion = 1
     override val saveVersion = 1
