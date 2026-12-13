@@ -17,7 +17,7 @@ Exit: CI green; Direct APK installs with no permissions.
 1. Cold start median ≤ 900 ms on the A52 (release + baseline profile) — **pending device**: `:benchmark` `StartupBenchmark` written
 2. Mines pinch/pan ≤ 1% janky frames — **pending device**: `MinesGestureBenchmark` runs end to end on the emulator (numbers not valid there)
 3. TalkBack over 480 cells: row-major order, Flag/Chord actions, live-region announcements, no frame > 16 ms — **partial**: 480 nodes in row-major order and live region confirmed via uiautomator on emulator; custom actions under real TalkBack and frame time still to check
-4. 100 ms slide at 60 fps — **not started** (needs a tile-slide spike)
+4. 100 ms slide at 60 fps — **built, unmeasured**: `SlideBoard.kt` (4×4, one canvas, progress read in draw scope only); needs a frame-time run on a device
 5. Direct APK ≤ 6 MB — **pass**: 0.79 MB release (R8 + shrink)
 6. Founder writes Switches `reduce`, undo and save in ≤ 2 days — **pending founder** (hook: `onCellTap` in `SwitchesBoard.kt`)
 

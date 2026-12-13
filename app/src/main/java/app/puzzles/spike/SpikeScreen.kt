@@ -39,8 +39,11 @@ fun SpikeScreen() {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 FilterChip(tab == 0, { tab = 0 }, { Text(stringResource(R.string.spike_tab_switches)) })
                 FilterChip(tab == 1, { tab = 1 }, { Text(stringResource(R.string.spike_tab_mines)) })
+                FilterChip(tab == 2, { tab = 2 }, { Text(stringResource(R.string.spike_tab_slide)) })
             }
-            if (tab == 0) {
+            if (tab == 2) {
+                SlideBoard(colors)
+            } else if (tab == 0) {
                 SwitchesBoard(MockSwitchesLit, colors)
             } else {
                 MinesBoard(mines, colors, Modifier.fillMaxWidth().weight(1f))
