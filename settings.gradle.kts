@@ -17,3 +17,4 @@ dependencyResolutionManagement {
 rootProject.name = "Puzzles"
 include(":app")
 include(":benchmark")
+include(":core:engine")
