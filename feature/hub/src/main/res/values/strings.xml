@@ -6,4 +6,5 @@
     <string name="hub_all_games">All games</string>
     <string name="stats_line">Played %1$d · Won %2$d · Best %3$s · Daily streak %4$d</string>
     <string name="stats_none">–</string>
+    <string name="hub_settings">Settings</string>
 </resources>

@@ -3,6 +3,7 @@ package app.puzzles.feature.hub
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -15,6 +16,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -29,7 +31,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 @Composable
-fun HubRoute(onOpenGame: (String) -> Unit, modifier: Modifier = Modifier, viewModel: HubViewModel = hiltViewModel()) {
+fun HubRoute(onOpenGame: (String) -> Unit, onOpenSettings: () -> Unit, modifier: Modifier = Modifier, viewModel: HubViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     DisposableEffect(lifecycle, viewModel) {
@@ -37,14 +39,17 @@ fun HubRoute(onOpenGame: (String) -> Unit, modifier: Modifier = Modifier, viewMo
         lifecycle.addObserver(observer)
         onDispose { lifecycle.removeObserver(observer) }
     }
-    HubScreen(state, onOpenGame, modifier)
+    HubScreen(state, onOpenGame, onOpenSettings, modifier)
 }
 
 @Composable
-fun HubScreen(state: HubUiState, onOpenGame: (String) -> Unit, modifier: Modifier = Modifier) {
+fun HubScreen(state: HubUiState, onOpenGame: (String) -> Unit, onOpenSettings: () -> Unit, modifier: Modifier = Modifier) {
     Surface(modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
         Column(Modifier.safeDrawingPadding().padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            Text(stringResource(R.string.hub_title), style = MaterialTheme.typography.headlineMedium)
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Text(stringResource(R.string.hub_title), Modifier.weight(1f), style = MaterialTheme.typography.headlineMedium)
+                TextButton(onClick = onOpenSettings) { Text(stringResource(R.string.hub_settings)) }
+            }
             val game = state.continueGame
             if (game != null) ContinueCard(game, state.continueEntry?.difficulty.orEmpty(), onOpenGame)
             Text(stringResource(R.string.hub_all_games), style = MaterialTheme.typography.titleMedium)

@@ -6,4 +6,5 @@
     <string name="hub_all_games">Tous les jeux</string>
     <string name="stats_line">Parties %1$d · Gagnées %2$d · Meilleur %3$s · Série quotidienne %4$d</string>
     <string name="stats_none">–</string>
+    <string name="hub_settings">Paramètres</string>
 </resources>

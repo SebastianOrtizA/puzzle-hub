@@ -5,6 +5,7 @@ import app.puzzles.data.HubStore
 import app.puzzles.data.SaveStore
 import app.puzzles.data.SaveWriter
 import app.puzzles.data.SessionStore
+import app.puzzles.data.createSettingsRepository
 import app.puzzles.data.stats.StatsDatabase
 import app.puzzles.data.stats.StatsRepository
 import dagger.Module
@@ -35,4 +36,7 @@ object DataModule {
     /** Room opens the file lazily on the first query, so this costs nothing at cold start. */
     @Provides @Singleton
     fun statsRepository(@ApplicationContext context: Context) = StatsRepository(StatsDatabase.create(context).results())
+
+    @Provides @Singleton
+    fun settingsRepository(@ApplicationContext context: Context) = createSettingsRepository(context)
 }
