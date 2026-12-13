@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="switches_a11y_summary">Griglia di interruttori, %1$d per %2$d, %3$d accesi</string>
+    <string name="switches_a11y_solved">Griglia di interruttori, %1$d per %2$d, risolta</string>
+    <string name="switches_a11y_cell_on">Riga %1$d, colonna %2$d, acceso</string>
+    <string name="switches_a11y_cell_off">Riga %1$d, colonna %2$d, spento</string>
+    <string name="switches_hint_tap">Tocca l’interruttore evidenziato.</string>
+    <string name="switches_undo">Annulla</string>
+    <string name="switches_redo">Ripeti</string>
+    <string name="switches_new_game">Nuova partita</string>
+    <string name="switches_hint">Suggerimento</string>
+    <string name="switches_solved_message">Risolto!</string>
+</resources>

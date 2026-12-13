@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="switches_a11y_summary">Grille d’interrupteurs, %1$d sur %2$d, %3$d allumés</string>
+    <string name="switches_a11y_solved">Grille d’interrupteurs, %1$d sur %2$d, résolue</string>
+    <string name="switches_a11y_cell_on">Ligne %1$d, colonne %2$d, allumé</string>
+    <string name="switches_a11y_cell_off">Ligne %1$d, colonne %2$d, éteint</string>
+    <string name="switches_hint_tap">Touchez l’interrupteur en surbrillance.</string>
+    <string name="switches_undo">Annuler</string>
+    <string name="switches_redo">Rétablir</string>
+    <string name="switches_new_game">Nouvelle partie</string>
+    <string name="switches_hint">Indice</string>
+    <string name="switches_solved_message">Résolu !</string>
+</resources>

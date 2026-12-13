@@ -10,9 +10,9 @@ import app.puzzles.design.PuzzleColors
 
 /**
  * Draws an [n]x[n] Switches board filling the scope. Pure function of [lit] and [colors], so it can be
- * screenshot-tested. Lit cells carry a dot, so state is never colour-only.
+ * screenshot-tested. Lit cells carry a dot, so state is never colour-only. [hintCell] gets a thick ring.
  */
-fun DrawScope.drawSwitchesBoard(lit: BooleanArray, n: Int, colors: PuzzleColors) {
+fun DrawScope.drawSwitchesBoard(lit: BooleanArray, n: Int, colors: PuzzleColors, hintCell: Int? = null) {
     val gap = 6.dp.toPx()
     val cell = (size.width - gap * (n + 1)) / n
     val radius = CornerRadius(4.dp.toPx())
@@ -26,6 +26,9 @@ fun DrawScope.drawSwitchesBoard(lit: BooleanArray, n: Int, colors: PuzzleColors)
         } else {
             drawRoundRect(colors.surfaceContainer, topLeft, sz, radius)
             drawRoundRect(colors.boardLineMinor, topLeft, sz, radius, style = Stroke(2.dp.toPx()))
+        }
+        if (hintCell == r * n + c) {
+            drawRoundRect(colors.primary, topLeft, sz, radius, style = Stroke(4.dp.toPx()))
         }
     }
 }

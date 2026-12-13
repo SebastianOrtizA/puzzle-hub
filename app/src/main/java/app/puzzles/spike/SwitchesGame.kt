@@ -29,6 +29,7 @@ import app.puzzles.games.switches.SwitchesAction
 import app.puzzles.games.switches.SwitchesConfig
 import app.puzzles.games.switches.SwitchesEngine
 import app.puzzles.games.switches.SwitchesState
+import app.puzzles.games.switches.ui.SwitchesGameScreen
 
 /** Real Switches on the spike board: engine + [History] undo/redo + [SaveStore] write after every move. */
 @Composable
@@ -52,24 +53,12 @@ fun SwitchesGame(colors: PuzzleColors, modifier: Modifier = Modifier) {
         writer.submit(SwitchesEngine, next)
     }
 
-    val state = history.current
-    Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        SwitchesBoard(
-            lit = state.lit.toBooleanArray(),
-            colors = colors,
-            onCellTap = { cell -> update(history.apply(SwitchesEngine, SwitchesAction.Tap(cell)).first) },
-        )
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button(onClick = { update(history.undo(SwitchesEngine)) }, enabled = history.canUndo) {
-                Text(stringResource(R.string.spike_undo))
-            }
-            Button(onClick = { update(history.redo(SwitchesEngine)) }, enabled = history.canRedo) {
-                Text(stringResource(R.string.spike_redo))
-            }
-            Button(onClick = { update(newGame(System.nanoTime())) }) { Text(stringResource(R.string.spike_new_game)) }
-        }
-        if (SwitchesEngine.isSolved(state)) Text(stringResource(R.string.spike_switches_solved))
-    }
+    SwitchesGameScreen(
+        history = history,
+        onHistoryChange = ::update,
+        onNewGame = { update(newGame(System.nanoTime())) },
+        modifier = modifier,
+    )
 }
 
 private fun newGame(seed: Long) =

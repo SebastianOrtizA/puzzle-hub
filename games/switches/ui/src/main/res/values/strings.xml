@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="switches_a11y_summary">Switches board, %1$d by %2$d, %3$d lit</string>
+    <string name="switches_a11y_solved">Switches board, %1$d by %2$d, solved</string>
+    <string name="switches_a11y_cell_on">Row %1$d, column %2$d, lit</string>
+    <string name="switches_a11y_cell_off">Row %1$d, column %2$d, off</string>
+    <string name="switches_hint_tap">Tap the highlighted switch.</string>
+    <string name="switches_undo">Undo</string>
+    <string name="switches_redo">Redo</string>
+    <string name="switches_new_game">New game</string>
+    <string name="switches_hint">Hint</string>
+    <string name="switches_solved_message">Solved!</string>
+</resources>
