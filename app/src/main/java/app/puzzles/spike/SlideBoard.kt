@@ -12,17 +12,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.nativeCanvas
-import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.dp
 import app.puzzles.R
+import app.puzzles.board.drawSlideBoard
 import app.puzzles.design.PuzzleColors
 import kotlinx.coroutines.launch
 
@@ -87,24 +82,9 @@ fun SlideBoard(colors: PuzzleColors, modifier: Modifier = Modifier) {
                 }
             },
     ) {
-        val gap = 4.dp.toPx()
-        val cell = (size.width - gap * (SLIDE_N + 1)) / SLIDE_N
-        val radius = CornerRadius(6.dp.toPx())
-        drawRoundRect(colors.boardBg, size = size, cornerRadius = CornerRadius(12.dp.toPx()))
-        paint.textSize = cell * 0.4f
-        paint.color = colors.onSurface.toArgb()
-        for (i in 0 until SLIDE_N * SLIDE_N) {
-            val n = state.tiles[i]
-            if (n == 0) continue
-            var x = gap + (i % SLIDE_N) * (cell + gap)
-            var y = gap + (i / SLIDE_N) * (cell + gap)
-            if (i == state.movingCell) {
-                val p = state.progress.value // read in draw scope only
-                x += state.dx * (cell + gap) * p
-                y += state.dy * (cell + gap) * p
-            }
-            drawRoundRect(colors.cellGiven, Offset(x, y), Size(cell, cell), radius)
-            drawContext.canvas.nativeCanvas.drawText(n.toString(), x + cell / 2, y + cell / 2 + paint.textSize / 3, paint)
-        }
+        drawSlideBoard(
+            state.tiles, SLIDE_N, colors, paint, state.movingCell, state.dx, state.dy,
+            state.progress.value, // read in draw scope only
+        )
     }
 }

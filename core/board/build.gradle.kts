@@ -21,6 +21,7 @@ kotlin {
 dependencies {
     implementation(platform(libs.compose.bom))
     api(libs.compose.ui)
+    implementation(project(":core:designsystem"))
     implementation(libs.compose.foundation)
     testImplementation(kotlin("test-junit"))
     testImplementation(libs.junit)
