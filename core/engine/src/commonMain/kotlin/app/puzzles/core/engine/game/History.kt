@@ -66,7 +66,13 @@ class History<S : Any, A : Any> private constructor(
                 state = engine.reduce(state, actions[i]).state
                 if ((i + 1) % snapshotInterval == 0) snaps[i + 1] = state
             }
-            val bounded = if (snaps.size <= maxSnapshots) snaps else snaps.entries.toList().takeLast(maxSnapshots).associate { it.key to it.value }
+            val bounded = if (snaps.size <=
+                maxSnapshots
+            ) {
+                snaps
+            } else {
+                snaps.entries.toList().takeLast(maxSnapshots).associate { it.key to it.value }
+            }
             return History(initial, actions.toList(), cursor, state, bounded, snapshotInterval, maxSnapshots)
         }
     }

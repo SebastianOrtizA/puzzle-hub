@@ -1,3 +1,5 @@
+@file:Suppress("StringShouldBeRawString") // escaped JSON snippets are clearer than raw strings ending in a quote
+
 package app.puzzles.core.engine.game
 
 import kotlin.test.Test
@@ -9,8 +11,10 @@ import kotlin.test.assertNull
  * Fixtures are kept forever: never edit or delete [V1_FIXTURE] / [V2_FIXTURE]; add a new one per
  * save version. Both must keep loading with the current engine.
  */
-private const val V1_FIXTURE = """{"format":1,"gameId":"toy","saveVersion":1,"generatorVersion":1,"payload":{"initial":{"sum":0,"rngState":1,"rngInc":3},"actions":[{"type":"spawn"},{"type":"spawn"}],"cursor":1}}"""
-private const val V2_FIXTURE = """{"format":1,"gameId":"toy","saveVersion":2,"generatorVersion":1,"payload":{"initial":{"total":0,"rngState":1,"rngInc":3},"actions":[{"type":"spawn"},{"type":"spawn"}],"cursor":1}}"""
+private const val V1_FIXTURE = """{"format":1,"gameId":"toy","saveVersion":1,"generatorVersion":1,"payload":
+    {"initial":{"sum":0,"rngState":1,"rngInc":3},"actions":[{"type":"spawn"},{"type":"spawn"}],"cursor":1}}"""
+private const val V2_FIXTURE = """{"format":1,"gameId":"toy","saveVersion":2,"generatorVersion":1,"payload":
+    {"initial":{"total":0,"rngState":1,"rngInc":3},"actions":[{"type":"spawn"},{"type":"spawn"}],"cursor":1}}"""
 
 class SaveCodecTest {
     private fun live(): History<Toy, ToyAction> {

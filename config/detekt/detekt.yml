@@ -1,0 +1,26 @@
+# Only deviations from the detekt defaults live here.
+style:
+  ForbiddenImport:
+    active: true
+    # Randomness only through our own Pcg32 / SplitMix64 (frozen generators).
+    forbiddenImports:
+      - value: 'kotlin.random.*'
+        reason: 'Use Pcg32 / SplitMix64'
+      - value: 'java.util.Random'
+        reason: 'Use Pcg32 / SplitMix64'
+      - value: 'java.util.concurrent.ThreadLocalRandom'
+        reason: 'Use Pcg32 / SplitMix64'
+      - value: 'java.security.SecureRandom'
+        reason: 'Use Pcg32 / SplitMix64'
+
+  MaxLineLength:
+    maxLineLength: 140
+
+  MagicNumber:
+    # Frozen PRNG / hash constants are the point of this package.
+    excludes: ['**/random/**', '**/test/**', '**/commonTest/**', '**/jvmTest/**']
+
+complexity:
+  LongParameterList:
+    allowedFunctionParameters: 6
+    allowedConstructorParameters: 7

@@ -1,6 +1,8 @@
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
     alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.detekt)
+    alias(libs.plugins.ktlint)
 }
 
 kotlin {
@@ -12,3 +14,11 @@ kotlin {
         commonTest.dependencies { implementation(kotlin("test")) }
     }
 }
+
+detekt {
+    config.setFrom(rootProject.file("config/detekt/detekt.yml"))
+    buildUponDefaultConfig = true
+}
+
+// The plain `detekt` task has no sources in a KMP module; run the type-resolved JVM tasks from `check`.
+tasks.named("check") { dependsOn("detektMainJvm", "detektTestJvm") }

@@ -29,7 +29,11 @@ class RandomTest {
     @Test fun boundedStaysInRangeAndCoversAllValues() {
         val r = Pcg32(1, 1)
         val seen = BooleanArray(7)
-        repeat(2000) { val v = r.nextInt(7); assertTrue(v in 0..6); seen[v] = true }
+        repeat(2000) {
+            val v = r.nextInt(7)
+            assertTrue(v in 0..6)
+            seen[v] = true
+        }
         assertTrue(seen.all { it })
     }
 
@@ -42,8 +46,10 @@ class RandomTest {
     }
 
     @Test fun shuffleIsPermutationAndDeterministic() {
-        val a = IntArray(52) { it }; val b = IntArray(52) { it }
-        Pcg32(99, 5).shuffle(a); Pcg32(99, 5).shuffle(b)
+        val a = IntArray(52) { it }
+        val b = IntArray(52) { it }
+        Pcg32(99, 5).shuffle(a)
+        Pcg32(99, 5).shuffle(b)
         assertContentEquals(a, b)
         assertEquals((0 until 52).toList(), a.sorted())
         assertTrue(a.indices.any { a[it] != it })

@@ -46,20 +46,24 @@ class Pcg32 private constructor(state: Long, val inc: Long, @Suppress("UNUSED_PA
     fun shuffle(a: IntArray) {
         for (i in a.size - 1 downTo 1) {
             val j = nextInt(i + 1)
-            val t = a[i]; a[i] = a[j]; a[j] = t
+            val t = a[i]
+            a[i] = a[j]
+            a[j] = t
         }
     }
 
     fun <T> shuffle(a: MutableList<T>) {
         for (i in a.size - 1 downTo 1) {
             val j = nextInt(i + 1)
-            val t = a[i]; a[i] = a[j]; a[j] = t
+            val t = a[i]
+            a[i] = a[j]
+            a[j] = t
         }
     }
 
     companion object {
         private const val MULT = 6364136223846793005L
-        private val MASK32 = 0xFFFFFFFFuL
+        private const val MASK32 = 0xFFFFFFFFuL
 
         /** Restore from a saved [state] and [inc]. */
         fun restore(state: Long, inc: Long): Pcg32 = Pcg32(state, inc, Unit)

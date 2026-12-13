@@ -6,13 +6,7 @@ import kotlinx.serialization.json.JsonElement
 
 /** On-disk wrapper of one game save: `{format, gameId, saveVersion, generatorVersion, payload}`. */
 @Serializable
-data class SaveEnvelope(
-    val format: Int,
-    val gameId: String,
-    val saveVersion: Int,
-    val generatorVersion: Int,
-    val payload: JsonElement,
-) {
+data class SaveEnvelope(val format: Int, val gameId: String, val saveVersion: Int, val generatorVersion: Int, val payload: JsonElement) {
     companion object {
         const val FORMAT = 1
     }
@@ -30,6 +24,7 @@ sealed interface LoadResult<out S : Any, out A : Any> {
     data class Broken(val reason: String) : LoadResult<Nothing, Nothing>
 }
 
+@Suppress("ImplicitDefaultLocale") // detekt mistakes the `format` property for String.format
 object SaveCodec {
     private val json = Json { encodeDefaults = true }
 
@@ -55,7 +50,7 @@ object SaveCodec {
                 LoadResult.Loaded(history, env.saveVersion.takeIf { it < engine.saveVersion })
             }
         }
-    } catch (e: Exception) {
+    } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
         // Corrupt JSON, schema mismatch, bad cursor or a failing migration: all mean "broken".
         LoadResult.Broken(e.message ?: e::class.simpleName ?: "unreadable")
     }

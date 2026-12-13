@@ -17,7 +17,10 @@ class HistoryTest {
         val states = mutableListOf<Toy>()
         var h = History.start<Toy, ToyAction>(ToyEngine.newGame(Unit, 42), 4)
         states += h.current
-        repeat(20) { h = h.apply(ToyEngine, ToyAction.Spawn).first; states += h.current }
+        repeat(20) {
+            h = h.apply(ToyEngine, ToyAction.Spawn).first
+            states += h.current
+        }
         for (i in 19 downTo 0) {
             h = h.undo(ToyEngine)
             assertEquals(states[i], h.current)
@@ -60,7 +63,13 @@ class HistoryTest {
     @Test fun snapshotCapStillUndoesCorrectly() {
         var h = History.start<Toy, ToyAction>(ToyEngine.newGame(Unit, 7), snapshotInterval = 2, maxSnapshots = 3)
         val states = mutableListOf(h.current)
-        repeat(30) { h = h.apply(ToyEngine, ToyAction.Spawn).first; states += h.current }
-        for (i in 29 downTo 0) { h = h.undo(ToyEngine); assertEquals(states[i], h.current) }
+        repeat(30) {
+            h = h.apply(ToyEngine, ToyAction.Spawn).first
+            states += h.current
+        }
+        for (i in 29 downTo 0) {
+            h = h.undo(ToyEngine)
+            assertEquals(states[i], h.current)
+        }
     }
 }

@@ -13,8 +13,13 @@ internal data class Toy(val total: Int, val rngState: Long, val rngInc: Long)
 
 @Serializable
 internal sealed interface ToyAction {
-    @Serializable @SerialName("spawn") data object Spawn : ToyAction
-    @Serializable @SerialName("illegal") data object Illegal : ToyAction
+    @Serializable
+    @SerialName("spawn")
+    data object Spawn : ToyAction
+
+    @Serializable
+    @SerialName("illegal")
+    data object Illegal : ToyAction
 }
 
 /** Save version 2 renamed `Toy.sum` to `Toy.total`; version 1 saves are kept as fixtures. */

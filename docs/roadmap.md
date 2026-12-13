@@ -23,7 +23,7 @@ Exit: CI green; Direct APK installs with no permissions.
 
 If (3) fails → `ExploreByTouchHelper` fallback; if (6) fails badly → Flutter re-spike.
 
-**Foundation progress (Dec 2026):** `:core:engine` started: `SplitMix64`, `Pcg32` (Lemire + Fisher–Yates), `fnv1a64`, `dailySeed` done and tested against reference vectors (commit `f3fdcf6`). Done: `GameEngine`/`Reduction`/events, `History`. Done: `SaveEnvelope`/`SaveCodec` (kotlinx.serialization 1.13.0, Apache-2.0). Next: detekt/ktlint with the `ForbiddenImport` rule, then `:core:board` and `:core:designsystem` extracted from the spike.
+**Foundation progress (Dec 2026):** `:core:engine` started: `SplitMix64`, `Pcg32` (Lemire + Fisher–Yates), `fnv1a64`, `dailySeed` done and tested against reference vectors (commit `f3fdcf6`). Done: `GameEngine`/`Reduction`/events, `History`. Done: `SaveEnvelope`/`SaveCodec` (kotlinx.serialization 1.13.0, Apache-2.0). Done: detekt + ktlint with the `ForbiddenImport` rule (in `check` and CI). Next: `:core:board` and `:core:designsystem` extracted from the spike.
 
 Weeks 2–4: `:core:engine`, `:core:board`, `:core:data`, `:core:designsystem`; Hub with Continue + thumbnails; settings; stats; daily framework; Switches to full definition of done; release pipeline to Play internal. In parallel (agents): Sudoku engine; tokens v1; locale scaffolding.
 
