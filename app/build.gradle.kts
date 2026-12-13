@@ -53,6 +53,8 @@ kotlin {
 dependencies {
     implementation(project(":core:board"))
     implementation(project(":core:designsystem"))
+    implementation(project(":core:data"))
+    implementation(project(":games:switches:engine"))
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.ui)
     implementation(libs.compose.material3)

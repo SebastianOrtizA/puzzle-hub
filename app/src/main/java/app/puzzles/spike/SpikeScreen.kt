@@ -44,7 +44,7 @@ fun SpikeScreen() {
             if (tab == 2) {
                 SlideBoard(colors)
             } else if (tab == 0) {
-                SwitchesBoard(MockSwitchesLit, colors)
+                SwitchesGame(colors)
             } else {
                 MinesBoard(mines, colors, Modifier.fillMaxWidth().weight(1f))
                 Text(

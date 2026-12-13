@@ -3,7 +3,9 @@ package app.puzzles.spike
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -33,14 +35,22 @@ fun SwitchesBoard(
     lit: BooleanArray,
     colors: PuzzleColors,
     modifier: Modifier = Modifier,
-    @Suppress("UNUSED_PARAMETER") onCellTap: (Int) -> Unit = {}, // founder: wire to reduce()
+    onCellTap: (Int) -> Unit = {},
 ) {
     val description = stringResource(R.string.spike_switches_board, lit.count { it })
     Canvas(
         modifier
             .fillMaxWidth()
             .aspectRatio(1f)
-            .semantics { contentDescription = description },
+            .semantics { contentDescription = description }
+            .pointerInput(Unit) {
+                detectTapGestures { p ->
+                    val cell = size.width / SWITCHES_SIZE.toFloat()
+                    val col = (p.x / cell).toInt().coerceIn(0, SWITCHES_SIZE - 1)
+                    val row = (p.y / cell).toInt().coerceIn(0, SWITCHES_SIZE - 1)
+                    onCellTap(row * SWITCHES_SIZE + col)
+                }
+            },
     ) {
         drawSwitchesBoard(lit, SWITCHES_SIZE, colors)
     }

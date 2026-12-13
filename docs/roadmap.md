@@ -19,7 +19,7 @@ Exit: CI green; Direct APK installs with no permissions.
 3. TalkBack over 480 cells: row-major order, Flag/Chord actions, live-region announcements, no frame > 16 ms — **partial, deprioritised (Dec 2026)**: 480 nodes in row-major order and live region confirmed via uiautomator on the emulator; custom actions under real TalkBack never tested on a device. Not blocking; revisit during the Switches/Mines definition-of-done TalkBack walkthrough. Fallback if it fails: `ExploreByTouchHelper`.
 4. 100 ms slide at 60 fps — **provisional PASS on Xiaomi 15** (`SlideBenchmark`, 3 runs, self-checks that ≥ 24 slides happened): FrameTimeline shows 0 app deadline misses in 2 of 3 runs and 1 in the third (first frame after the tab switch, 16.6 ms); every other frame ≤ 7 ms. **Caveat:** the trace covered only ~100 frames (~0.85 s, 120 Hz) where ~290 were expected for 24 slides, so coverage is partial; re-verify with frame-callback logging before treating as final. `dumpsys gfxinfo` reports 0 frames on this phone, so do not use it here.
 5. Direct APK ≤ 6 MB — **pass**: 0.79 MB release (R8 + shrink)
-6. Founder writes Switches `reduce`, undo and save in ≤ 2 days — **pending founder** (hook: `onCellTap` in `SwitchesBoard.kt`)
+6. Switches `reduce`, undo and save — **waived by the founder (Dec 2026); Kotlin stays**. Claude wrote them: `:games:switches:engine` + spike wiring (`SwitchesGame.kt`), verified on the emulator (undo, relaunch keeps the save)
 
 If (3) fails → `ExploreByTouchHelper` fallback; if (6) fails badly → Flutter re-spike.
 
