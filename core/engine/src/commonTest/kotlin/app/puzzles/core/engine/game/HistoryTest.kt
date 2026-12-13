@@ -1,38 +1,10 @@
 package app.puzzles.core.engine.game
 
-import app.puzzles.core.engine.random.Pcg32
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertSame
 import kotlin.test.assertTrue
-
-/** Toy engine: the action adds a random spawn drawn from an RNG stored in the state. */
-private data class Toy(val sum: Int, val rngState: Long, val rngInc: Long)
-
-private sealed interface ToyAction {
-    data object Spawn : ToyAction
-    data object Illegal : ToyAction
-}
-
-private object ToyEngine : GameEngine<Toy, ToyAction, Unit> {
-    override val id = GameId("toy")
-    override val generatorVersion = 1
-    override val saveVersion = 1
-    override fun newGame(config: Unit, seed: Long, isActive: () -> Boolean): Toy {
-        val r = Pcg32(seed, 1)
-        return Toy(0, r.state, r.inc)
-    }
-    override fun reduce(state: Toy, action: ToyAction): Reduction<Toy> = when (action) {
-        ToyAction.Spawn -> {
-            val r = Pcg32.restore(state.rngState, state.rngInc)
-            val v = r.nextInt(100)
-            Reduction(Toy(state.sum + v, r.state, r.inc), listOf(GameEvent.Moved))
-        }
-        ToyAction.Illegal -> Reduction(state, listOf(GameEvent.Rejected("illegal")))
-    }
-    override fun isSolved(state: Toy) = false
-}
 
 class HistoryTest {
     private fun run(n: Int, interval: Int = 4): History<Toy, ToyAction> {

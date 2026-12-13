@@ -1,5 +1,8 @@
 package app.puzzles.core.engine.game
 
+import kotlinx.serialization.KSerializer
+import kotlinx.serialization.json.JsonElement
+
 @kotlin.jvm.JvmInline
 value class GameId(val value: String) {
     init {
@@ -40,4 +43,14 @@ interface GameEngine<S : Any, A : Any, C : Any> {
     fun newGame(config: C, seed: Long, isActive: () -> Boolean = { true }): S
     fun reduce(state: S, action: A): Reduction<S>
     fun isSolved(state: S): Boolean
+
+    val stateSerializer: KSerializer<S>
+    val actionSerializer: KSerializer<A>
+
+    /**
+     * Migrates a save payload ([SavedHistory] as JSON) from version [from] to [from] + 1. Pure.
+     * Called repeatedly until the payload reaches [saveVersion]. Serial names of actions and
+     * state fields are part of the save format: never rename without a migration.
+     */
+    fun migrate(from: Int, json: JsonElement): JsonElement
 }
