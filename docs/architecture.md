@@ -49,7 +49,7 @@ Events: `Moved`, `Rejected(reasonKey)`, `Merged(count)`, `Won`, `Lost`, `Stat(ke
 - PRNG: in-house `SplitMix64` (seeding) + `Pcg32` (streams), Lemire bounded ints, Fisher–Yates; frozen.
 - Daily seed = `splitMix64(fnv1a64("daily|$gameId|v$generatorVersion|$localDate"))`. Per-game `DailySchedule` maps date ranges to generator versions.
 - Generators live in `generators/vN/`, never edited once released (`frozen.txt`, CI check). 200 golden seeds per version.
-- **Sudoku:** bitmask backtracking with MRV counts solutions up to 2. Clues removed in symmetric pairs. Human-technique grader (singles → subsets → pointing/box-line → X-Wing/Swordfish → XY-Wing → chains) also drives hints. Budget on a low-end phone: Easy/Medium p95 ≤ 300 ms, Hard ≤ 2 s; Expert from a bundled bank (~3,000 puzzles, ~120 KB) built by the same frozen generator; background warm queue.
+- **Sudoku:** clues are removed in symmetric pairs only while a human-technique solver can still finish the puzzle at the target level, which also proves the solution unique (an independent backtracking solver checks this in tests). Easy: singles, ≥ 38 clues. Medium: locked candidates, naked pairs. Hard: hidden pairs, triples, X-Wing. Expert: Swordfish, XY-Wing (no chains in v1). The same solver drives hints. Budget on a low-end phone: Easy/Medium p95 ≤ 300 ms, Hard ≤ 2 s; Expert from a bundled bank (~3,000 puzzles, ~120 KB) built by the same frozen generator; background warm queue.
 - **Mines:** generated on first tap with a 3×3 safe zone. Solver: single-cell rules, subset rules, bounded frontier enumeration. If stuck, move mines across the frontier (approach of Simon Tatham's `mines.c`, reimplemented, credited). Expert 30×16/99 p95 ≤ 150 ms.
 - **Merge:** spawns use the `Pcg32` stored in the state.
 
