@@ -35,6 +35,7 @@ private val switchesSpec = GameSpec(
     difficultyOf = { _: SwitchesState -> SWITCHES_DIFFICULTY },
     configFor = { SwitchesConfig(SWITCHES_SIZE) },
     defaultDifficulty = SWITCHES_DIFFICULTY,
+    thumbnail = ::switchesThumbnail,
 )
 
 private val Difficulty.id get() = name.lowercase()
@@ -45,6 +46,7 @@ private val sudokuSpec = GameSpec(
     configFor = { id -> SudokuConfig(Difficulty.entries.first { it.id == id }) },
     defaultDifficulty = Difficulty.EASY.id,
     dailyDifficulty = Difficulty.MEDIUM.id,
+    thumbnail = ::sudokuThumbnail,
 )
 
 private val MinesDifficulty.id get() = name.lowercase()
@@ -62,6 +64,7 @@ private val minesSpec = GameSpec(
     isLost = { it.isLost },
     isStarted = { it.isStarted },
     awaitsFirstMove = { !it.isStarted },
+    thumbnail = ::minesThumbnail,
 )
 
 @HiltViewModel
@@ -111,6 +114,7 @@ private val mergeSpec = GameSpec(
     // Play goes on after the 2048 tile, so the result waits for the game to end or be left.
     winEndsGame = false,
     score = { it.score },
+    thumbnail = ::mergeThumbnail,
 )
 
 @HiltViewModel

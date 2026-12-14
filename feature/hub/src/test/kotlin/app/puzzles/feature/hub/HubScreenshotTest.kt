@@ -3,6 +3,8 @@ package app.puzzles.feature.hub
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import app.puzzles.data.HubEntry
+import app.puzzles.data.Thumbnail
+import java.time.LocalDate
 import app.puzzles.design.PuzzlesTheme
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.github.takahirom.roborazzi.RoborazziOptions
@@ -27,8 +29,20 @@ class HubScreenshotTest {
     @Composable
     private fun Screen() {
         // The hub knows no game module, so any string resource stands in for the game names.
-        val game = HubGame("sample", R.string.hub_title, 1)
-        HubScreen(HubUiState(listOf(game), HubEntry("sample", "5x5", 0L), game), onOpenGame = {}, onOpenSettings = {})
+        val lit = Thumbnail(width = 5, cells = "..#.." + ".###." + "##.##" + ".###." + "..#..")
+        val mixed = Thumbnail(width = 4, cells = "cf.." + "ox.c" + "12.." + "5431")
+        val games = listOf(
+            HubGame("a", R.string.hub_title, 1, lit, { it.gameSwitches }),
+            HubGame("b", R.string.hub_title, 2, mixed, { it.gameMines }),
+            HubGame("c", R.string.hub_title, 3, mixed, { it.gameMerge }),
+        )
+        val entry = HubEntry("a", "5x5", 0L, daily = true, elapsedMs = 271_000, thumbnail = lit)
+        HubScreen(
+            HubUiState(games, entry, games.first(), LocalDate.of(2026, 1, 15), mapOf("a" to false, "b" to true)),
+            showTimer = true,
+            onOpenGame = {},
+            onOpenSettings = {},
+        )
     }
 
     private fun capture(name: String, dark: Boolean = false, fontScale: Float = 1f, content: @Composable () -> Unit) {

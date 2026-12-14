@@ -10,4 +10,8 @@
     <string name="hub_settings">Ajustes</string>
     <string name="new_game_started">Nueva partida iniciada</string>
     <string name="new_game_undo">Deshacer</string>
+    <string name="hub_daily_new">Diario: sin jugar</string>
+    <string name="hub_daily_started">Diario: en curso</string>
+    <string name="hub_daily_done">Diario: completado</string>
+    <string name="hub_daily">Diario</string>
 </resources>

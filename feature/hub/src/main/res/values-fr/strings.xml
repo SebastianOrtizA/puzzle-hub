@@ -10,4 +10,8 @@
     <string name="hub_settings">Paramètres</string>
     <string name="new_game_started">Nouvelle partie lancée</string>
     <string name="new_game_undo">Annuler</string>
+    <string name="hub_daily_new">Du jour : à jouer</string>
+    <string name="hub_daily_started">Du jour : en cours</string>
+    <string name="hub_daily_done">Du jour : terminée</string>
+    <string name="hub_daily">Du jour</string>
 </resources>

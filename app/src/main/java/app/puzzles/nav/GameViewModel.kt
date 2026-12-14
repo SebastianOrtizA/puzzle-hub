@@ -11,12 +11,14 @@ import app.puzzles.core.engine.game.GameEvent
 import app.puzzles.core.engine.game.History
 import app.puzzles.core.engine.game.Reduction
 import app.puzzles.core.engine.random.dailySeed
+import app.puzzles.data.DailyMark
 import app.puzzles.data.HubEntry
 import app.puzzles.data.HubStore
 import app.puzzles.data.SaveStore
 import app.puzzles.data.SaveWriter
 import app.puzzles.data.SessionMeta
 import app.puzzles.data.SessionStore
+import app.puzzles.data.Thumbnail
 import app.puzzles.data.stats.GameResult
 import app.puzzles.data.stats.StatsRepository
 import app.puzzles.data.stats.StatsSummary
@@ -55,6 +57,8 @@ class GameSpec<S : Any, A : Any, C : Any>(
     val winEndsGame: Boolean = true,
     /** For games ranked by points; null otherwise. */
     val score: (S) -> Long? = { null },
+    /** The board as the Hub draws it; null for none. */
+    val thumbnail: (S) -> Thumbnail? = { null },
     /** True for a board in progress even with nothing to undo, so that replacing it can be taken back. */
     val isStarted: (S) -> Boolean = { false },
     /** True while the clock waits for a first move. */
@@ -126,7 +130,8 @@ abstract class GameViewModel<S : Any, A : Any, C : Any>(
         stats.streaks(id) { today() }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     init {
-        viewModelScope.launch(io) { for (write in diskWrites) write() }
+        // Not cancellable: what is queued when the screen closes still has to reach the disk.
+        viewModelScope.launch(NonCancellable + io) { for (write in diskWrites) write() }
         moveDailyToItsSlot(store, sessions, id)
         val wasDaily = sessions.isDailyActive(id)
         val saved = load(wasDaily) ?: if (wasDaily) load(false) else null
@@ -180,7 +185,10 @@ abstract class GameViewModel<S : Any, A : Any, C : Any>(
         abandon(old.session)
     }
 
-    override fun onCleared() = commitNewGame()
+    override fun onCleared() {
+        commitNewGame()
+        diskWrites.close()
+    }
 
     /** Call from ON_START / ON_STOP: time only counts while the screen is visible. */
     fun onVisible(visible: Boolean) {
@@ -190,6 +198,7 @@ abstract class GameViewModel<S : Any, A : Any, C : Any>(
             meta = meta.copy(elapsedMs = elapsedMs())
             visibleSince = null
             persistMeta()
+            updateHub()
             commitNewGame()
         }
     }
@@ -219,16 +228,37 @@ abstract class GameViewModel<S : Any, A : Any, C : Any>(
         history = next
         writer.submit(engine, next, slot(daily))
         val solved = engine.isSolved(next.current)
-        val level = spec.difficultyOf(next.current)
         val lost = spec.isLost(next.current)
         val won = solved && !wasSolved && spec.winEndsGame
         if (won && !meta.recorded) recordWin(next.current, takeResult())
         if (lost && !meta.recorded) recordEnd(next.current, takeResult())
         stopClock(isClockStopped(next.current))
         persistMeta()
-        viewModelScope.launch(io) {
+        updateHub()
+    }
+
+    /** Keeps the Hub's Continue card and daily state in step with the game on screen. */
+    private fun updateHub() {
+        val current = history ?: return
+        val board = current.current
+        val solved = engine.isSolved(board)
+        val lost = spec.isLost(board)
+        val entry = HubEntry(
+            gameId = id,
+            difficulty = spec.difficultyOf(board),
+            updatedAtMs = System.currentTimeMillis(),
+            daily = daily,
+            elapsedMs = elapsedMs(),
+            thumbnail = spec.thumbnail(board),
+        )
+        val over = isOver(board)
+        // A game that goes on after solving has done its daily when it gets there, or when it can go no further.
+        val done = solved || (!spec.winEndsGame && lost)
+        val mark = if (daily && (done || current.canUndo)) DailyMark(id, meta.epochDay, done) else null
+        diskWrites.trySend {
             hubStore.update {
-                if (lost || (solved && spec.winEndsGame)) it.without(id) else it.with(HubEntry(id, level, System.currentTimeMillis()))
+                val next = if (over) it.without(id) else it.with(entry)
+                if (mark == null) next else next.mark(mark)
             }
         }
     }

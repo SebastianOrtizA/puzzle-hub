@@ -1,5 +1,6 @@
 package app.puzzles.di
 
+import app.puzzles.data.Thumbnail
 import app.puzzles.feature.hub.HubGame
 import app.puzzles.games.merge.ui.R as MergeR
 import app.puzzles.games.mines.Difficulty as MinesDifficulty
@@ -15,6 +16,9 @@ import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import dagger.multibindings.IntoSet
 
+private const val SUDOKU_SAMPLE =
+    "o..x....." + "...o..o.." + ".o.....x." + "o...x...o" + "..x.o.x.." + "x...o...o" + ".x.....o." + "..o..x..." + ".....o..x"
+
 /** One `@IntoSet` line per game: the Hub lists whatever is registered here. */
 @Module
 @InstallIn(SingletonComponent::class)
@@ -24,6 +28,8 @@ object GamesModule {
         id = "sudoku",
         nameRes = SudokuR.string.sudoku_name,
         sortOrder = 10,
+        thumbnail = Thumbnail(width = 9, cells = SUDOKU_SAMPLE, block = 3),
+        accent = { it.gameSudoku },
         difficultyNames = Difficulty.entries.associate { it.name.lowercase() to it.nameRes },
     )
 
@@ -32,12 +38,27 @@ object GamesModule {
         id = "mines",
         nameRes = MinesR.string.mines_name,
         sortOrder = 20,
+        thumbnail = Thumbnail(width = 6, cells = "cccccc" + "cfxxcc" + "cx..xc" + "xx..xf" + "....xc" + "..xxcc"),
+        accent = { it.gameMines },
         difficultyNames = MinesDifficulty.entries.associate { it.name.lowercase() to it.nameRes },
     )
 
     @Provides @IntoSet
-    fun merge() = HubGame(id = "merge", nameRes = MergeR.string.merge_name, sortOrder = 30)
+    fun merge() = HubGame(
+        id = "merge",
+        nameRes = MergeR.string.merge_name,
+        sortOrder = 30,
+        thumbnail = Thumbnail(width = 4, cells = "...." + ".1.." + "21.." + "5431"),
+        accent = { it.gameMerge },
+        timed = false,
+    )
 
     @Provides @IntoSet
-    fun switches() = HubGame(id = "switches", nameRes = SwitchesR.string.switches_name, sortOrder = 40)
+    fun switches() = HubGame(
+        id = "switches",
+        nameRes = SwitchesR.string.switches_name,
+        sortOrder = 40,
+        thumbnail = Thumbnail(width = 5, cells = "..#.." + ".###." + "##.##" + ".###." + "..#.."),
+        accent = { it.gameSwitches },
+    )
 }

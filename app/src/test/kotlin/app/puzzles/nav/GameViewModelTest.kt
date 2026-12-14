@@ -1,6 +1,7 @@
 package app.puzzles.nav
 
 import androidx.lifecycle.ViewModelStore
+import app.puzzles.data.DailyMark
 import app.puzzles.data.HubStore
 import app.puzzles.data.SaveStore
 import app.puzzles.data.SaveWriter
@@ -117,6 +118,24 @@ class GameViewModelTest {
         model.commitNewGame()
 
         assertEquals(listOf(false), results.rows.map { it.won })
+    }
+
+    @Test fun theHubLearnsHowFarTodaysDailyHasGot() {
+        val model = open()
+        val hub = HubStore(folder.root)
+        model.onDaily()
+        assertEquals(emptyList<DailyMark>(), hub.read().dailies)
+
+        model.tap()
+        assertEquals(listOf(false), hub.read().dailies.map { it.done })
+        assertEquals(true, hub.read().latest?.daily)
+
+        while (!SwitchesEngine.isSolved(model.board)) {
+            val cell = SwitchesEngine.hint(model.board)!!.cells.first()
+            model.tap(cell.row * 5 + cell.col)
+        }
+        assertEquals(listOf(true), hub.read().dailies.map { it.done })
+        assertNull(hub.read().latest)
     }
 
     @Test fun timeRunsOnlyWhileShownAndStopsWhenSolved() {

@@ -1,0 +1,46 @@
+package app.puzzles.nav
+
+import app.puzzles.data.Thumbnail
+import app.puzzles.games.merge.MergeState
+import app.puzzles.games.mines.MinesState
+import app.puzzles.games.sudoku.SudokuState
+import app.puzzles.games.switches.SwitchesState
+
+private const val SUDOKU_SIDE = 9
+private const val SUDOKU_BOX = 3
+private const val TOP_RANK = 9
+
+/*
+ * The boards as the Hub draws them; see [Thumbnail] for the codes. Only what the player can see goes in.
+ */
+
+internal fun switchesThumbnail(state: SwitchesState) =
+    Thumbnail(state.size, state.lit.joinToString("") { if (it) "#" else "." })
+
+internal fun sudokuThumbnail(state: SudokuState): Thumbnail {
+    val cells = CharArray(state.values.size) {
+        when {
+            state.givens[it] != 0 -> 'o'
+            state.values[it] != 0 -> 'x'
+            else -> '.'
+        }
+    }
+    return Thumbnail(SUDOKU_SIDE, String(cells), block = SUDOKU_BOX)
+}
+
+/** Opened numbers are marks and opened blanks are empty. */
+internal fun minesThumbnail(state: MinesState): Thumbnail {
+    val cells = CharArray(state.cellCount) {
+        when {
+            it in state.flags -> 'f'
+            it !in state.revealed -> 'c'
+            state.number(it) > 0 -> 'x'
+            else -> '.'
+        }
+    }
+    return Thumbnail(state.width, String(cells))
+}
+
+/** A tile's rank is its power of two, capped at 9. */
+internal fun mergeThumbnail(state: MergeState) =
+    Thumbnail(state.size, state.cells.joinToString("") { if (it == 0) "." else it.coerceAtMost(TOP_RANK).toString() })

@@ -10,4 +10,8 @@
     <string name="hub_settings">Configurações</string>
     <string name="new_game_started">Novo jogo iniciado</string>
     <string name="new_game_undo">Desfazer</string>
+    <string name="hub_daily_new">Diário: não jogado</string>
+    <string name="hub_daily_started">Diário: em andamento</string>
+    <string name="hub_daily_done">Diário: concluído</string>
+    <string name="hub_daily">Diário</string>
 </resources>

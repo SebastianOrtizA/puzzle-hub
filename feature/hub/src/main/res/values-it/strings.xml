@@ -10,4 +10,8 @@
     <string name="hub_settings">Impostazioni</string>
     <string name="new_game_started">Nuova partita avviata</string>
     <string name="new_game_undo">Annulla</string>
+    <string name="hub_daily_new">Del giorno: da giocare</string>
+    <string name="hub_daily_started">Del giorno: in corso</string>
+    <string name="hub_daily_done">Del giorno: completata</string>
+    <string name="hub_daily">Del giorno</string>
 </resources>

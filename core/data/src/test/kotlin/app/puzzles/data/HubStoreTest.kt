@@ -43,6 +43,20 @@ class HubStoreTest {
         assertEquals(emptyList(), store.read().entries)
     }
 
+    @Test fun fileWrittenBeforeThumbnailsAndDailiesStillReads() {
+        File(root, "hub.json").writeText("""{"version":1,"entries":[{"gameId":"mines","difficulty":"easy","updatedAtMs":5}]}""")
+        assertEquals(HubSnapshot(entries = listOf(HubEntry("mines", "easy", 5))), store.read())
+    }
+
+    @Test fun aDoneDailyStaysDoneForThatDayOnly() {
+        store.update { it.mark(DailyMark("mines", 10, done = false)) }
+        store.update { it.mark(DailyMark("mines", 10, done = true)) }
+        store.update { it.mark(DailyMark("mines", 10, done = false)) }
+        assertEquals(listOf(DailyMark("mines", 10, done = true)), store.read().dailies)
+        store.update { it.mark(DailyMark("mines", 11, done = false)) }
+        assertEquals(listOf(DailyMark("mines", 11, done = false)), store.read().dailies)
+    }
+
     @Test fun corruptOrFutureVersionReadsAsEmpty() {
         File(root, "hub.json").writeText("{ nope")
         assertEquals(HubSnapshot(), store.read())

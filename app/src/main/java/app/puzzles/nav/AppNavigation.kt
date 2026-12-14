@@ -68,7 +68,11 @@ fun AppNavigation(haptics: Boolean, flagWarnings: Boolean, showTimer: Boolean) {
         ),
         entryProvider = entryProvider {
             entry<HubKey> {
-                HubRoute(onOpenGame = { backStack.add(GameKey(it)) }, onOpenSettings = { backStack.add(SettingsKey) })
+                HubRoute(
+                    showTimer = timer,
+                    onOpenGame = { backStack.add(GameKey(it)) },
+                    onOpenSettings = { backStack.add(SettingsKey) },
+                )
             }
             entry<SettingsKey> { SettingsRoute(onBack = { backStack.removeLastOrNull() }) }
             entry<GameKey> { key ->

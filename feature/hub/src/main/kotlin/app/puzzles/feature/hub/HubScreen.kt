@@ -1,22 +1,22 @@
 package app.puzzles.feature.hub
 
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.ui.res.painterResource
-import app.puzzles.core.designsystem.R as DesignR
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material3.Card
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -25,16 +25,30 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.puzzles.data.HubEntry
+import app.puzzles.design.LocalPuzzleColors
+import app.puzzles.ui.formatDuration
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
+import app.puzzles.core.designsystem.R as DesignR
 
 @Composable
-fun HubRoute(onOpenGame: (String) -> Unit, onOpenSettings: () -> Unit, modifier: Modifier = Modifier, viewModel: HubViewModel = hiltViewModel()) {
+fun HubRoute(
+    showTimer: Boolean,
+    onOpenGame: (String) -> Unit,
+    onOpenSettings: () -> Unit,
+    modifier: Modifier = Modifier,
+    viewModel: HubViewModel = hiltViewModel(),
+) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     DisposableEffect(lifecycle, viewModel) {
@@ -42,55 +56,108 @@ fun HubRoute(onOpenGame: (String) -> Unit, onOpenSettings: () -> Unit, modifier:
         lifecycle.addObserver(observer)
         onDispose { lifecycle.removeObserver(observer) }
     }
-    HubScreen(state, onOpenGame, onOpenSettings, modifier)
+    HubScreen(state, showTimer, onOpenGame, onOpenSettings, modifier)
 }
 
 @Composable
-fun HubScreen(state: HubUiState, onOpenGame: (String) -> Unit, onOpenSettings: () -> Unit, modifier: Modifier = Modifier) {
+fun HubScreen(
+    state: HubUiState,
+    showTimer: Boolean,
+    onOpenGame: (String) -> Unit,
+    onOpenSettings: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     Surface(modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
-        Column(Modifier.safeDrawingPadding().padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text(stringResource(R.string.hub_title), Modifier.weight(1f), style = MaterialTheme.typography.headlineMedium)
-                IconButton(onClick = onOpenSettings) {
-                    Icon(painterResource(DesignR.drawable.ic_settings), stringResource(R.string.hub_settings))
-                }
-            }
+        // One scrolling grid, so that large text can push nothing out of reach.
+        LazyVerticalGrid(
+            columns = GridCells.Adaptive(minSize = 140.dp),
+            modifier = Modifier.safeDrawingPadding(),
+            contentPadding = PaddingValues(16.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            item(span = { GridItemSpan(maxLineSpan) }) { Header(state, onOpenSettings) }
             val game = state.continueGame
-            if (game != null) ContinueCard(game, state.continueEntry?.difficulty.orEmpty(), onOpenGame)
-            Text(stringResource(R.string.hub_all_games), style = MaterialTheme.typography.titleMedium)
-            LazyVerticalGrid(
-                columns = GridCells.Adaptive(minSize = 140.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                items(state.games, key = { it.id }) { GameTile(it, onOpenGame) }
+            val entry = state.continueEntry
+            if (game != null && entry != null) {
+                item(span = { GridItemSpan(maxLineSpan) }) { ContinueCard(game, entry, showTimer, onOpenGame) }
             }
+            item(span = { GridItemSpan(maxLineSpan) }) {
+                Text(stringResource(R.string.hub_all_games), style = MaterialTheme.typography.titleMedium)
+            }
+            items(state.games, key = { it.id }) { GameTile(it, state.dailies[it.id], onOpenGame) }
         }
     }
 }
 
 @Composable
-private fun ContinueCard(game: HubGame, difficulty: String, onOpenGame: (String) -> Unit) {
-    val name = stringResource(game.nameRes)
-    val resume = stringResource(R.string.hub_resume)
-    Card(Modifier.fillMaxWidth().heightIn(min = 72.dp).clickable { onOpenGame(game.id) }) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(stringResource(R.string.hub_continue), style = MaterialTheme.typography.labelLarge)
-            val label = game.difficultyNames[difficulty]?.let { stringResource(it) } ?: difficulty
+private fun Header(state: HubUiState, onOpenSettings: () -> Unit) {
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Column(Modifier.weight(1f)) {
+            Text(stringResource(R.string.hub_title), style = MaterialTheme.typography.headlineMedium)
             Text(
-                if (label.isEmpty()) name else "$name · $label",
-                style = MaterialTheme.typography.titleMedium,
+                state.today.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG)),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            Text(resume, style = MaterialTheme.typography.bodyMedium)
+        }
+        IconButton(onClick = onOpenSettings) {
+            Icon(painterResource(DesignR.drawable.ic_settings), stringResource(R.string.hub_settings))
         }
     }
 }
 
 @Composable
-private fun GameTile(game: HubGame, onOpenGame: (String) -> Unit) {
-    Card(Modifier.fillMaxWidth().heightIn(min = 96.dp).clickable { onOpenGame(game.id) }) {
-        Column(Modifier.padding(16.dp).fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(stringResource(game.nameRes), style = MaterialTheme.typography.titleMedium)
+private fun ContinueCard(game: HubGame, entry: HubEntry, showTimer: Boolean, onOpenGame: (String) -> Unit) {
+    Card(onClick = { onOpenGame(game.id) }, modifier = Modifier.fillMaxWidth()) {
+        Row(
+            Modifier.padding(16.dp),
+            horizontalArrangement = Arrangement.spacedBy(16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            entry.thumbnail?.let { BoardThumbnail(it, game.accent(LocalPuzzleColors.current), Modifier.size(88.dp)) }
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(stringResource(R.string.hub_continue), style = MaterialTheme.typography.labelLarge)
+                val name = stringResource(game.nameRes)
+                val level = game.difficultyNames[entry.difficulty]?.let { stringResource(it) } ?: entry.difficulty
+                Text(if (level.isEmpty()) name else "$name · $level", style = MaterialTheme.typography.titleMedium)
+                val daily = if (entry.daily) stringResource(R.string.hub_daily) else null
+                val time = if (showTimer && game.timed && entry.elapsedMs > 0) formatDuration(entry.elapsedMs) else null
+                val details = listOfNotNull(daily, time).joinToString(" · ")
+                if (details.isNotEmpty()) Text(details, style = MaterialTheme.typography.bodyMedium)
+            }
+            Icon(
+                painterResource(DesignR.drawable.ic_play_arrow),
+                stringResource(R.string.hub_resume),
+                tint = MaterialTheme.colorScheme.primary,
+            )
+        }
+    }
+}
+
+@Composable
+private fun GameTile(game: HubGame, dailyDone: Boolean?, onOpenGame: (String) -> Unit) {
+    val accent = game.accent(LocalPuzzleColors.current)
+    Card(onClick = { onOpenGame(game.id) }, modifier = Modifier.fillMaxWidth()) {
+        Column(
+            Modifier.padding(12.dp).fillMaxWidth(),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            BoardThumbnail(game.thumbnail, accent, Modifier.fillMaxWidth().aspectRatio(1f))
+            Text(stringResource(game.nameRes), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
+            val status = when (dailyDone) {
+                null -> R.string.hub_daily_new
+                false -> R.string.hub_daily_started
+                true -> R.string.hub_daily_done
+            }
+            // The words carry the state; the accent only draws the eye to a finished one.
+            Text(
+                stringResource(status),
+                style = MaterialTheme.typography.bodySmall,
+                color = if (dailyDone == true) accent else MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
+            )
         }
     }
 }
