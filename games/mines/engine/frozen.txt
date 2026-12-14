@@ -1,0 +1,6 @@
+# Released generator folders: sha256 of every file, checked by scripts/check-frozen.sh (CI).
+# Never edit a listed file. A generator change is a new generators/vN+1 plus a DailySchedule cut-over.
+9e5878ae6536c990c8dc01f2101621c950d0fd618e0dbd3bf725cac4ed7659bf  src/commonMain/kotlin/app/puzzles/games/mines/generators/v1/Deducer.kt
+5c446ebfef38fa802e79eee400a70da9261b0b569d6a481b3be32cde40a00db0  src/commonMain/kotlin/app/puzzles/games/mines/generators/v1/Frontier.kt
+5cbf72ff74717a567a73c284f44f9f2b33be6de0cf369fe9d41df3147ca76bc0  src/commonMain/kotlin/app/puzzles/games/mines/generators/v1/Grid.kt
+267d95c6842ce821d82b1f68fd3c78b931fd052bb8571b46ee2bc0b39c1b339f  src/commonMain/kotlin/app/puzzles/games/mines/generators/v1/MinesGeneratorV1.kt
