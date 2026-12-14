@@ -37,7 +37,9 @@ If (3) fails → `ExploreByTouchHelper` fallback; if (6) fails badly → Flutter
 
 **Mines UI** (`:games:mines:ui`) is in and wired into the app: pan/zoom board, Flag toggle, 350 ms long-press, chord on a number, 2-step hints, difficulty menu, daily (Medium, opened at the centre so everyone gets the same board), loss recorded in stats even if undone, optional highlight of numbers with too many flags (Settings, off by default), 5 locales, screenshot and touch tests. Verified on the emulator, including process kill. Missing for the definition of done: "Large cells" option, no-guess setting (always on), timer, TalkBack walkthrough, frame-time benchmark, store screenshots.
 
-**Next (proposed):** founder play-test of Mines on the Xiaomi 15, freeze generator v1, then Merge (M3).
+**Merge engine** (`:games:merge:engine`) is in: slide, merge and spawn (generator v1, 200 golden seeds, not frozen until played), 4x4 to 6x6, win at the 2048 tile, tile movements for animation.
+
+**Next (proposed):** founder play-test of Mines on the Xiaomi 15 and freeze Mines v1; Merge UI and app wiring (M3).
 
 Weeks 2–4: `:core:engine`, `:core:board`, `:core:data`, `:core:designsystem`; Hub with Continue + thumbnails; settings; stats; daily framework; Switches to full definition of done; release pipeline to Play internal. In parallel (agents): Sudoku engine; tokens v1; locale scaffolding.
 
