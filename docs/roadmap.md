@@ -33,7 +33,9 @@ If (3) fails → `ExploreByTouchHelper` fallback; if (6) fails badly → Flutter
 
 **Sudoku UI** (`:games:sudoku:ui`) is in and wired into the app: board, number pad, notes, 3-step hints, difficulty menu, daily (Medium), stats per difficulty, 5 locales, screenshot tests. Verified on the emulator, including process kill. Missing for the definition of done: long-press to lock a digit, on-screen timer, TalkBack walkthrough, frame-time benchmark, store screenshots.
 
-**Next (proposed):** Mines engine (M2).
+**Mines engine** (`:games:mines:engine`) is in: rules (reveal, flag, chord), no-guess generator v1 with 200 golden seeds, hints, `describe`. JVM timings on the dev PC over 10,000 seeds per difficulty, p95 / max: Easy (9×9/10) 0.1 / 12 ms, Medium (16×16/40) 0.4 / 5 ms, Expert (16×30/99) 2.5 / 16 ms; a second solver in the tests finished all 30,000 boards without guessing. v1 is **not frozen** yet (waits for a play-test).
+
+**Next (proposed):** Mines UI and app wiring.
 
 Weeks 2–4: `:core:engine`, `:core:board`, `:core:data`, `:core:designsystem`; Hub with Continue + thumbnails; settings; stats; daily framework; Switches to full definition of done; release pipeline to Play internal. In parallel (agents): Sudoku engine; tokens v1; locale scaffolding.
 
