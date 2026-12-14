@@ -1,0 +1,10 @@
+# Released generator folders: sha256 of every file, checked by scripts/check-frozen.sh (CI).
+# Never edit a listed file. A generator change is a new generators/vN+1 plus a DailySchedule cut-over.
+8ae669974ea202bc1e0a3ce61285189c60624f73f5daf74621544d6cb4500e0a  src/commonMain/kotlin/app/puzzles/games/sudoku/generators/v1/Candidates.kt
+beded14bf8349b5a4076ec1cc7b1365a48c141c9ef190e10c9f0e0465f094b75  src/commonMain/kotlin/app/puzzles/games/sudoku/generators/v1/Grid.kt
+94c16072d8861757e1347f1f7979730205307dbe19367ea10eb226b35edc0f6f  src/commonMain/kotlin/app/puzzles/games/sudoku/generators/v1/LogicSolver.kt
+fac40367b9ce893c001906982d16a997343954bd2cb6be5e3b817a8d504007be  src/commonMain/kotlin/app/puzzles/games/sudoku/generators/v1/Singles.kt
+de9f2d1cd0cade42daee08fb536e0cd576bd4726ba8ca67758c98c671af02453  src/commonMain/kotlin/app/puzzles/games/sudoku/generators/v1/Subsets.kt
+e45de00210688e5297653004b446a90440d6c552914ae21947e29031126bd9b6  src/commonMain/kotlin/app/puzzles/games/sudoku/generators/v1/SudokuGeneratorV1.kt
+96e0c1a2173ec74c0963abeb2de1870ff4bee396b167b850dd99d051a2fa3e90  src/commonMain/kotlin/app/puzzles/games/sudoku/generators/v1/Technique.kt
+0127243e4566b35912a7cb83f388a13798ca5d8efc1527497aabf360d85cb2bb  src/commonMain/kotlin/app/puzzles/games/sudoku/generators/v1/Wings.kt
