@@ -7,7 +7,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import app.puzzles.data.stats.StatsSummary
 import app.puzzles.data.stats.Streaks
-import java.util.Locale
+import app.puzzles.ui.formatDuration
 
 /** One-line stats for a game: played, won, best score (or time if the game keeps none), daily streak. Nothing is shown until a game has been played. */
 @Composable
@@ -28,9 +28,4 @@ fun GameStatsLine(summary: StatsSummary?, streaks: Streaks?, modifier: Modifier 
         style = MaterialTheme.typography.bodyMedium,
         modifier = modifier,
     )
-}
-
-internal fun formatDuration(ms: Long): String {
-    val total = ms / 1000
-    return String.format(Locale.getDefault(), "%d:%02d", total / 60, total % 60)
 }

@@ -22,6 +22,7 @@ data class Settings(
     val sounds: Boolean = false,
     /** Mines: mark opened numbers that have more flags around them than they count. */
     val flagWarnings: Boolean = false,
+    val showTimer: Boolean = true,
 )
 
 /** Settings over a Preferences [DataStore]. The store is created by the app (one instance per file). */
@@ -32,6 +33,7 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
             haptics = p[HAPTICS] ?: true,
             sounds = p[SOUNDS] ?: false,
             flagWarnings = p[FLAG_WARNINGS] ?: false,
+            showTimer = p[SHOW_TIMER] ?: true,
         )
     }
 
@@ -51,12 +53,17 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
         store.edit { it[FLAG_WARNINGS] = enabled }
     }
 
+    suspend fun setShowTimer(enabled: Boolean) {
+        store.edit { it[SHOW_TIMER] = enabled }
+    }
+
     // Key names are part of the stored format: never rename.
     private companion object {
         val THEME = stringPreferencesKey("theme")
         val HAPTICS = booleanPreferencesKey("haptics")
         val SOUNDS = booleanPreferencesKey("sounds")
         val FLAG_WARNINGS = booleanPreferencesKey("flagWarnings")
+        val SHOW_TIMER = booleanPreferencesKey("showTimer")
     }
 }
 

@@ -1,0 +1,200 @@
+package app.puzzles.ui
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.delay
+import app.puzzles.core.designsystem.R as DesignR
+import app.puzzles.core.ui.R
+
+private const val MAX_ACTIONS = 4
+private const val DISABLED_ALPHA = 0.38f
+private const val BUSY_ALPHA = 0.7f
+private const val TICK_MS = 500L
+
+/**
+ * The frame every game shares: title bar with timer and menu, [status] above the board, the [board] with
+ * its input controls, a [message] under them and the bottom bar.
+ *
+ * With [scrolls] the whole middle scrolls; without it the board must take the height left (`weight(1f)`).
+ * Once the game is [over] the hint's place in the bottom bar offers a new game.
+ */
+@Composable
+@Suppress("LongParameterList")
+fun GameScaffold(
+    title: String,
+    level: String,
+    chrome: GameChrome,
+    newGame: List<NewGameOption>,
+    actions: List<GameAction>,
+    modifier: Modifier = Modifier,
+    hint: GameAction? = null,
+    over: Boolean = false,
+    scrolls: Boolean = true,
+    status: @Composable ColumnScope.() -> Unit = {},
+    message: @Composable ColumnScope.() -> Unit = {},
+    board: @Composable ColumnScope.() -> Unit,
+) {
+    var menu by rememberSaveable { mutableStateOf(false) }
+    val again = GameAction(stringResource(R.string.game_new), DesignR.drawable.ic_play_arrow) {
+        val only = newGame.singleOrNull()
+        if (only != null) only.start() else menu = true
+    }
+    val shown = actions + listOfNotNull(if (over) again else hint)
+    require(shown.size <= MAX_ACTIONS) { "The bottom bar holds $MAX_ACTIONS actions" }
+    Scaffold(
+        modifier = modifier.fillMaxSize(),
+        topBar = { TopBar(title, level, chrome, onMenu = { menu = true }) },
+        bottomBar = { BottomBar(shown, enabled = !chrome.busy) },
+        snackbarHost = chrome.snackbars,
+        containerColor = MaterialTheme.colorScheme.surface,
+        contentWindowInsets = WindowInsets.safeDrawing,
+    ) { insets ->
+        Box(Modifier.padding(insets).fillMaxSize()) {
+            val scroll = if (scrolls) Modifier.verticalScroll(rememberScrollState()) else Modifier
+            Column(
+                Modifier.fillMaxSize().then(scroll).padding(horizontal = 16.dp, vertical = 8.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Column(Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite }, content = status)
+                board()
+                Column(Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite }, content = message)
+            }
+            if (chrome.busy) Busy()
+        }
+    }
+    if (menu) GameMenuSheet(chrome, newGame, onDismiss = { menu = false })
+}
+
+/** Covers the board and takes its touches. */
+@Composable
+private fun Busy() {
+    Box(
+        Modifier.fillMaxSize()
+            .background(MaterialTheme.colorScheme.surface.copy(alpha = BUSY_ALPHA))
+            .pointerInput(Unit) {
+                awaitPointerEventScope {
+                    while (true) awaitPointerEvent().changes.forEach { it.consume() }
+                }
+            },
+        contentAlignment = Alignment.Center,
+    ) {
+        CircularProgressIndicator()
+    }
+}
+
+@Composable
+private fun TopBar(title: String, level: String, chrome: GameChrome, onMenu: () -> Unit) {
+    val sides = WindowInsetsSides.Horizontal + WindowInsetsSides.Top
+    Row(
+        Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.safeDrawing.only(sides)).padding(horizontal = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        IconButton(onClick = chrome.onBack) {
+            Icon(painterResource(DesignR.drawable.ic_arrow_back), stringResource(R.string.game_back))
+        }
+        Column(Modifier.weight(1f).padding(horizontal = 4.dp)) {
+            Text(title, Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge)
+            val daily = if (chrome.daily) stringResource(R.string.game_daily_puzzle) else null
+            Text(
+                listOfNotNull(level, daily).joinToString(" · "),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        chrome.elapsed?.let { Timer(it) }
+        IconButton(onClick = onMenu) {
+            Icon(painterResource(DesignR.drawable.ic_more_vert), stringResource(R.string.game_menu))
+        }
+    }
+}
+
+@Composable
+private fun Timer(elapsed: () -> Long) {
+    var ms by remember { mutableLongStateOf(elapsed()) }
+    LaunchedEffect(elapsed) {
+        while (true) {
+            ms = elapsed()
+            delay(TICK_MS)
+        }
+    }
+    Text(formatDuration(ms), style = MaterialTheme.typography.titleMedium.copy(fontFeatureSettings = "tnum"))
+}
+
+@Composable
+private fun BottomBar(actions: List<GameAction>, enabled: Boolean) {
+    Surface(color = MaterialTheme.colorScheme.surfaceContainer) {
+        val sides = WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom
+        Row(Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.safeDrawing.only(sides))) {
+            for (action in actions) BarItem(action, enabled && action.enabled, Modifier.weight(1f))
+        }
+    }
+}
+
+@Composable
+private fun BarItem(action: GameAction, enabled: Boolean, modifier: Modifier = Modifier) {
+    val checked = action.checked
+    val press = if (checked == null) {
+        Modifier.clickable(enabled = enabled, role = Role.Button, onClick = action.onClick)
+    } else {
+        Modifier.toggleable(value = checked, enabled = enabled, role = Role.Switch) { action.onClick() }
+    }
+    val on = checked == true
+    val colors = MaterialTheme.colorScheme
+    Column(
+        modifier.then(press).heightIn(min = 64.dp).padding(vertical = 8.dp).alpha(if (enabled) 1f else DISABLED_ALPHA),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(2.dp),
+    ) {
+        val pill = if (on) colors.primary else colors.surfaceContainer
+        Box(Modifier.background(pill, MaterialTheme.shapes.large).padding(horizontal = 16.dp, vertical = 4.dp)) {
+            // The label names the item.
+            Icon(painterResource(action.icon), contentDescription = null, tint = if (on) colors.onPrimary else colors.onSurface)
+        }
+        Text(action.label, style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center)
+    }
+}

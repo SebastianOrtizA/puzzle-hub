@@ -40,8 +40,6 @@ class MinesTouchTest {
                     onHistoryChange = { history = it },
                     onFirstTap = { history = History.start(MinesEngine.start(history.current, it).state) },
                     onNewGame = {},
-                    onDaily = {},
-                    daily = false,
                 )
             }
         }

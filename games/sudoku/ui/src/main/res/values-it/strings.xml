@@ -5,14 +5,8 @@
     <string name="sudoku_medium">Medio</string>
     <string name="sudoku_hard">Difficile</string>
     <string name="sudoku_expert">Esperto</string>
-    <string name="sudoku_undo">Annulla</string>
-    <string name="sudoku_redo">Ripristina</string>
-    <string name="sudoku_hint">Aiuto</string>
     <string name="sudoku_notes">Note</string>
     <string name="sudoku_erase">Cancella</string>
-    <string name="sudoku_new_game">Nuova partita</string>
-    <string name="sudoku_daily">Del giorno</string>
-    <string name="sudoku_daily_label">Sfida del giorno · %1$s</string>
     <string name="sudoku_solved_message">Risolto!</string>
     <string name="sudoku_a11y_summary">Griglia di sudoku, %1$d caselle piene su %2$d, %3$d in conflitto</string>
     <string name="sudoku_a11y_solved">Griglia di sudoku, risolta</string>
@@ -33,5 +27,4 @@
     <string name="sudoku_hint_x_wing">X-Wing: un numero forma un rettangolo su due linee.</string>
     <string name="sudoku_hint_swordfish">Pesce spada: un numero è confinato su tre linee.</string>
     <string name="sudoku_hint_xy_wing">XY-Wing: tre caselle con due numeri escludono un numero.</string>
-    <string name="sudoku_my_game">La mia partita</string>
 </resources>

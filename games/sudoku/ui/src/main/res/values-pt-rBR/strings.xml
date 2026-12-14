@@ -5,14 +5,8 @@
     <string name="sudoku_medium">Médio</string>
     <string name="sudoku_hard">Difícil</string>
     <string name="sudoku_expert">Especialista</string>
-    <string name="sudoku_undo">Desfazer</string>
-    <string name="sudoku_redo">Refazer</string>
-    <string name="sudoku_hint">Dica</string>
     <string name="sudoku_notes">Notas</string>
     <string name="sudoku_erase">Apagar</string>
-    <string name="sudoku_new_game">Novo jogo</string>
-    <string name="sudoku_daily">Diário</string>
-    <string name="sudoku_daily_label">Desafio diário · %1$s</string>
     <string name="sudoku_solved_message">Resolvido!</string>
     <string name="sudoku_a11y_summary">Tabuleiro de sudoku, %1$d de %2$d preenchidas, %3$d em conflito</string>
     <string name="sudoku_a11y_solved">Tabuleiro de sudoku, resolvido</string>
@@ -33,5 +27,4 @@
     <string name="sudoku_hint_x_wing">X-Wing: um número forma um retângulo entre duas linhas.</string>
     <string name="sudoku_hint_swordfish">Peixe-espada: um número fica confinado em três linhas.</string>
     <string name="sudoku_hint_xy_wing">XY-Wing: três células de dois números eliminam um número.</string>
-    <string name="sudoku_my_game">Meu jogo</string>
 </resources>

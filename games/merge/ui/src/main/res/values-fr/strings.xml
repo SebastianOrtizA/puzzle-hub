@@ -6,16 +6,10 @@
     <string name="merge_move_left">Déplacer vers la gauche</string>
     <string name="merge_move_right">Déplacer vers la droite</string>
     <string name="merge_score">Score : %1$d</string>
-    <string name="merge_daily_label">Défi du jour · %1$s</string>
-    <string name="merge_new_game">Nouvelle partie</string>
-    <string name="merge_undo">Annuler</string>
-    <string name="merge_redo">Rétablir</string>
-    <string name="merge_daily">Du jour</string>
     <string name="merge_won_message">Vous avez atteint 2048 ! Continuez.</string>
     <string name="merge_over_message">Aucun coup possible. Annulez ou commencez une partie.</string>
     <string name="merge_a11y_summary">Grille %1$d sur %2$d, score %3$d, plus grande tuile %4$d</string>
     <string name="merge_a11y_over">Aucun coup possible. Grille %1$d sur %2$d, score %3$d, plus grande tuile %4$d</string>
     <string name="merge_a11y_cell_empty">Ligne %1$d, colonne %2$d, vide</string>
     <string name="merge_a11y_cell_tile">Ligne %1$d, colonne %2$d, %3$d</string>
-    <string name="merge_my_game">Ma partie</string>
 </resources>

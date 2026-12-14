@@ -33,6 +33,7 @@ dependencies {
     implementation(libs.compose.foundation)
     implementation(libs.compose.material3)
     implementation(project(":core:designsystem"))
+    implementation(project(":core:ui"))
     implementation(project(":core:engine"))
     implementation(project(":games:merge:engine"))
 }

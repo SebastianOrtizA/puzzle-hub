@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_back">Voltar</string>
+    <string name="game_menu">Mais opções</string>
+    <string name="game_daily_puzzle">Desafio diário</string>
+    <string name="game_new">Novo jogo</string>
+    <string name="game_daily">Diário</string>
+    <string name="game_my_game">Meu jogo</string>
+    <string name="game_settings">Configurações</string>
+    <string name="game_undo">Desfazer</string>
+    <string name="game_redo">Refazer</string>
+    <string name="game_hint">Dica</string>
+</resources>

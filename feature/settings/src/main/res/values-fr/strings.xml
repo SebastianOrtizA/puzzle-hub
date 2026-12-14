@@ -8,4 +8,5 @@
     <string name="settings_theme_dark">Sombre</string>
     <string name="settings_haptics">Vibration</string>
     <string name="settings_flag_warnings">Démineur : signaler les chiffres avec trop de drapeaux</string>
+    <string name="settings_timer">Afficher le chronomètre</string>
 </resources>

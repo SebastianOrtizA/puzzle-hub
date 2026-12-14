@@ -8,4 +8,5 @@
     <string name="settings_theme_dark">Dark</string>
     <string name="settings_haptics">Vibration</string>
     <string name="settings_flag_warnings">Mines: highlight numbers with too many flags</string>
+    <string name="settings_timer">Show timer</string>
 </resources>

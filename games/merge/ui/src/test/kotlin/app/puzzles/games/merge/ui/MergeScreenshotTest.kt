@@ -4,6 +4,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import app.puzzles.core.engine.game.History
 import app.puzzles.design.PuzzlesTheme
+import app.puzzles.ui.GameChrome
 import app.puzzles.games.merge.MergeAction
 import app.puzzles.games.merge.MergeState
 import com.github.takahirom.roborazzi.RoborazziOptions
@@ -33,7 +34,7 @@ class MergeScreenshotTest {
     private fun Screen(size: Int) {
         val cells = List(size * size) { if (it < 14) it else 0 }
         val history = History.start<MergeState, MergeAction>(MergeState(size, cells, 12_345, 1L, 3L))
-        MergeGameScreen(history, onHistoryChange = {}, onNewGame = {}, onDaily = {}, daily = true)
+        MergeGameScreen(history, onHistoryChange = {}, onNewGame = {}, chrome = GameChrome(daily = true))
     }
 
     private fun capture(name: String, dark: Boolean = false, fontScale: Float = 1f, content: @Composable () -> Unit) {

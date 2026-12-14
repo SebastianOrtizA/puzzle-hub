@@ -8,4 +8,5 @@
     <string name="settings_theme_dark">Escuro</string>
     <string name="settings_haptics">Vibração</string>
     <string name="settings_flag_warnings">Minas: destacar números com bandeiras demais</string>
+    <string name="settings_timer">Mostrar cronômetro</string>
 </resources>

@@ -56,6 +56,7 @@ kotlin {
 dependencies {
     implementation(project(":core:board"))
     implementation(project(":core:designsystem"))
+    implementation(project(":core:ui"))
     implementation(project(":core:data"))
     implementation(project(":core:engine"))
     implementation(project(":feature:hub"))

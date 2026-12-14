@@ -4,13 +4,7 @@
     <string name="mines_easy">Fácil</string>
     <string name="mines_medium">Medio</string>
     <string name="mines_expert">Experto</string>
-    <string name="mines_undo">Deshacer</string>
-    <string name="mines_redo">Rehacer</string>
-    <string name="mines_hint">Pista</string>
     <string name="mines_flag_mode">Bandera</string>
-    <string name="mines_new_game">Partida nueva</string>
-    <string name="mines_daily">Diario</string>
-    <string name="mines_daily_label">Puzle del día · %1$s</string>
     <string name="mines_left">Minas restantes: %1$d</string>
     <string name="mines_start">Toca una casilla para empezar.</string>
     <string name="mines_solved_message">¡Despejado!</string>
@@ -34,5 +28,4 @@
     <string name="mines_action_reveal">Descubrir</string>
     <string name="mines_action_chord">Descubrir vecinas</string>
     <string name="mines_a11y_too_many_flags">Tiene más banderas alrededor que su número</string>
-    <string name="mines_my_game">Mi partida</string>
 </resources>

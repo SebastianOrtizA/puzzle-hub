@@ -4,6 +4,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import app.puzzles.core.engine.game.History
 import app.puzzles.design.PuzzlesTheme
+import app.puzzles.ui.GameChrome
 import app.puzzles.games.mines.Difficulty
 import app.puzzles.games.mines.MinesAction
 import app.puzzles.games.mines.MinesConfig
@@ -40,7 +41,7 @@ class MinesScreenshotTest {
         val one = opened.revealed.first { cell -> opened.number(cell) == 1 && hiddenAround(opened, cell).size >= 2 }
         var history = History.start<MinesState, MinesAction>(opened)
         for (cell in hiddenAround(opened, one).take(2)) history = history.apply(MinesEngine, MinesAction.Flag(cell)).first
-        MinesGameScreen(history, onHistoryChange = {}, onFirstTap = {}, onNewGame = {}, onDaily = {}, daily = false, warnFlags = true)
+        MinesGameScreen(history, onHistoryChange = {}, onFirstTap = {}, onNewGame = {}, warnFlags = true)
     }
 
     private fun hiddenAround(state: MinesState, cell: Int) = (0 until state.cellCount).filter {
@@ -60,7 +61,7 @@ class MinesScreenshotTest {
             MinesAction.Reveal(second).takeIf { lose },
         )
         for (move in moves) history = history.apply(MinesEngine, move).first
-        MinesGameScreen(history, onHistoryChange = {}, onFirstTap = {}, onNewGame = {}, onDaily = {}, daily = true)
+        MinesGameScreen(history, onHistoryChange = {}, onFirstTap = {}, onNewGame = {}, chrome = GameChrome(daily = true, elapsed = { 271_000 }))
     }
 
     private fun capture(name: String, dark: Boolean = false, fontScale: Float = 1f, content: @Composable () -> Unit) {

@@ -5,15 +5,8 @@ import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.gestures.detectDragGestures
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.Button
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -36,9 +29,6 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
-import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.liveRegion
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import app.puzzles.core.engine.game.GameEvent
 import app.puzzles.core.engine.game.History
@@ -47,6 +37,11 @@ import app.puzzles.games.merge.Direction
 import app.puzzles.games.merge.MergeAction
 import app.puzzles.games.merge.MergeEngine
 import app.puzzles.games.merge.MergeState
+import app.puzzles.ui.GameChrome
+import app.puzzles.ui.GameScaffold
+import app.puzzles.ui.NewGameOption
+import app.puzzles.ui.redoAction
+import app.puzzles.ui.undoAction
 import kotlin.math.abs
 
 private const val POP_MS = 120
@@ -61,12 +56,9 @@ fun MergeGameScreen(
     history: History<MergeState, MergeAction>,
     onHistoryChange: (History<MergeState, MergeAction>) -> Unit,
     onNewGame: (size: Int) -> Unit,
-    onDaily: () -> Unit,
-    daily: Boolean,
     modifier: Modifier = Modifier,
+    chrome: GameChrome = GameChrome(),
     onEvents: (List<GameEvent>) -> Unit = {},
-    /** The daily is shown and there is a free game to go back to: the Daily button leads there. */
-    canResume: Boolean = false,
 ) {
     val state = history.current
     // The motion is shown only while the board is the one it led to, so undo and new games do not animate.
@@ -97,8 +89,28 @@ fun MergeGameScreen(
     val focus = remember { FocusRequester() }
     LaunchedEffect(Unit) { focus.requestFocus() }
 
-    Column(
-        modifier
+    val moves = listOf(
+        Direction.UP to stringResource(R.string.merge_move_up),
+        Direction.DOWN to stringResource(R.string.merge_move_down),
+        Direction.LEFT to stringResource(R.string.merge_move_left),
+        Direction.RIGHT to stringResource(R.string.merge_move_right),
+    ).map { (direction, label) ->
+        CustomAccessibilityAction(label) {
+            latestPlay(direction)
+            true
+        }
+    }
+
+    GameScaffold(
+        title = stringResource(R.string.merge_name),
+        level = "${state.size}×${state.size}",
+        chrome = chrome,
+        newGame = MergeEngine.SIZES.map { NewGameOption("$it×$it") { onNewGame(it) } },
+        actions = listOf(
+            undoAction(history.canUndo) { onHistoryChange(history.undo(MergeEngine)) },
+            redoAction(history.canRedo) { onHistoryChange(history.redo(MergeEngine)) },
+        ),
+        modifier = modifier
             .focusRequester(focus)
             .onKeyEvent { event ->
                 val direction = arrowDirection(event.key)
@@ -107,41 +119,20 @@ fun MergeGameScreen(
             }
             .focusable()
             .pointerInput(Unit) { detectSwipes { latestPlay(it) } },
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        Column(Modifier.semantics { liveRegion = LiveRegionMode.Polite }) {
-            val level = "${state.size}×${state.size}"
-            Text(if (daily) stringResource(R.string.merge_daily_label, level) else level)
+        over = MergeEngine.isOver(state),
+        scrolls = false,
+        status = {
             Text(stringResource(R.string.merge_score, state.score), style = MaterialTheme.typography.titleLarge)
             if (MergeEngine.isOver(state)) {
                 Text(stringResource(R.string.merge_over_message))
             } else if (MergeEngine.isSolved(state)) {
                 Text(stringResource(R.string.merge_won_message))
             }
-        }
-        val moves = listOf(
-            Direction.UP to stringResource(R.string.merge_move_up),
-            Direction.DOWN to stringResource(R.string.merge_move_down),
-            Direction.LEFT to stringResource(R.string.merge_move_left),
-            Direction.RIGHT to stringResource(R.string.merge_move_right),
-        ).map { (direction, label) ->
-            CustomAccessibilityAction(label) {
-                latestPlay(direction)
-                true
-            }
-        }
+        },
+    ) {
         Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
             MergeBoardView(state, moves, motion = motion, slide = { slide.value }, pop = { pop.value })
         }
-        MergeActions(
-            canUndo = history.canUndo,
-            onUndo = { onHistoryChange(history.undo(MergeEngine)) },
-            canRedo = history.canRedo,
-            onRedo = { onHistoryChange(history.redo(MergeEngine)) },
-            onNewGame = onNewGame,
-            onDaily = onDaily,
-            dailyLabel = stringResource(if (canResume) R.string.merge_my_game else R.string.merge_daily),
-        )
     }
 }
 
@@ -176,38 +167,5 @@ private suspend fun androidx.compose.ui.input.pointer.PointerInputScope.detectSw
                 },
             )
         }
-    }
-}
-
-@Composable
-@OptIn(ExperimentalLayoutApi::class)
-private fun MergeActions(
-    canUndo: Boolean,
-    onUndo: () -> Unit,
-    canRedo: Boolean,
-    onRedo: () -> Unit,
-    onNewGame: (Int) -> Unit,
-    onDaily: () -> Unit,
-    dailyLabel: String,
-) {
-    var choosing by remember { mutableStateOf(false) }
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        Button(onClick = onUndo, enabled = canUndo) { Text(stringResource(R.string.merge_undo)) }
-        Button(onClick = onRedo, enabled = canRedo) { Text(stringResource(R.string.merge_redo)) }
-        Box {
-            Button(onClick = { choosing = true }) { Text(stringResource(R.string.merge_new_game)) }
-            DropdownMenu(expanded = choosing, onDismissRequest = { choosing = false }) {
-                for (size in MergeEngine.SIZES) {
-                    DropdownMenuItem(
-                        text = { Text("$size×$size") },
-                        onClick = {
-                            choosing = false
-                            onNewGame(size)
-                        },
-                    )
-                }
-            }
-        }
-        Button(onClick = onDaily) { Text(dailyLabel) }
     }
 }

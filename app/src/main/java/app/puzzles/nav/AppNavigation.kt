@@ -1,12 +1,6 @@
 package app.puzzles.nav
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
@@ -25,7 +19,6 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalView
-import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -47,6 +40,7 @@ import app.puzzles.games.merge.ui.MergeGameScreen
 import app.puzzles.games.mines.ui.MinesGameScreen
 import app.puzzles.games.sudoku.ui.SudokuGameScreen
 import app.puzzles.games.switches.ui.SwitchesGameScreen
+import app.puzzles.ui.GameChrome
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 
@@ -60,9 +54,10 @@ data class GameKey(val gameId: String) : NavKey
 data object SettingsKey : NavKey
 
 @Composable
-fun AppNavigation(haptics: Boolean, flagWarnings: Boolean) {
+fun AppNavigation(haptics: Boolean, flagWarnings: Boolean, showTimer: Boolean) {
     // Nav entries are remembered, so they must read the setting through state to see a change.
     val warnFlags by rememberUpdatedState(flagWarnings)
+    val timer by rememberUpdatedState(showTimer)
     val backStack = rememberNavBackStack(HubKey)
     NavDisplay(
         backStack = backStack,
@@ -77,63 +72,64 @@ fun AppNavigation(haptics: Boolean, flagWarnings: Boolean) {
             }
             entry<SettingsKey> { SettingsRoute(onBack = { backStack.removeLastOrNull() }) }
             entry<GameKey> { key ->
+                val frame = FrameOptions(
+                    showTimer = timer,
+                    onBack = { backStack.removeLastOrNull() },
+                    onSettings = { backStack.add(SettingsKey) },
+                )
                 when (key.gameId) {
-                    "sudoku" -> SudokuRoute(haptics)
-                    "mines" -> MinesRoute(haptics, warnFlags)
-                    "merge" -> MergeRoute(haptics)
-                    else -> SwitchesRoute(haptics)
+                    "sudoku" -> SudokuRoute(haptics, frame)
+                    "mines" -> MinesRoute(haptics, warnFlags, frame)
+                    "merge" -> MergeRoute(haptics, frame)
+                    else -> SwitchesRoute(haptics, frame)
                 }
             }
         },
     )
 }
 
+/** What the game screens take from the app around them. */
+private class FrameOptions(val showTimer: Boolean, val onBack: () -> Unit, val onSettings: () -> Unit)
+
 @Composable
-private fun SwitchesRoute(haptics: Boolean, viewModel: SwitchesViewModel = hiltViewModel()) {
+private fun SwitchesRoute(haptics: Boolean, frame: FrameOptions, viewModel: SwitchesViewModel = hiltViewModel()) {
     val view = LocalView.current
-    GameFrame(viewModel) { history, _ ->
+    GameFrame(viewModel, frame) { history, chrome ->
         SwitchesGameScreen(
             history = history,
             onHistoryChange = viewModel::onHistoryChange,
             onNewGame = viewModel::onNewGame,
-            onDaily = viewModel::onDaily,
-            daily = viewModel.daily,
-            canResume = viewModel.canResume,
+            chrome = chrome,
             onEvents = { if (haptics) view.performHaptic(it) },
         )
     }
 }
 
 @Composable
-private fun SudokuRoute(haptics: Boolean, viewModel: SudokuViewModel = hiltViewModel()) {
+private fun SudokuRoute(haptics: Boolean, frame: FrameOptions, viewModel: SudokuViewModel = hiltViewModel()) {
     val view = LocalView.current
-    GameFrame(viewModel) { history, _ ->
+    GameFrame(viewModel, frame) { history, chrome ->
         SudokuGameScreen(
             history = history,
             onHistoryChange = viewModel::onHistoryChange,
             onNewGame = viewModel::onNewGame,
-            onDaily = viewModel::onDaily,
-            daily = viewModel.daily,
-            canResume = viewModel.canResume,
+            chrome = chrome,
             onEvents = { if (haptics) view.performHaptic(it) },
         )
     }
 }
 
 @Composable
-private fun MinesRoute(haptics: Boolean, warnFlags: Boolean, viewModel: MinesViewModel = hiltViewModel()) {
+private fun MinesRoute(haptics: Boolean, warnFlags: Boolean, frame: FrameOptions, viewModel: MinesViewModel = hiltViewModel()) {
     val view = LocalView.current
     val onEvents = { events: List<GameEvent> -> if (haptics) view.performHaptic(events) }
-    GameFrame(viewModel, scrolls = false) { history, modifier ->
+    GameFrame(viewModel, frame) { history, chrome ->
         MinesGameScreen(
             history = history,
             onHistoryChange = viewModel::onHistoryChange,
             onFirstTap = { viewModel.onFirstTap(it, onEvents) },
             onNewGame = viewModel::onNewGame,
-            onDaily = viewModel::onDaily,
-            daily = viewModel.daily,
-            canResume = viewModel.canResume,
-            modifier = modifier,
+            chrome = chrome,
             onEvents = onEvents,
             warnFlags = warnFlags,
         )
@@ -141,64 +137,75 @@ private fun MinesRoute(haptics: Boolean, warnFlags: Boolean, viewModel: MinesVie
 }
 
 @Composable
-private fun MergeRoute(haptics: Boolean, viewModel: MergeViewModel = hiltViewModel()) {
+private fun MergeRoute(haptics: Boolean, frame: FrameOptions, viewModel: MergeViewModel = hiltViewModel()) {
     val view = LocalView.current
-    GameFrame(viewModel, scrolls = false) { history, modifier ->
+    // Merge is ranked by score, so it shows no timer.
+    GameFrame(viewModel, frame, timed = false) { history, chrome ->
         MergeGameScreen(
             history = history,
             onHistoryChange = viewModel::onHistoryChange,
             onNewGame = viewModel::onNewSize,
-            onDaily = viewModel::onDaily,
-            daily = viewModel.daily,
-            canResume = viewModel.canResume,
-            modifier = modifier,
+            chrome = chrome,
             onEvents = { if (haptics) view.performHaptic(it) },
         )
     }
 }
 
-/** What every game screen shares: time tracking, save flushing, the busy indicator and the stats line.
- * A board that pans by itself turns [scrolls] off and takes the height the rest leaves, given in its modifier.
- */
+/** What every game screen shares: time tracking, save flushing, the undo offer and the statistics. */
 @Composable
 private fun <S : Any, A : Any> GameFrame(
     viewModel: GameViewModel<S, A, *>,
-    scrolls: Boolean = true,
-    board: @Composable (History<S, A>, Modifier) -> Unit,
+    frame: FrameOptions,
+    timed: Boolean = true,
+    screen: @Composable (History<S, A>, GameChrome) -> Unit,
 ) {
     val scope = rememberCoroutineScope()
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     DisposableEffect(lifecycle) {
+        fun hide() {
+            viewModel.onVisible(false)
+            scope.launch { viewModel.flush() }
+        }
         val observer = LifecycleEventObserver { _, event ->
             when (event) {
                 Lifecycle.Event.ON_START -> viewModel.onVisible(true)
-                Lifecycle.Event.ON_STOP -> {
-                    viewModel.onVisible(false)
-                    scope.launch { viewModel.flush() }
-                }
+                Lifecycle.Event.ON_STOP -> hide()
                 else -> Unit
             }
         }
         lifecycle.addObserver(observer)
-        onDispose { lifecycle.removeObserver(observer) }
+        onDispose {
+            lifecycle.removeObserver(observer)
+            // Settings on top, or back to the hub: the game is no longer seen, so its clock stops.
+            viewModel.onVisible(false)
+        }
     }
     val summary by viewModel.summary.collectAsStateWithLifecycle()
     val streaks by viewModel.streaks.collectAsStateWithLifecycle()
     val snackbars = remember { SnackbarHostState() }
     UndoNewGame(snackbars, viewModel)
-    Surface(Modifier.fillMaxSize()) {
-        val scroll = if (scrolls) Modifier.verticalScroll(rememberScrollState()) else Modifier
-        Column(Modifier.safeDrawingPadding().then(scroll).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            val history = viewModel.history
-            if (viewModel.generating || history == null) {
-                CircularProgressIndicator(Modifier.align(Alignment.CenterHorizontally))
-            } else {
-                board(history, if (scrolls) Modifier else Modifier.weight(1f))
-                GameStatsLine(summary, streaks)
-            }
+    val history = viewModel.history
+    if (history == null) {
+        Surface(Modifier.fillMaxSize()) {
+            Box(contentAlignment = Alignment.Center) { CircularProgressIndicator() }
         }
-        Box(Modifier.safeDrawingPadding(), contentAlignment = Alignment.BottomCenter) { SnackbarHost(snackbars) }
+        return
     }
+    val elapsed = remember(viewModel) { { viewModel.elapsedMs() } }
+    screen(
+        history,
+        GameChrome(
+            daily = viewModel.daily,
+            canResume = viewModel.canResume,
+            busy = viewModel.generating,
+            elapsed = elapsed.takeIf { timed && frame.showTimer },
+            onBack = frame.onBack,
+            onDaily = viewModel::onDaily,
+            onSettings = frame.onSettings,
+            stats = { GameStatsLine(summary, streaks) },
+            snackbars = { SnackbarHost(snackbars) },
+        ),
+    )
 }
 
 /** New game asks nothing first; instead the game it replaced can be brought back while this shows. */

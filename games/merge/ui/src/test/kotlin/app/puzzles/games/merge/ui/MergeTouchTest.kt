@@ -31,7 +31,7 @@ class MergeTouchTest {
         var history by mutableStateOf(History.start<MergeState, MergeAction>(start))
         compose.setContent {
             PuzzlesTheme {
-                MergeGameScreen(history, onHistoryChange = { history = it }, onNewGame = {}, onDaily = {}, daily = false)
+                MergeGameScreen(history, onHistoryChange = { history = it }, onNewGame = {})
             }
         }
         val board = compose.onNodeWithContentDescription("Board 4", substring = true)

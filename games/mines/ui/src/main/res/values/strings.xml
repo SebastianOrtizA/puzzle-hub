@@ -4,13 +4,7 @@
     <string name="mines_easy">Easy</string>
     <string name="mines_medium">Medium</string>
     <string name="mines_expert">Expert</string>
-    <string name="mines_undo">Undo</string>
-    <string name="mines_redo">Redo</string>
-    <string name="mines_hint">Hint</string>
     <string name="mines_flag_mode">Flag</string>
-    <string name="mines_new_game">New game</string>
-    <string name="mines_daily">Daily</string>
-    <string name="mines_daily_label">Daily puzzle · %1$s</string>
     <string name="mines_left">Mines left: %1$d</string>
     <string name="mines_start">Tap any cell to start.</string>
     <string name="mines_solved_message">Cleared!</string>
@@ -34,5 +28,4 @@
     <string name="mines_action_reveal">Reveal</string>
     <string name="mines_action_chord">Reveal neighbours</string>
     <string name="mines_a11y_too_many_flags">More flags around it than its number</string>
-    <string name="mines_my_game">My game</string>
 </resources>

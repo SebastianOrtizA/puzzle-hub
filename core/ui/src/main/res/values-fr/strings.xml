@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_back">Retour</string>
+    <string name="game_menu">Plus d\'options</string>
+    <string name="game_daily_puzzle">Grille du jour</string>
+    <string name="game_new">Nouvelle partie</string>
+    <string name="game_daily">Du jour</string>
+    <string name="game_my_game">Ma partie</string>
+    <string name="game_settings">Paramètres</string>
+    <string name="game_undo">Annuler</string>
+    <string name="game_redo">Rétablir</string>
+    <string name="game_hint">Indice</string>
+</resources>

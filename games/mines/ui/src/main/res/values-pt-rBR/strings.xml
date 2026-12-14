@@ -4,13 +4,7 @@
     <string name="mines_easy">Fácil</string>
     <string name="mines_medium">Médio</string>
     <string name="mines_expert">Especialista</string>
-    <string name="mines_undo">Desfazer</string>
-    <string name="mines_redo">Refazer</string>
-    <string name="mines_hint">Dica</string>
     <string name="mines_flag_mode">Bandeira</string>
-    <string name="mines_new_game">Novo jogo</string>
-    <string name="mines_daily">Diário</string>
-    <string name="mines_daily_label">Desafio diário · %1$s</string>
     <string name="mines_left">Minas restantes: %1$d</string>
     <string name="mines_start">Toque em uma casa para começar.</string>
     <string name="mines_solved_message">Campo limpo!</string>
@@ -34,5 +28,4 @@
     <string name="mines_action_reveal">Revelar</string>
     <string name="mines_action_chord">Revelar vizinhas</string>
     <string name="mines_a11y_too_many_flags">Há mais bandeiras ao redor do que o número</string>
-    <string name="mines_my_game">Meu jogo</string>
 </resources>

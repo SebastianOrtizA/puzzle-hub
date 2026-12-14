@@ -37,7 +37,7 @@ class SudokuTouchTest {
         var history by mutableStateOf(History.start<SudokuState, SudokuAction>(game))
         compose.setContent {
             PuzzlesTheme {
-                SudokuGameScreen(history, onHistoryChange = { history = it }, onNewGame = {}, onDaily = {}, daily = false)
+                SudokuGameScreen(history, onHistoryChange = { history = it }, onNewGame = {})
             }
         }
         val board = compose.onNodeWithContentDescription("Sudoku board", substring = true)

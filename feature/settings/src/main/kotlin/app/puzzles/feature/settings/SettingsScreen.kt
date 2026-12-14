@@ -41,7 +41,15 @@ import app.puzzles.data.ThemeMode
 fun SettingsRoute(onBack: () -> Unit, modifier: Modifier = Modifier, viewModel: SettingsViewModel = hiltViewModel()) {
     val settings by viewModel.settings.collectAsStateWithLifecycle()
     settings?.let {
-        SettingsScreen(it, viewModel::setTheme, viewModel::setHaptics, viewModel::setFlagWarnings, onBack, modifier)
+        SettingsScreen(
+            it,
+            viewModel::setTheme,
+            viewModel::setHaptics,
+            viewModel::setFlagWarnings,
+            viewModel::setShowTimer,
+            onBack,
+            modifier,
+        )
     }
 }
 
@@ -51,6 +59,7 @@ fun SettingsScreen(
     onThemeChange: (ThemeMode) -> Unit,
     onHapticsChange: (Boolean) -> Unit,
     onFlagWarningsChange: (Boolean) -> Unit,
+    onShowTimerChange: (Boolean) -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -86,6 +95,7 @@ fun SettingsScreen(
                     }
                 }
             }
+            SwitchRow(R.string.settings_timer, settings.showTimer, onShowTimerChange)
             SwitchRow(R.string.settings_haptics, settings.haptics, onHapticsChange)
             SwitchRow(R.string.settings_flag_warnings, settings.flagWarnings, onFlagWarningsChange)
         }

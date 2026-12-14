@@ -29,6 +29,8 @@ import org.junit.rules.TemporaryFolder
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import org.robolectric.shadows.ShadowSystemClock
+import java.time.Duration
 
 private class FakeResults : GameResultDao {
     val rows = mutableListOf<GameResult>()
@@ -115,6 +117,22 @@ class GameViewModelTest {
         model.commitNewGame()
 
         assertEquals(listOf(false), results.rows.map { it.won })
+    }
+
+    @Test fun timeRunsOnlyWhileShownAndStopsWhenSolved() {
+        val model = open()
+        model.onVisible(true)
+        ShadowSystemClock.advanceBy(Duration.ofSeconds(5))
+        assertEquals(5_000L, model.elapsedMs())
+
+        while (!SwitchesEngine.isSolved(model.board)) {
+            val cell = SwitchesEngine.hint(model.board)!!.cells.first()
+            model.tap(cell.row * 5 + cell.col)
+        }
+        ShadowSystemClock.advanceBy(Duration.ofSeconds(5))
+
+        assertEquals(5_000L, model.elapsedMs())
+        assertEquals(listOf(5_000L), results.rows.map { it.durationMs })
     }
 
     @Test fun leavingTheScreenEndsTheOffer() {

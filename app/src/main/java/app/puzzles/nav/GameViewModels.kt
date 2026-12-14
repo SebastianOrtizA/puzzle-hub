@@ -61,6 +61,7 @@ private val minesSpec = GameSpec(
     },
     isLost = { it.isLost },
     isStarted = { it.isStarted },
+    awaitsFirstMove = { !it.isStarted },
 )
 
 @HiltViewModel

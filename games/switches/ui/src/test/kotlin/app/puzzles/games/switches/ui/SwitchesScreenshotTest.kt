@@ -4,6 +4,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import app.puzzles.core.engine.game.History
 import app.puzzles.design.PuzzlesTheme
+import app.puzzles.ui.GameChrome
 import app.puzzles.games.switches.SwitchesAction
 import app.puzzles.games.switches.SwitchesConfig
 import app.puzzles.games.switches.SwitchesEngine
@@ -43,7 +44,7 @@ class SwitchesScreenshotTest {
     private fun Screen() {
         val state = SwitchesEngine.newGame(SwitchesConfig(5), 42L)
         val history = History.start<SwitchesState, SwitchesAction>(state)
-        SwitchesGameScreen(history, onHistoryChange = {}, onNewGame = {}, onDaily = {}, daily = true)
+        SwitchesGameScreen(history, onHistoryChange = {}, onNewGame = {}, chrome = GameChrome(daily = true, elapsed = { 271_000 }))
     }
 
     private fun capture(name: String, dark: Boolean = false, fontScale: Float = 1f, content: @Composable () -> Unit) {

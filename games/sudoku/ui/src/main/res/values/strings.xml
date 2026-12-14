@@ -5,14 +5,8 @@
     <string name="sudoku_medium">Medium</string>
     <string name="sudoku_hard">Hard</string>
     <string name="sudoku_expert">Expert</string>
-    <string name="sudoku_undo">Undo</string>
-    <string name="sudoku_redo">Redo</string>
-    <string name="sudoku_hint">Hint</string>
     <string name="sudoku_notes">Notes</string>
     <string name="sudoku_erase">Erase</string>
-    <string name="sudoku_new_game">New game</string>
-    <string name="sudoku_daily">Daily</string>
-    <string name="sudoku_daily_label">Daily puzzle · %1$s</string>
     <string name="sudoku_solved_message">Solved!</string>
     <string name="sudoku_a11y_summary">Sudoku board, %1$d of %2$d filled, %3$d conflicting</string>
     <string name="sudoku_a11y_solved">Sudoku board, solved</string>
@@ -33,5 +27,4 @@
     <string name="sudoku_hint_x_wing">X-Wing: a digit forms a rectangle across two lines.</string>
     <string name="sudoku_hint_swordfish">Swordfish: a digit is confined across three lines.</string>
     <string name="sudoku_hint_xy_wing">XY-Wing: three two-digit cells rule out a digit.</string>
-    <string name="sudoku_my_game">My game</string>
 </resources>

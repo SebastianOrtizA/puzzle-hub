@@ -31,6 +31,7 @@ dependencies {
     implementation(libs.compose.material3)
     implementation(project(":core:board"))
     implementation(project(":core:designsystem"))
+    implementation(project(":core:ui"))
     implementation(project(":core:engine"))
     implementation(project(":games:switches:engine"))
 }

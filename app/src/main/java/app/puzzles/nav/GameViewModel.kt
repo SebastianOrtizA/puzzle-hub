@@ -57,6 +57,8 @@ class GameSpec<S : Any, A : Any, C : Any>(
     val score: (S) -> Long? = { null },
     /** True for a board in progress even with nothing to undo, so that replacing it can be taken back. */
     val isStarted: (S) -> Boolean = { false },
+    /** True while the clock waits for a first move. */
+    val awaitsFirstMove: (S) -> Boolean = { false },
 )
 
 /** A game's save and what goes with it. */
@@ -89,6 +91,9 @@ abstract class GameViewModel<S : Any, A : Any, C : Any>(
     private val id = engine.id.value
     private var meta = SessionMeta()
     private var visibleSince: Long? = null
+
+    /** The game on screen is over or has not begun, so its time does not run. */
+    private var stopped = false
     private val diskWrites = Channel<() -> Unit>(Channel.UNLIMITED)
     private var generation: Job? = null
 
@@ -129,6 +134,7 @@ abstract class GameViewModel<S : Any, A : Any, C : Any>(
             daily = saved.meta.daily
             meta = saved.meta
             history = saved.history
+            stopped = isClockStopped(saved.history.current)
             difficulty.value = spec.difficultyOf(saved.history.current)
             updateCanResume()
         } else {
@@ -218,6 +224,7 @@ abstract class GameViewModel<S : Any, A : Any, C : Any>(
         val won = solved && !wasSolved && spec.winEndsGame
         if (won && !meta.recorded) recordWin(next.current, takeResult())
         if (lost && !meta.recorded) recordEnd(next.current, takeResult())
+        stopClock(isClockStopped(next.current))
         persistMeta()
         viewModelScope.launch(io) {
             hubStore.update {
@@ -226,7 +233,20 @@ abstract class GameViewModel<S : Any, A : Any, C : Any>(
         }
     }
 
-    private fun elapsedMs() = meta.elapsedMs + (visibleSince?.let { SystemClock.elapsedRealtime() - it } ?: 0L)
+    /** Time played on the game on screen. */
+    fun elapsedMs() = meta.elapsedMs + (visibleSince?.takeUnless { stopped }?.let { SystemClock.elapsedRealtime() - it } ?: 0L)
+
+    private fun isOver(board: S) = spec.isLost(board) || (spec.winEndsGame && engine.isSolved(board))
+
+    private fun isClockStopped(board: S) = spec.awaitsFirstMove(board) || isOver(board)
+
+    /** Banks the time so far; undoing a loss starts the clock again from there. */
+    private fun stopClock(stop: Boolean) {
+        if (stop == stopped) return
+        meta = meta.copy(elapsedMs = elapsedMs())
+        visibleSince = visibleSince?.let { SystemClock.elapsedRealtime() }
+        stopped = stop
+    }
 
     private fun slot(daily: Boolean) = if (daily) dailySlot(id) else id
 
@@ -287,8 +307,7 @@ abstract class GameViewModel<S : Any, A : Any, C : Any>(
     /** Deals with the game a new board has just replaced. Only a free game can be brought back. */
     private fun replace(old: Session<S, A>, fromDaily: Boolean) {
         val board = old.history.current
-        val over = spec.isLost(board) || (spec.winEndsGame && engine.isSolved(board))
-        val worthKeeping = !over && !old.meta.recorded && (old.history.canUndo || spec.isStarted(board))
+        val worthKeeping = !isOver(board) && !old.meta.recorded && (old.history.canUndo || spec.isStarted(board))
         when {
             old.meta.daily -> abandon(old)
             worthKeeping -> {

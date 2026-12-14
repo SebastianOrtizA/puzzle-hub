@@ -5,14 +5,7 @@
     <string name="switches_a11y_cell_on">Riga %1$d, colonna %2$d, acceso</string>
     <string name="switches_a11y_cell_off">Riga %1$d, colonna %2$d, spento</string>
     <string name="switches_hint_tap">Tocca l’interruttore evidenziato.</string>
-    <string name="switches_undo">Annulla</string>
-    <string name="switches_redo">Ripeti</string>
-    <string name="switches_new_game">Nuova partita</string>
-    <string name="switches_hint">Suggerimento</string>
     <string name="switches_solved_message">Risolto!</string>
     <string name="switches_name">Switches</string>
-    <string name="switches_daily">Del giorno</string>
-    <string name="switches_daily_label">Puzzle del giorno</string>
     <string name="switches_status">Mosse %1$d · Par %2$d</string>
-    <string name="switches_my_game">La mia partita</string>
 </resources>

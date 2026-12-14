@@ -21,6 +21,10 @@ class SettingsViewModel @Inject constructor(private val repository: SettingsRepo
         viewModelScope.launch { repository.setTheme(mode) }
     }
 
+    fun setShowTimer(enabled: Boolean) {
+        viewModelScope.launch { repository.setShowTimer(enabled) }
+    }
+
     fun setFlagWarnings(enabled: Boolean) {
         viewModelScope.launch { repository.setFlagWarnings(enabled) }
     }

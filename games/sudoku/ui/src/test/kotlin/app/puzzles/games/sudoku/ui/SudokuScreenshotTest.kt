@@ -4,6 +4,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import app.puzzles.core.engine.game.History
 import app.puzzles.design.PuzzlesTheme
+import app.puzzles.ui.GameChrome
 import app.puzzles.games.sudoku.Difficulty
 import app.puzzles.games.sudoku.SudokuAction
 import app.puzzles.games.sudoku.SudokuConfig
@@ -39,7 +40,7 @@ class SudokuScreenshotTest {
         val moves = listOf(SudokuAction.Set(first, rowDigit), SudokuAction.Set(second, 5)) +
             listOf(1, 5, 9).map { SudokuAction.ToggleNote(third, it) }
         for (move in moves) history = history.apply(SudokuEngine, move).first
-        SudokuGameScreen(history, onHistoryChange = {}, onNewGame = {}, onDaily = {}, daily = true, initialSelection = first)
+        SudokuGameScreen(history, onHistoryChange = {}, onNewGame = {}, chrome = GameChrome(daily = true, elapsed = { 271_000 }), initialSelection = first)
     }
 
     private fun capture(name: String, dark: Boolean = false, fontScale: Float = 1f, content: @Composable () -> Unit) {
