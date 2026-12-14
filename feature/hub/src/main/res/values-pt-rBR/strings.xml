@@ -5,6 +5,7 @@
     <string name="hub_resume">Retomar</string>
     <string name="hub_all_games">Todos os jogos</string>
     <string name="stats_line">Jogos %1$d · Vitórias %2$d · Melhor %3$s · Sequência diária %4$d</string>
+    <string name="stats_score_line">Jogos %1$d · Vitórias %2$d · Recorde %3$d · Sequência diária %4$d</string>
     <string name="stats_none">–</string>
     <string name="hub_settings">Configurações</string>
 </resources>

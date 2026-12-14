@@ -34,6 +34,7 @@ import app.puzzles.core.engine.game.History
 import app.puzzles.feature.hub.GameStatsLine
 import app.puzzles.feature.hub.HubRoute
 import app.puzzles.feature.settings.SettingsRoute
+import app.puzzles.games.merge.ui.MergeGameScreen
 import app.puzzles.games.mines.ui.MinesGameScreen
 import app.puzzles.games.sudoku.ui.SudokuGameScreen
 import app.puzzles.games.switches.ui.SwitchesGameScreen
@@ -70,6 +71,7 @@ fun AppNavigation(haptics: Boolean, flagWarnings: Boolean) {
                 when (key.gameId) {
                     "sudoku" -> SudokuRoute(haptics)
                     "mines" -> MinesRoute(haptics, warnFlags)
+                    "merge" -> MergeRoute(haptics)
                     else -> SwitchesRoute(haptics)
                 }
             }
@@ -122,6 +124,22 @@ private fun MinesRoute(haptics: Boolean, warnFlags: Boolean, viewModel: MinesVie
             modifier = modifier,
             onEvents = onEvents,
             warnFlags = warnFlags,
+        )
+    }
+}
+
+@Composable
+private fun MergeRoute(haptics: Boolean, viewModel: MergeViewModel = hiltViewModel()) {
+    val view = LocalView.current
+    GameFrame(viewModel, scrolls = false) { history, modifier ->
+        MergeGameScreen(
+            history = history,
+            onHistoryChange = viewModel::onHistoryChange,
+            onNewGame = viewModel::onNewSize,
+            onDaily = viewModel::onDaily,
+            daily = viewModel.daily,
+            modifier = modifier,
+            onEvents = { if (haptics) view.performHaptic(it) },
         )
     }
 }

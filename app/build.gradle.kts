@@ -66,6 +66,8 @@ dependencies {
     implementation(project(":games:sudoku:ui"))
     implementation(project(":games:mines:engine"))
     implementation(project(":games:mines:ui"))
+    implementation(project(":games:merge:engine"))
+    implementation(project(":games:merge:ui"))
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.ui)
     implementation(libs.compose.material3)

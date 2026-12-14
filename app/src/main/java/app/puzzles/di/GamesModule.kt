@@ -1,6 +1,7 @@
 package app.puzzles.di
 
 import app.puzzles.feature.hub.HubGame
+import app.puzzles.games.merge.ui.R as MergeR
 import app.puzzles.games.mines.Difficulty as MinesDifficulty
 import app.puzzles.games.mines.ui.nameRes
 import app.puzzles.games.mines.ui.R as MinesR
@@ -33,6 +34,9 @@ object GamesModule {
         sortOrder = 20,
         difficultyNames = MinesDifficulty.entries.associate { it.name.lowercase() to it.nameRes },
     )
+
+    @Provides @IntoSet
+    fun merge() = HubGame(id = "merge", nameRes = MergeR.string.merge_name, sortOrder = 30)
 
     @Provides @IntoSet
     fun switches() = HubGame(id = "switches", nameRes = SwitchesR.string.switches_name, sortOrder = 40)

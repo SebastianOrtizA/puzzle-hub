@@ -6,6 +6,10 @@ import app.puzzles.data.SaveStore
 import app.puzzles.data.SaveWriter
 import app.puzzles.data.SessionStore
 import app.puzzles.data.stats.StatsRepository
+import app.puzzles.games.merge.MergeAction
+import app.puzzles.games.merge.MergeConfig
+import app.puzzles.games.merge.MergeEngine
+import app.puzzles.games.merge.MergeState
 import app.puzzles.games.mines.MinesAction
 import app.puzzles.games.mines.MinesConfig
 import app.puzzles.games.mines.MinesEngine
@@ -92,4 +96,28 @@ class SudokuViewModel @Inject constructor(
     stats: StatsRepository,
 ) : GameViewModel<SudokuState, SudokuAction, SudokuConfig>(sudokuSpec, store, writer, hubStore, sessions, stats) {
     fun onNewGame(difficulty: Difficulty) = onNewGame(difficulty.id)
+}
+
+private val Int.mergeId get() = "${this}x$this"
+
+private val mergeSpec = GameSpec(
+    engine = MergeEngine,
+    difficultyOf = { state: MergeState -> state.size.mergeId },
+    configFor = { id -> MergeConfig(id.substringBefore('x').toInt()) },
+    defaultDifficulty = MergeConfig().size.mergeId,
+    isLost = { MergeEngine.isOver(it) },
+    // Play goes on after the 2048 tile, so the result waits for the game to end or be left.
+    winEndsGame = false,
+    score = { it.score },
+)
+
+@HiltViewModel
+class MergeViewModel @Inject constructor(
+    store: SaveStore,
+    writer: SaveWriter,
+    hubStore: HubStore,
+    sessions: SessionStore,
+    stats: StatsRepository,
+) : GameViewModel<MergeState, MergeAction, MergeConfig>(mergeSpec, store, writer, hubStore, sessions, stats) {
+    fun onNewSize(size: Int) = onNewGame(size.mergeId)
 }

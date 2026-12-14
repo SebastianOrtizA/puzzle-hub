@@ -47,12 +47,16 @@ class GameSpec<S : Any, A : Any, C : Any>(
     /** Last step of generating a board, off the main thread. */
     val prepare: (board: S, daily: Boolean, isActive: () -> Boolean) -> S = { board, _, _ -> board },
     val isLost: (S) -> Boolean = { false },
+    /** False if play goes on after solving: the result is then recorded when the game is lost or left. */
+    val winEndsGame: Boolean = true,
+    /** For games ranked by points; null otherwise. */
+    val score: (S) -> Long? = { null },
 )
 
 /**
  * Owns a game's [History] and its session ([SessionMeta]): saves on every change, keeps `hub.json` current,
  * tracks time played while the screen is visible, and records the result in the stats when a game is won
- * or lost (or abandoned by starting another one). Only the first result counts, so undoing a loss cannot
+ * or lost (or abandoned by starting another one); see [GameSpec.winEndsGame]. Only the first result counts, so undoing a loss cannot
  * turn it into a win. Puzzles are generated off the main thread.
  */
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -138,15 +142,13 @@ abstract class GameViewModel<S : Any, A : Any, C : Any>(
         val solved = engine.isSolved(next.current)
         val level = spec.difficultyOf(next.current)
         val lost = spec.isLost(next.current)
-        if (solved && !wasSolved && !meta.recorded) recordWin(level)
-        if (lost && !meta.recorded) {
-            meta = meta.copy(recorded = true)
-            recordLoss(level, meta.daily, meta.epochDay)
-        }
+        val won = solved && !wasSolved && spec.winEndsGame
+        if (won && !meta.recorded) recordWin(next.current)
+        if (lost && !meta.recorded) recordEnd(next.current)
         persistMeta()
         viewModelScope.launch(Dispatchers.IO) {
             hubStore.update {
-                if (solved || lost) it.without(id) else it.with(HubEntry(id, level, System.currentTimeMillis()))
+                if (lost || (solved && spec.winEndsGame)) it.without(id) else it.with(HubEntry(id, level, System.currentTimeMillis()))
             }
         }
     }
@@ -163,9 +165,7 @@ abstract class GameViewModel<S : Any, A : Any, C : Any>(
             }
             ensureActive()
             val old = history
-            if (old != null && !engine.isSolved(old.current) && old.canUndo && !meta.daily && !meta.recorded) {
-                recordLoss(spec.difficultyOf(old.current), daily = false, epochDay = today())
-            }
+            if (old != null && old.canUndo && !meta.recorded) abandon(old.current)
             this@GameViewModel.daily = daily
             this@GameViewModel.difficulty.value = difficulty
             meta = SessionMeta(daily = daily, epochDay = today())
@@ -175,22 +175,50 @@ abstract class GameViewModel<S : Any, A : Any, C : Any>(
         }
     }
 
-    private fun recordWin(level: String) {
-        val m = meta.copy(elapsedMs = elapsedMs(), recorded = true)
-        meta = m
-        viewModelScope.launch(Dispatchers.IO) {
-            // Only the first daily win of a day counts, so replaying the daily cannot pad the stats.
-            if (m.daily && stats.hasDailyWin(id, m.epochDay)) return@launch
-            stats.record(GameResult(gameId = id, difficulty = level, daily = m.daily, won = true, durationMs = m.elapsedMs, epochDay = m.epochDay))
+    /** A daily that can be resumed is not a loss; a game that keeps a score records what it reached. */
+    private fun abandon(board: S) {
+        if (!spec.winEndsGame) {
+            recordEnd(board)
+        } else if (!engine.isSolved(board) && !meta.daily) {
+            recordLoss(board, epochDay = today())
         }
     }
 
-    private fun recordLoss(level: String, daily: Boolean, epochDay: Long) {
-        val m = meta.copy(elapsedMs = elapsedMs())
-        viewModelScope.launch(Dispatchers.IO) {
-            stats.record(GameResult(gameId = id, difficulty = level, daily = daily, won = false, durationMs = m.elapsedMs, epochDay = epochDay))
+    /** The game is over for the stats, won or not. */
+    private fun recordEnd(board: S) {
+        if (!spec.winEndsGame && engine.isSolved(board)) {
+            recordWin(board)
+        } else {
+            recordLoss(board, meta.epochDay)
         }
     }
+
+    private fun recordWin(board: S) {
+        val m = meta.copy(elapsedMs = elapsedMs(), recorded = true)
+        meta = m
+        val result = result(board, m, won = true, epochDay = m.epochDay)
+        viewModelScope.launch(Dispatchers.IO) {
+            // Only the first daily win of a day counts, so replaying the daily cannot pad the stats.
+            if (m.daily && stats.hasDailyWin(id, m.epochDay)) return@launch
+            stats.record(result)
+        }
+    }
+
+    private fun recordLoss(board: S, epochDay: Long) {
+        meta = meta.copy(recorded = true)
+        val result = result(board, meta.copy(elapsedMs = elapsedMs()), won = false, epochDay = epochDay)
+        viewModelScope.launch(Dispatchers.IO) { stats.record(result) }
+    }
+
+    private fun result(board: S, m: SessionMeta, won: Boolean, epochDay: Long) = GameResult(
+        gameId = id,
+        difficulty = spec.difficultyOf(board),
+        daily = m.daily,
+        won = won,
+        durationMs = m.elapsedMs,
+        epochDay = epochDay,
+        score = spec.score(board),
+    )
 
     private fun persistMeta() {
         val m = meta.copy(elapsedMs = elapsedMs())

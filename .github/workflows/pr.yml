@@ -30,7 +30,7 @@ jobs:
         run: ./gradlew testDirectDebugUnitTest :core:board:testDebugUnitTest :core:data:testDebugUnitTest :core:engine:check :games:switches:engine:check :games:sudoku:engine:check :games:mines:engine:check :games:merge:engine:check
 
       - name: Screenshot tests
-        run: ./gradlew :games:switches:ui:verifyRoborazziDebug :games:sudoku:ui:verifyRoborazziDebug :games:mines:ui:verifyRoborazziDebug :feature:hub:verifyRoborazziDebug :feature:settings:verifyRoborazziDebug
+        run: ./gradlew :games:switches:ui:verifyRoborazziDebug :games:sudoku:ui:verifyRoborazziDebug :games:mines:ui:verifyRoborazziDebug :games:merge:ui:verifyRoborazziDebug :feature:hub:verifyRoborazziDebug :feature:settings:verifyRoborazziDebug
 
       - name: Upload screenshot diffs
         if: failure()

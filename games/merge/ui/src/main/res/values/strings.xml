@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="merge_name">Merge</string>
+    <string name="merge_move_up">Move up</string>
+    <string name="merge_move_down">Move down</string>
+    <string name="merge_move_left">Move left</string>
+    <string name="merge_move_right">Move right</string>
+    <string name="merge_score">Score: %1$d</string>
+    <string name="merge_daily_label">Daily puzzle · %1$s</string>
+    <string name="merge_new_game">New game</string>
+    <string name="merge_undo">Undo</string>
+    <string name="merge_redo">Redo</string>
+    <string name="merge_daily">Daily</string>
+    <string name="merge_won_message">You made 2048! Keep going.</string>
+    <string name="merge_over_message">No moves left. Undo or start a new game.</string>
+    <string name="merge_a11y_summary">Board %1$d by %2$d, score %3$d, largest tile %4$d</string>
+    <string name="merge_a11y_over">No moves left. Board %1$d by %2$d, score %3$d, largest tile %4$d</string>
+    <string name="merge_a11y_cell_empty">Row %1$d, column %2$d, empty</string>
+    <string name="merge_a11y_cell_tile">Row %1$d, column %2$d, %3$d</string>
+</resources>

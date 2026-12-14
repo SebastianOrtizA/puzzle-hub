@@ -6,7 +6,7 @@ import androidx.room.Query
 import kotlinx.coroutines.flow.Flow
 
 /** Raw row of the summary query; mapped to [StatsSummary]. */
-data class SummaryRow(val played: Int, val won: Int?, val bestMs: Long?, val averageMs: Double?)
+data class SummaryRow(val played: Int, val won: Int?, val bestMs: Long?, val averageMs: Double?, val bestScore: Long?)
 
 @Dao
 interface GameResultDao {
@@ -15,7 +15,7 @@ interface GameResultDao {
 
     @Query(
         "SELECT COUNT(*) AS played, SUM(won) AS won, MIN(CASE WHEN won THEN durationMs END) AS bestMs, " +
-            "AVG(CASE WHEN won THEN durationMs END) AS averageMs FROM game_result WHERE gameId = :gameId AND difficulty = :difficulty",
+            "AVG(CASE WHEN won THEN durationMs END) AS averageMs, MAX(score) AS bestScore FROM game_result WHERE gameId = :gameId AND difficulty = :difficulty",
     )
     fun observeSummary(gameId: String, difficulty: String): Flow<SummaryRow>
 

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="merge_name">Merge</string>
+    <string name="merge_move_up">Sposta in alto</string>
+    <string name="merge_move_down">Sposta in basso</string>
+    <string name="merge_move_left">Sposta a sinistra</string>
+    <string name="merge_move_right">Sposta a destra</string>
+    <string name="merge_score">Punti: %1$d</string>
+    <string name="merge_daily_label">Sfida del giorno · %1$s</string>
+    <string name="merge_new_game">Nuova partita</string>
+    <string name="merge_undo">Annulla</string>
+    <string name="merge_redo">Ripeti</string>
+    <string name="merge_daily">Del giorno</string>
+    <string name="merge_won_message">Hai raggiunto 2048! Continua.</string>
+    <string name="merge_over_message">Nessuna mossa. Annulla o inizia una nuova partita.</string>
+    <string name="merge_a11y_summary">Griglia %1$d per %2$d, %3$d punti, tessera più alta %4$d</string>
+    <string name="merge_a11y_over">Nessuna mossa. Griglia %1$d per %2$d, %3$d punti, tessera più alta %4$d</string>
+    <string name="merge_a11y_cell_empty">Riga %1$d, colonna %2$d, vuota</string>
+    <string name="merge_a11y_cell_tile">Riga %1$d, colonna %2$d, %3$d</string>
+</resources>
