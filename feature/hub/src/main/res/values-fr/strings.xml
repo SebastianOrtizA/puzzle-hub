@@ -8,4 +8,6 @@
     <string name="stats_score_line">Parties %1$d · Gagnées %2$d · Record %3$d · Série quotidienne %4$d</string>
     <string name="stats_none">–</string>
     <string name="hub_settings">Paramètres</string>
+    <string name="new_game_started">Nouvelle partie lancée</string>
+    <string name="new_game_undo">Annuler</string>
 </resources>

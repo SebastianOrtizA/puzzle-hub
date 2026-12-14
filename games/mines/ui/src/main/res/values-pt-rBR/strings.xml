@@ -34,4 +34,5 @@
     <string name="mines_action_reveal">Revelar</string>
     <string name="mines_action_chord">Revelar vizinhas</string>
     <string name="mines_a11y_too_many_flags">Há mais bandeiras ao redor do que o número</string>
+    <string name="mines_my_game">Meu jogo</string>
 </resources>

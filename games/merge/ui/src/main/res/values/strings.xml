@@ -17,4 +17,5 @@
     <string name="merge_a11y_over">No moves left. Board %1$d by %2$d, score %3$d, largest tile %4$d</string>
     <string name="merge_a11y_cell_empty">Row %1$d, column %2$d, empty</string>
     <string name="merge_a11y_cell_tile">Row %1$d, column %2$d, %3$d</string>
+    <string name="merge_my_game">My game</string>
 </resources>

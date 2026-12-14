@@ -83,4 +83,6 @@ dependencies {
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
     "baselineProfile"(project(":benchmark"))
+    testImplementation(libs.junit)
+    testImplementation(libs.robolectric)
 }

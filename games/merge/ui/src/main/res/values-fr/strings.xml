@@ -17,4 +17,5 @@
     <string name="merge_a11y_over">Aucun coup possible. Grille %1$d sur %2$d, score %3$d, plus grande tuile %4$d</string>
     <string name="merge_a11y_cell_empty">Ligne %1$d, colonne %2$d, vide</string>
     <string name="merge_a11y_cell_tile">Ligne %1$d, colonne %2$d, %3$d</string>
+    <string name="merge_my_game">Ma partie</string>
 </resources>

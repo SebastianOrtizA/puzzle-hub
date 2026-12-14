@@ -33,4 +33,5 @@
     <string name="sudoku_hint_x_wing">X-Wing: a digit forms a rectangle across two lines.</string>
     <string name="sudoku_hint_swordfish">Swordfish: a digit is confined across three lines.</string>
     <string name="sudoku_hint_xy_wing">XY-Wing: three two-digit cells rule out a digit.</string>
+    <string name="sudoku_my_game">My game</string>
 </resources>

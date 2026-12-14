@@ -45,9 +45,9 @@ fun DrawScope.drawSudokuBoard(model: SudokuBoardModel, colors: PuzzleColors, tex
         drawRect(colors.boardLineMajor, topLeft, Size(cell - width, cell - width), style = Stroke(width))
     }
     for (i in model.hint) {
-        val inset = 2.dp.toPx()
+        val inset = 1.dp.toPx()
         val topLeft = Offset(i % SIDE * cell + inset, i / SIDE * cell + inset)
-        drawRect(colors.primary, topLeft, Size(cell - inset * 2, cell - inset * 2), style = Stroke(3.dp.toPx()))
+        drawHintRing(topLeft, Size(cell - inset * 2, cell - inset * 2), colors)
     }
 }
 

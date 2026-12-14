@@ -28,6 +28,17 @@ class SwitchesScreenshotTest {
 
     @Test fun largeText() = capture("switches_large_text", fontScale = 2f) { Screen() }
 
+    /** The hinted cell is lit, the hardest ground for the ring. */
+    @Test fun hintLight() = capture("switches_hint_light") { HintedBoard() }
+
+    @Test fun hintDark() = capture("switches_hint_dark", dark = true) { HintedBoard() }
+
+    @Composable
+    private fun HintedBoard() {
+        val state = SwitchesEngine.newGame(SwitchesConfig(5), 42L)
+        SwitchesBoardView(state, hintCell = state.lit.indexOf(true), onTap = {})
+    }
+
     @Composable
     private fun Screen() {
         val state = SwitchesEngine.newGame(SwitchesConfig(5), 42L)

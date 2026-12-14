@@ -18,15 +18,20 @@ data class SessionMeta(
     @SerialName("recorded") val recorded: Boolean = false,
 )
 
-/** `saves/<gameId>.meta.json` next to the save. Missing or unreadable reads as a fresh, non-daily session. */
+/**
+ * `saves/<slot>.meta.json` next to the save. Missing or unreadable reads as a fresh, non-daily session.
+ * An empty `saves/<gameId>.daily-active` marks that the game was last showing its daily puzzle.
+ */
 class SessionStore(root: File) {
     private val dir = File(root, "saves")
     private val json = Json { ignoreUnknownKeys = true }
 
-    private fun fileFor(gameId: String) = File(dir, "$gameId.meta.json")
+    private fun fileFor(slot: String) = File(dir, "$slot.meta.json")
 
-    fun read(gameId: String): SessionMeta = try {
-        val f = fileFor(gameId)
+    private fun dailyMarker(gameId: String) = File(dir, "$gameId.daily-active")
+
+    fun read(slot: String): SessionMeta = try {
+        val f = fileFor(slot)
         if (f.isFile) json.decodeFromString(SessionMeta.serializer(), f.readText(Charsets.UTF_8)) else SessionMeta()
     } catch (e: IOException) {
         SessionMeta()
@@ -34,7 +39,21 @@ class SessionStore(root: File) {
         SessionMeta()
     }
 
-    fun write(gameId: String, meta: SessionMeta) {
-        writeAtomically(fileFor(gameId), json.encodeToString(SessionMeta.serializer(), meta))
+    fun write(slot: String, meta: SessionMeta) {
+        writeAtomically(fileFor(slot), json.encodeToString(SessionMeta.serializer(), meta))
+    }
+
+    fun delete(slot: String) {
+        fileFor(slot).delete()
+    }
+
+    fun isDailyActive(gameId: String) = dailyMarker(gameId).isFile
+
+    fun setDailyActive(gameId: String, active: Boolean) {
+        if (!active) {
+            dailyMarker(gameId).delete()
+        } else if (!dailyMarker(gameId).isFile) {
+            writeAtomically(dailyMarker(gameId), "")
+        }
     }
 }

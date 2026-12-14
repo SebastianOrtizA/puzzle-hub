@@ -34,4 +34,5 @@
     <string name="mines_action_reveal">Scopri</string>
     <string name="mines_action_chord">Scopri le vicine</string>
     <string name="mines_a11y_too_many_flags">Ha più bandiere intorno del suo numero</string>
+    <string name="mines_my_game">La mia partita</string>
 </resources>

@@ -10,6 +10,14 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.material3.SnackbarResult
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
@@ -33,6 +41,7 @@ import app.puzzles.core.engine.game.GameEvent
 import app.puzzles.core.engine.game.History
 import app.puzzles.feature.hub.GameStatsLine
 import app.puzzles.feature.hub.HubRoute
+import app.puzzles.feature.hub.R as HubR
 import app.puzzles.feature.settings.SettingsRoute
 import app.puzzles.games.merge.ui.MergeGameScreen
 import app.puzzles.games.mines.ui.MinesGameScreen
@@ -89,6 +98,7 @@ private fun SwitchesRoute(haptics: Boolean, viewModel: SwitchesViewModel = hiltV
             onNewGame = viewModel::onNewGame,
             onDaily = viewModel::onDaily,
             daily = viewModel.daily,
+            canResume = viewModel.canResume,
             onEvents = { if (haptics) view.performHaptic(it) },
         )
     }
@@ -104,6 +114,7 @@ private fun SudokuRoute(haptics: Boolean, viewModel: SudokuViewModel = hiltViewM
             onNewGame = viewModel::onNewGame,
             onDaily = viewModel::onDaily,
             daily = viewModel.daily,
+            canResume = viewModel.canResume,
             onEvents = { if (haptics) view.performHaptic(it) },
         )
     }
@@ -121,6 +132,7 @@ private fun MinesRoute(haptics: Boolean, warnFlags: Boolean, viewModel: MinesVie
             onNewGame = viewModel::onNewGame,
             onDaily = viewModel::onDaily,
             daily = viewModel.daily,
+            canResume = viewModel.canResume,
             modifier = modifier,
             onEvents = onEvents,
             warnFlags = warnFlags,
@@ -138,6 +150,7 @@ private fun MergeRoute(haptics: Boolean, viewModel: MergeViewModel = hiltViewMod
             onNewGame = viewModel::onNewSize,
             onDaily = viewModel::onDaily,
             daily = viewModel.daily,
+            canResume = viewModel.canResume,
             modifier = modifier,
             onEvents = { if (haptics) view.performHaptic(it) },
         )
@@ -171,6 +184,8 @@ private fun <S : Any, A : Any> GameFrame(
     }
     val summary by viewModel.summary.collectAsStateWithLifecycle()
     val streaks by viewModel.streaks.collectAsStateWithLifecycle()
+    val snackbars = remember { SnackbarHostState() }
+    UndoNewGame(snackbars, viewModel)
     Surface(Modifier.fillMaxSize()) {
         val scroll = if (scrolls) Modifier.verticalScroll(rememberScrollState()) else Modifier
         Column(Modifier.safeDrawingPadding().then(scroll).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -182,5 +197,19 @@ private fun <S : Any, A : Any> GameFrame(
                 GameStatsLine(summary, streaks)
             }
         }
+        Box(Modifier.safeDrawingPadding(), contentAlignment = Alignment.BottomCenter) { SnackbarHost(snackbars) }
+    }
+}
+
+/** New game asks nothing first; instead the game it replaced can be brought back while this shows. */
+@Composable
+private fun UndoNewGame(snackbars: SnackbarHostState, viewModel: GameViewModel<*, *, *>) {
+    val offer = viewModel.undoOffer
+    val message = stringResource(HubR.string.new_game_started)
+    val undo = stringResource(HubR.string.new_game_undo)
+    LaunchedEffect(offer) {
+        if (offer == null) return@LaunchedEffect
+        val result = snackbars.showSnackbar(message, undo, withDismissAction = true, duration = SnackbarDuration.Long)
+        if (result == SnackbarResult.ActionPerformed) viewModel.undoNewGame() else viewModel.commitNewGame()
     }
 }

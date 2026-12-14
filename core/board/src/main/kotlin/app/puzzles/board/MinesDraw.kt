@@ -51,9 +51,9 @@ fun DrawScope.drawMinesBoard(model: MinesBoardModel, colors: PuzzleColors, text:
         }
     }
     for (i in model.hint) {
-        val inset = cell * 0.08f
+        val inset = cell * 0.04f
         val topLeft = Offset(i % model.cols * cell + inset, i / model.cols * cell + inset)
-        drawRect(colors.primary, topLeft, Size(cell - inset * 2, cell - inset * 2), style = Stroke(cell * 0.1f))
+        drawHintRing(topLeft, Size(cell - inset * 2, cell - inset * 2), colors)
     }
 }
 

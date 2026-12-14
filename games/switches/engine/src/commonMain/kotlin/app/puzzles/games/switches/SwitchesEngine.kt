@@ -75,9 +75,12 @@ object SwitchesEngine : GameEngine<SwitchesState, SwitchesAction, SwitchesConfig
         return A11yModel(summary, focusText)
     }
 
+    /** The fewest taps that turn [state] all off, or null if it is unsolvable. */
+    fun par(state: SwitchesState): Int? = solveTaps(state)?.count { it }
+
     /**
-     * A set of taps (index = cell) that turns [state] all off, found by Gaussian elimination over GF(2);
-     * free variables are left untapped. Null if the board is unsolvable.
+     * A smallest set of taps (index = cell) that turns [state] all off, found by Gaussian elimination over GF(2)
+     * and then trying every value of the free variables (at most 2^8 up to 9x9). Null if the board is unsolvable.
      */
     internal fun solveTaps(state: SwitchesState): BooleanArray? {
         val n = state.size
@@ -94,9 +97,15 @@ object SwitchesEngine : GameEngine<SwitchesState, SwitchesAction, SwitchesConfig
             pivotCol[rank++] = col
         }
         if ((rank until m).any { rows[it][m] }) return null
-        val taps = BooleanArray(m)
-        for (r in 0 until rank) taps[pivotCol[r]] = rows[r][m]
-        return taps
+        val pivots = pivotCol.take(rank)
+        val free = (0 until m).filter { it !in pivots }
+        return (0 until (1 shl free.size))
+            .map { choice ->
+                val taps = BooleanArray(m)
+                free.forEachIndexed { bit, col -> taps[col] = choice and (1 shl bit) != 0 }
+                for (r in 0 until rank) taps[pivotCol[r]] = free.fold(rows[r][m]) { on, col -> on xor (rows[r][col] && taps[col]) }
+                taps
+            }.minBy { taps -> taps.count { it } }
     }
 
     override fun migrate(from: Int, json: JsonElement): JsonElement = error("no migrations from $from")

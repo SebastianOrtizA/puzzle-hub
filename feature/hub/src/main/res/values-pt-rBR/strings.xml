@@ -8,4 +8,6 @@
     <string name="stats_score_line">Jogos %1$d · Vitórias %2$d · Recorde %3$d · Sequência diária %4$d</string>
     <string name="stats_none">–</string>
     <string name="hub_settings">Configurações</string>
+    <string name="new_game_started">Novo jogo iniciado</string>
+    <string name="new_game_undo">Desfazer</string>
 </resources>

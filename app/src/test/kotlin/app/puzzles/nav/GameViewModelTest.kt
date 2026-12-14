@@ -1,0 +1,212 @@
+package app.puzzles.nav
+
+import androidx.lifecycle.ViewModelStore
+import app.puzzles.data.HubStore
+import app.puzzles.data.SaveStore
+import app.puzzles.data.SaveWriter
+import app.puzzles.data.SessionStore
+import app.puzzles.data.stats.GameResult
+import app.puzzles.data.stats.GameResultDao
+import app.puzzles.data.stats.StatsRepository
+import app.puzzles.data.stats.SummaryRow
+import app.puzzles.games.switches.SwitchesAction
+import app.puzzles.games.switches.SwitchesConfig
+import app.puzzles.games.switches.SwitchesEngine
+import app.puzzles.games.switches.SwitchesState
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.flowOf
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.rules.TemporaryFolder
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+private class FakeResults : GameResultDao {
+    val rows = mutableListOf<GameResult>()
+
+    override suspend fun insert(result: GameResult) {
+        rows += result
+    }
+
+    override fun observeSummary(gameId: String, difficulty: String) = flowOf(SummaryRow(0, 0, null, null, null))
+
+    override fun observeDailyWinDays(gameId: String) = flowOf(emptyList<Long>())
+
+    override suspend fun dailyWinsOn(gameId: String, epochDay: Long) = 0
+
+    override suspend fun clear() = rows.clear()
+}
+
+private typealias SwitchesModel = GameViewModel<SwitchesState, SwitchesAction, SwitchesConfig>
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [36])
+class GameViewModelTest {
+    @get:Rule val folder = TemporaryFolder()
+
+    private val results = FakeResults()
+    private val screens = ViewModelStore()
+    private lateinit var store: SaveStore
+    private lateinit var writer: SaveWriter
+    private var opened = 0
+
+    @Before fun setUp() {
+        store = SaveStore(folder.root)
+        writer = SaveWriter(CoroutineScope(SupervisorJob()), store, Dispatchers.Unconfined)
+    }
+
+    private fun open(): SwitchesModel {
+        val spec = GameSpec(
+            engine = SwitchesEngine,
+            difficultyOf = { _: SwitchesState -> "5x5" },
+            configFor = { SwitchesConfig(5) },
+            defaultDifficulty = "5x5",
+        )
+        val model = object : SwitchesModel(
+            spec,
+            store,
+            writer,
+            HubStore(folder.root),
+            SessionStore(folder.root),
+            StatsRepository(results),
+            Dispatchers.Unconfined,
+            Dispatchers.Unconfined,
+        ) {}
+        screens.put("screen${opened++}", model)
+        return model
+    }
+
+    private val SwitchesModel.board get() = history!!.current
+
+    private fun SwitchesModel.tap(cell: Int = 0) = onHistoryChange(history!!.apply(SwitchesEngine, SwitchesAction.Tap(cell)).first)
+
+    private fun SwitchesModel.newGame() = onNewGame("5x5")
+
+    @Test fun newGameCanBeTakenBack() {
+        val model = open()
+        model.tap()
+        val before = model.board
+        model.newGame()
+        assertNotNull(model.undoOffer)
+
+        model.undoNewGame()
+
+        assertEquals(before, model.board)
+        assertTrue(model.history!!.canUndo)
+        assertNull(model.undoOffer)
+        assertEquals(emptyList<GameResult>(), results.rows)
+    }
+
+    @Test fun theReplacedGameIsALossOnceTheOfferEnds() {
+        val model = open()
+        model.tap()
+        model.newGame()
+        assertEquals(emptyList<GameResult>(), results.rows)
+
+        model.commitNewGame()
+
+        assertEquals(listOf(false), results.rows.map { it.won })
+    }
+
+    @Test fun leavingTheScreenEndsTheOffer() {
+        val model = open()
+        model.tap()
+        model.newGame()
+
+        screens.clear()
+
+        assertEquals(1, results.rows.size)
+    }
+
+    @Test fun goingToTheBackgroundEndsTheOffer() {
+        val model = open()
+        model.onVisible(true)
+        model.tap()
+        model.newGame()
+
+        model.onVisible(false)
+
+        assertNull(model.undoOffer)
+        assertEquals(1, results.rows.size)
+    }
+
+    @Test fun anUntouchedBoardNeitherCountsNorEndsTheEarlierOffer() {
+        val model = open()
+        model.newGame()
+        assertNull(model.undoOffer)
+
+        model.tap()
+        val before = model.board
+        model.newGame()
+        model.newGame()
+        model.undoNewGame()
+
+        assertEquals(before, model.board)
+        assertEquals(emptyList<GameResult>(), results.rows)
+    }
+
+    @Test fun dailyAndFreeGameResumeWhereTheyWereLeft() {
+        val model = open()
+        model.tap()
+        val free = model.board
+
+        model.onDaily()
+        assertTrue(model.daily)
+        assertTrue(model.canResume)
+        model.tap(1)
+        val daily = model.board
+
+        model.onDaily()
+        assertFalse(model.daily)
+        assertEquals(free, model.board)
+
+        model.onDaily()
+        assertEquals(daily, model.board)
+        assertTrue(model.history!!.canUndo)
+        assertNull(model.undoOffer)
+        assertEquals(emptyList<GameResult>(), results.rows)
+    }
+
+    @Test fun reopeningShowsTheDailyAndKeepsTheFreeGame() {
+        val first = open()
+        first.tap()
+        val free = first.board
+        first.onDaily()
+        first.tap(1)
+        val daily = first.board
+        screens.clear()
+
+        val second = open()
+        assertTrue(second.daily)
+        assertEquals(daily, second.board)
+
+        second.onDaily()
+        assertEquals(free, second.board)
+    }
+
+    @Test fun undoingANewGameStartedFromTheDailyReturnsToTheDaily() {
+        val model = open()
+        model.tap()
+        val free = model.board
+        model.onDaily()
+        val daily = model.board
+        model.newGame()
+        assertFalse(model.daily)
+
+        model.undoNewGame()
+
+        assertTrue(model.daily)
+        assertEquals(daily, model.board)
+        model.onDaily()
+        assertEquals(free, model.board)
+    }
+}

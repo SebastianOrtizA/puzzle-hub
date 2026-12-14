@@ -47,6 +47,8 @@ fun SudokuGameScreen(
     daily: Boolean,
     modifier: Modifier = Modifier,
     onEvents: (List<GameEvent>) -> Unit = {},
+    /** The daily is shown and there is a free game to go back to: the Daily button leads there. */
+    canResume: Boolean = false,
     initialSelection: Int? = null,
 ) {
     val state = history.current
@@ -106,6 +108,7 @@ fun SudokuGameScreen(
             onHint = ::onHint,
             onNewGame = onNewGame,
             onDaily = onDaily,
+            dailyLabel = stringResource(if (canResume) R.string.sudoku_my_game else R.string.sudoku_daily),
         )
     }
 }
@@ -124,6 +127,7 @@ private fun SudokuActions(
     onHint: () -> Unit,
     onNewGame: (Difficulty) -> Unit,
     onDaily: () -> Unit,
+    dailyLabel: String,
 ) {
     var choosing by remember { mutableStateOf(false) }
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -145,6 +149,6 @@ private fun SudokuActions(
                 }
             }
         }
-        Button(onClick = onDaily) { Text(stringResource(R.string.sudoku_daily)) }
+        Button(onClick = onDaily) { Text(dailyLabel) }
     }
 }

@@ -8,4 +8,6 @@
     <string name="stats_score_line">Giocate %1$d · Vinte %2$d · Record %3$d · Serie giornaliera %4$d</string>
     <string name="stats_none">–</string>
     <string name="hub_settings">Impostazioni</string>
+    <string name="new_game_started">Nuova partita avviata</string>
+    <string name="new_game_undo">Annulla</string>
 </resources>

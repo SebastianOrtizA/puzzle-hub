@@ -8,4 +8,6 @@
     <string name="stats_score_line">Jugadas %1$d · Ganadas %2$d · Récord %3$d · Racha diaria %4$d</string>
     <string name="stats_none">–</string>
     <string name="hub_settings">Ajustes</string>
+    <string name="new_game_started">Nueva partida iniciada</string>
+    <string name="new_game_undo">Deshacer</string>
 </resources>

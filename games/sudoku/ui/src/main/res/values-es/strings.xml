@@ -33,4 +33,5 @@
     <string name="sudoku_hint_x_wing">X-Wing: un número forma un rectángulo entre dos líneas.</string>
     <string name="sudoku_hint_swordfish">Pez espada: un número queda confinado en tres líneas.</string>
     <string name="sudoku_hint_xy_wing">XY-Wing: tres casillas de dos números descartan un número.</string>
+    <string name="sudoku_my_game">Mi partida</string>
 </resources>

@@ -59,6 +59,22 @@ class SwitchesEngineTest {
         }
     }
 
+    /** Tries all 2^9 sets of taps on a 3x3 and all 2^16 on a 4x4, the latter having free variables. */
+    @Test fun parIsTheFewestTaps() {
+        for (n in 3..4) {
+            for (seed in 0L until 5L) {
+                val start = engine.newGame(SwitchesConfig(n), seed)
+                val fewest = (0 until (1 shl (n * n)))
+                    .filter { set ->
+                        var lit = start.lit
+                        for (cell in 0 until n * n) if (set and (1 shl cell) != 0) lit = engine.toggle(lit, n, cell)
+                        lit.none { it }
+                    }.minOf { it.countOneBits() }
+                assertEquals(fewest, engine.par(start), "size $n seed $seed")
+            }
+        }
+    }
+
     @Test fun hintsSolveTheBoardWhenFollowed() {
         for (seed in 0L until 50L) {
             var s = engine.newGame(SwitchesConfig(), seed)

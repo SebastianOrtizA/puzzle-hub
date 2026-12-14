@@ -14,7 +14,7 @@ import java.util.concurrent.ConcurrentHashMap
 
 /**
  * Off-main-thread, conflated writer in front of [SaveStore]: [submit] after every move returns at once and
- * only the latest history per game is written, so a burst of taps costs one disk write. Call [flush]
+ * only the latest history per save slot is written, so a burst of taps costs one disk write. Call [flush]
  * from `ON_STOP` to wait until everything submitted so far is on disk.
  */
 class SaveWriter(
@@ -35,8 +35,8 @@ class SaveWriter(
         scope.launch(dispatcher) { for (ignored in signal) drain() }
     }
 
-    fun <S : Any, A : Any> submit(engine: GameEngine<S, A, *>, history: History<S, A>) {
-        pending[engine.id.value] = { store.save(engine, history) }
+    fun <S : Any, A : Any> submit(engine: GameEngine<S, A, *>, history: History<S, A>, slot: String = engine.id.value) {
+        pending[slot] = { store.save(engine, history, slot) }
         signal.trySend(Unit)
     }
 
@@ -44,8 +44,8 @@ class SaveWriter(
     suspend fun flush() = drain()
 
     private suspend fun drain() = lock.withLock {
-        for (gameId in pending.keys.toList()) {
-            val job = pending.remove(gameId) ?: continue
+        for (slot in pending.keys.toList()) {
+            val job = pending.remove(slot) ?: continue
             try {
                 job()
                 lastError = null

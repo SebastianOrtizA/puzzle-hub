@@ -37,11 +37,14 @@ fun SwitchesGameScreen(
     daily: Boolean,
     modifier: Modifier = Modifier,
     onEvents: (List<GameEvent>) -> Unit = {},
+    /** The daily is shown and there is a free game to go back to: the Daily button leads there. */
+    canResume: Boolean = false,
 ) {
     val state = history.current
     var hintedState by remember { mutableStateOf<SwitchesState?>(null) }
     val hint = if (hintedState == state) SwitchesEngine.hint(state) else null
     val solved = SwitchesEngine.isSolved(state)
+    val par = remember(history.initial) { SwitchesEngine.par(history.initial) }
 
     Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
         SwitchesBoardView(
@@ -54,7 +57,7 @@ fun SwitchesGameScreen(
             },
         )
         Column(Modifier.semantics { liveRegion = LiveRegionMode.Polite }) {
-            Text(SwitchesEngine.describe(state).summary.resolve())
+            if (par != null) Text(stringResource(R.string.switches_status, history.cursor, par))
             if (hint != null) Text(resolveKey(hint.reasonKey))
             if (daily) Text(stringResource(R.string.switches_daily_label))
             if (solved) Text(stringResource(R.string.switches_solved_message))
@@ -68,7 +71,7 @@ fun SwitchesGameScreen(
             }
             Button(onClick = { hintedState = state }, enabled = !solved) { Text(stringResource(R.string.switches_hint)) }
             Button(onClick = onNewGame) { Text(stringResource(R.string.switches_new_game)) }
-            Button(onClick = onDaily) { Text(stringResource(R.string.switches_daily)) }
+            Button(onClick = onDaily) { Text(stringResource(if (canResume) R.string.switches_my_game else R.string.switches_daily)) }
         }
     }
 }

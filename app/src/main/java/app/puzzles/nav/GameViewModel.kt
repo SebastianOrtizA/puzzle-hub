@@ -21,9 +21,13 @@ import app.puzzles.data.stats.GameResult
 import app.puzzles.data.stats.StatsRepository
 import app.puzzles.data.stats.StatsSummary
 import app.puzzles.data.stats.Streaks
+import app.puzzles.data.dailySlot
+import app.puzzles.data.moveDailyToItsSlot
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -51,39 +55,65 @@ class GameSpec<S : Any, A : Any, C : Any>(
     val winEndsGame: Boolean = true,
     /** For games ranked by points; null otherwise. */
     val score: (S) -> Long? = { null },
+    /** True for a board in progress even with nothing to undo, so that replacing it can be taken back. */
+    val isStarted: (S) -> Boolean = { false },
 )
+
+/** A game's save and what goes with it. */
+private class Session<S : Any, A : Any>(val history: History<S, A>, val meta: SessionMeta)
+
+/** The free game New game replaced, held until the offer to bring it back ends. */
+private class Replaced<S : Any, A : Any>(val session: Session<S, A>, val fromDaily: Boolean)
 
 /**
  * Owns a game's [History] and its session ([SessionMeta]): saves on every change, keeps `hub.json` current,
  * tracks time played while the screen is visible, and records the result in the stats when a game is won
  * or lost (or abandoned by starting another one); see [GameSpec.winEndsGame]. Only the first result counts, so undoing a loss cannot
  * turn it into a win. Puzzles are generated off the main thread.
+ *
+ * The daily and free play each keep their own save ([dailySlot]), so neither replaces the other. A free game
+ * replaced by New game counts as abandoned only once it can no longer be brought back ([undoNewGame]).
  */
 @OptIn(ExperimentalCoroutinesApi::class)
 abstract class GameViewModel<S : Any, A : Any, C : Any>(
     private val spec: GameSpec<S, A, C>,
-    store: SaveStore,
+    private val store: SaveStore,
     private val writer: SaveWriter,
     private val hubStore: HubStore,
     private val sessions: SessionStore,
     private val stats: StatsRepository,
+    private val io: CoroutineDispatcher = Dispatchers.IO,
+    private val compute: CoroutineDispatcher = Dispatchers.Default,
 ) : ViewModel() {
     private val engine = spec.engine
     private val id = engine.id.value
-    private var meta = sessions.read(id)
+    private var meta = SessionMeta()
     private var visibleSince: Long? = null
-    private val metaWrites = Channel<SessionMeta>(Channel.CONFLATED)
+    private val diskWrites = Channel<() -> Unit>(Channel.UNLIMITED)
     private var generation: Job? = null
 
+    /** The save not on screen, once it has been: newer than the disk may be. Keyed by "is daily". */
+    private val parked = mutableMapOf<Boolean, Session<S, A>>()
+    private var replaced: Replaced<S, A>? = null
+    private var offers = 0
+
     /** Null only until the first puzzle of a fresh install has been generated. */
-    var history by mutableStateOf(store.load(engine)?.history)
+    var history by mutableStateOf<History<S, A>?>(null)
         private set
-    var daily by mutableStateOf(meta.daily)
+    var daily by mutableStateOf(false)
         private set
     var generating by mutableStateOf(false)
         private set
 
-    private val difficulty = MutableStateFlow(history?.let { spec.difficultyOf(it.current) } ?: spec.defaultDifficulty)
+    /** Today's daily is shown and there is a free game to go back to. */
+    var canResume by mutableStateOf(false)
+        private set
+
+    /** Non-null while New game can be taken back; a new value for every offer. */
+    var undoOffer by mutableStateOf<Int?>(null)
+        private set
+
+    private val difficulty = MutableStateFlow(spec.defaultDifficulty)
 
     val summary: StateFlow<StatsSummary?> =
         difficulty.flatMapLatest { stats.summary(id, it) }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
@@ -91,8 +121,19 @@ abstract class GameViewModel<S : Any, A : Any, C : Any>(
         stats.streaks(id) { today() }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     init {
-        viewModelScope.launch(Dispatchers.IO) { for (m in metaWrites) sessions.write(id, m) }
-        if (history == null) start(daily = false, difficulty = spec.defaultDifficulty)
+        viewModelScope.launch(io) { for (write in diskWrites) write() }
+        moveDailyToItsSlot(store, sessions, id)
+        val wasDaily = sessions.isDailyActive(id)
+        val saved = load(wasDaily) ?: if (wasDaily) load(false) else null
+        if (saved != null) {
+            daily = saved.meta.daily
+            meta = saved.meta
+            history = saved.history
+            difficulty.value = spec.difficultyOf(saved.history.current)
+            updateCanResume()
+        } else {
+            start(daily = false, difficulty = spec.defaultDifficulty)
+        }
     }
 
     fun onHistoryChange(next: History<S, A>) {
@@ -102,7 +143,38 @@ abstract class GameViewModel<S : Any, A : Any, C : Any>(
 
     fun onNewGame(difficulty: String) = start(daily = false, difficulty = difficulty)
 
-    fun onDaily() = start(daily = true, difficulty = spec.dailyDifficulty)
+    /** Today's daily is resumed if there is one; while it is shown, this goes back to the free game. */
+    fun onDaily() {
+        val saved = session(daily = true)
+        if (saved == null || saved.meta.epochDay != today()) {
+            start(daily = true, difficulty = spec.dailyDifficulty)
+            return
+        }
+        cancelGeneration()
+        if (!daily) {
+            show(saved)
+        } else {
+            session(daily = false)?.let(::show)
+        }
+    }
+
+    /** Puts back the free game that New game replaced, and the daily on screen if it was started from there. */
+    fun undoNewGame() {
+        val old = replaced ?: return
+        clearOffer()
+        cancelGeneration()
+        show(old.session)
+        if (old.fromDaily) session(daily = true)?.let(::show)
+    }
+
+    /** The offer to undo is over: the replaced game now counts as abandoned. */
+    fun commitNewGame() {
+        val old = replaced ?: return
+        clearOffer()
+        abandon(old.session)
+    }
+
+    override fun onCleared() = commitNewGame()
 
     /** Call from ON_START / ON_STOP: time only counts while the screen is visible. */
     fun onVisible(visible: Boolean) {
@@ -112,6 +184,7 @@ abstract class GameViewModel<S : Any, A : Any, C : Any>(
             meta = meta.copy(elapsedMs = elapsedMs())
             visibleSince = null
             persistMeta()
+            commitNewGame()
         }
     }
 
@@ -123,7 +196,7 @@ abstract class GameViewModel<S : Any, A : Any, C : Any>(
         val current = history?.current ?: return
         if (generation?.isActive == true) return
         generation = viewModelScope.launch {
-            val reduction = withContext(Dispatchers.Default) { move(current) { isActive } }
+            val reduction = withContext(compute) { move(current) { isActive } }
             ensureActive()
             if (!reduction.isRejected) {
                 meta = meta.copy(elapsedMs = 0)
@@ -138,15 +211,15 @@ abstract class GameViewModel<S : Any, A : Any, C : Any>(
 
     private fun publish(next: History<S, A>, wasSolved: Boolean) {
         history = next
-        writer.submit(engine, next)
+        writer.submit(engine, next, slot(daily))
         val solved = engine.isSolved(next.current)
         val level = spec.difficultyOf(next.current)
         val lost = spec.isLost(next.current)
         val won = solved && !wasSolved && spec.winEndsGame
-        if (won && !meta.recorded) recordWin(next.current)
-        if (lost && !meta.recorded) recordEnd(next.current)
+        if (won && !meta.recorded) recordWin(next.current, takeResult())
+        if (lost && !meta.recorded) recordEnd(next.current, takeResult())
         persistMeta()
-        viewModelScope.launch(Dispatchers.IO) {
+        viewModelScope.launch(io) {
             hubStore.update {
                 if (lost || (solved && spec.winEndsGame)) it.without(id) else it.with(HubEntry(id, level, System.currentTimeMillis()))
             }
@@ -155,59 +228,126 @@ abstract class GameViewModel<S : Any, A : Any, C : Any>(
 
     private fun elapsedMs() = meta.elapsedMs + (visibleSince?.let { SystemClock.elapsedRealtime() - it } ?: 0L)
 
-    private fun start(daily: Boolean, difficulty: String) {
+    private fun slot(daily: Boolean) = if (daily) dailySlot(id) else id
+
+    private fun load(daily: Boolean): Session<S, A>? =
+        store.load(engine, slot(daily))?.let { Session(it.history, sessions.read(slot(daily)).copy(daily = daily)) }
+
+    private fun current(): Session<S, A>? = history?.let { Session(it, meta.copy(elapsedMs = elapsedMs())) }
+
+    private fun session(daily: Boolean): Session<S, A>? = if (daily == this.daily) current() else parked[daily] ?: load(daily)
+
+    /** Puts [session] on screen, keeping the other save for later. */
+    private fun show(session: Session<S, A>) {
+        val to = session.meta.daily
+        if (to != daily) {
+            // Leaving the board the offer was made on ends it.
+            commitNewGame()
+            current()?.let {
+                persistMeta()
+                parked[daily] = it
+            }
+        }
+        parked.remove(to)
+        daily = to
+        diskWrites.trySend { sessions.setDailyActive(id, to) }
+        meta = session.meta
+        visibleSince = visibleSince?.let { SystemClock.elapsedRealtime() }
+        difficulty.value = spec.difficultyOf(session.history.current)
+        updateCanResume()
+        publish(session.history, wasSolved = engine.isSolved(session.history.current))
+    }
+
+    private fun updateCanResume() {
+        canResume = daily && meta.epochDay == today() && (false in parked || store.exists(slot(false)))
+    }
+
+    private fun cancelGeneration() {
         generation?.cancel()
+        generating = false
+    }
+
+    private fun start(daily: Boolean, difficulty: String) {
+        cancelGeneration()
         generating = true
         val seed = if (daily) dailySeed(id, engine.generatorVersion, LocalDate.now().toString()) else System.nanoTime()
         generation = viewModelScope.launch {
-            val board = withContext(Dispatchers.Default) {
+            val board = withContext(compute) {
                 spec.prepare(engine.newGame(spec.configFor(difficulty), seed) { isActive }, daily) { isActive }
             }
             ensureActive()
-            val old = history
-            if (old != null && old.canUndo && !meta.recorded) abandon(old.current)
-            this@GameViewModel.daily = daily
-            this@GameViewModel.difficulty.value = difficulty
-            meta = SessionMeta(daily = daily, epochDay = today())
-            visibleSince = visibleSince?.let { SystemClock.elapsedRealtime() }
+            val fromDaily = this@GameViewModel.daily
+            val old = session(daily)
             generating = false
-            publish(History.start(board), wasSolved = false)
+            show(Session(History.start(board), SessionMeta(daily = daily, epochDay = today())))
+            if (old != null) replace(old, fromDaily)
         }
+    }
+
+    /** Deals with the game a new board has just replaced. Only a free game can be brought back. */
+    private fun replace(old: Session<S, A>, fromDaily: Boolean) {
+        val board = old.history.current
+        val over = spec.isLost(board) || (spec.winEndsGame && engine.isSolved(board))
+        val worthKeeping = !over && !old.meta.recorded && (old.history.canUndo || spec.isStarted(board))
+        when {
+            old.meta.daily -> abandon(old)
+            worthKeeping -> {
+                commitNewGame()
+                replaced = Replaced(old, fromDaily)
+                undoOffer = ++offers
+            }
+            // Replacing an untouched board leaves the earlier offer standing.
+            replaced != null -> undoOffer = ++offers
+        }
+    }
+
+    private fun clearOffer() {
+        replaced = null
+        undoOffer = null
     }
 
     /** A daily that can be resumed is not a loss; a game that keeps a score records what it reached. */
-    private fun abandon(board: S) {
+    private fun abandon(session: Session<S, A>) {
+        val board = session.history.current
+        if (session.meta.recorded || !session.history.canUndo) return
         if (!spec.winEndsGame) {
-            recordEnd(board)
-        } else if (!engine.isSolved(board) && !meta.daily) {
-            recordLoss(board, epochDay = today())
+            recordEnd(board, session.meta)
+        } else if (!engine.isSolved(board) && !session.meta.daily) {
+            recordLoss(board, session.meta, epochDay = today())
         }
+    }
+
+    /** Marks the game on screen as counted and returns what to record it with. */
+    private fun takeResult(): SessionMeta {
+        meta = meta.copy(recorded = true)
+        return meta.copy(elapsedMs = elapsedMs())
     }
 
     /** The game is over for the stats, won or not. */
-    private fun recordEnd(board: S) {
+    private fun recordEnd(board: S, m: SessionMeta) {
         if (!spec.winEndsGame && engine.isSolved(board)) {
-            recordWin(board)
+            recordWin(board, m)
         } else {
-            recordLoss(board, meta.epochDay)
+            recordLoss(board, m, m.epochDay)
         }
     }
 
-    private fun recordWin(board: S) {
-        val m = meta.copy(elapsedMs = elapsedMs(), recorded = true)
-        meta = m
+    private fun recordWin(board: S, m: SessionMeta) {
         val result = result(board, m, won = true, epochDay = m.epochDay)
-        viewModelScope.launch(Dispatchers.IO) {
+        record {
             // Only the first daily win of a day counts, so replaying the daily cannot pad the stats.
-            if (m.daily && stats.hasDailyWin(id, m.epochDay)) return@launch
-            stats.record(result)
+            if (!m.daily || !stats.hasDailyWin(id, m.epochDay)) stats.record(result)
         }
     }
 
-    private fun recordLoss(board: S, epochDay: Long) {
-        meta = meta.copy(recorded = true)
-        val result = result(board, meta.copy(elapsedMs = elapsedMs()), won = false, epochDay = epochDay)
-        viewModelScope.launch(Dispatchers.IO) { stats.record(result) }
+    private fun recordLoss(board: S, m: SessionMeta, epochDay: Long) {
+        val result = result(board, m, won = false, epochDay = epochDay)
+        record { stats.record(result) }
+    }
+
+    /** Not cancellable: the last offer to undo ends when the screen is closed, after this scope. */
+    private fun record(write: suspend () -> Unit) {
+        viewModelScope.launch(NonCancellable + io) { write() }
     }
 
     private fun result(board: S, m: SessionMeta, won: Boolean, epochDay: Long) = GameResult(
@@ -222,7 +362,8 @@ abstract class GameViewModel<S : Any, A : Any, C : Any>(
 
     private fun persistMeta() {
         val m = meta.copy(elapsedMs = elapsedMs())
-        metaWrites.trySend(m)
+        val slot = slot(daily)
+        diskWrites.trySend { sessions.write(slot, m) }
     }
 
     private fun today() = LocalDate.now().toEpochDay()

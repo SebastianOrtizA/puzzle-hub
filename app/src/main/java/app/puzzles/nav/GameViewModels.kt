@@ -60,6 +60,7 @@ private val minesSpec = GameSpec(
         if (daily) MinesEngine.start(board, board.height / 2 * board.width + board.width / 2, isActive).state else board
     },
     isLost = { it.isLost },
+    isStarted = { it.isStarted },
 )
 
 @HiltViewModel

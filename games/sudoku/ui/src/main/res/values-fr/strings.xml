@@ -33,4 +33,5 @@
     <string name="sudoku_hint_x_wing">X-Wing : un chiffre forme un rectangle sur deux lignes.</string>
     <string name="sudoku_hint_swordfish">Espadon : un chiffre est confiné sur trois lignes.</string>
     <string name="sudoku_hint_xy_wing">XY-Wing : trois cases à deux chiffres éliminent un chiffre.</string>
+    <string name="sudoku_my_game">Ma partie</string>
 </resources>
