@@ -110,6 +110,17 @@ class MinesEngineTest {
     }
 
     @Test
+    fun onlyOpenedNumbersWithSpareFlagsHaveTooManyFlags() {
+        // Cell 13 touches three mines and cell 22 none.
+        var state = topRow.copy(revealed = setOf(13, 22), flags = setOf(3, 4, 5))
+        assertFalse(state.hasTooManyFlags(13))
+        state = state.copy(flags = state.flags + 12)
+        assertTrue(state.hasTooManyFlags(13))
+        assertTrue(state.hasTooManyFlags(22))
+        assertFalse(state.hasTooManyFlags(21), "a hidden cell shows no number")
+    }
+
+    @Test
     fun followingHintsSolvesEveryDifficultyWithoutEverLosing() {
         for (difficulty in Difficulty.entries) {
             var state = started(difficulty, 3, difficulty.width + 1)

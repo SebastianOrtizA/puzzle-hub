@@ -1,6 +1,9 @@
 package app.puzzles.di
 
 import app.puzzles.feature.hub.HubGame
+import app.puzzles.games.mines.Difficulty as MinesDifficulty
+import app.puzzles.games.mines.ui.nameRes
+import app.puzzles.games.mines.ui.R as MinesR
 import app.puzzles.games.sudoku.Difficulty
 import app.puzzles.games.sudoku.ui.nameRes
 import app.puzzles.games.sudoku.ui.R as SudokuR
@@ -21,6 +24,14 @@ object GamesModule {
         nameRes = SudokuR.string.sudoku_name,
         sortOrder = 10,
         difficultyNames = Difficulty.entries.associate { it.name.lowercase() to it.nameRes },
+    )
+
+    @Provides @IntoSet
+    fun mines() = HubGame(
+        id = "mines",
+        nameRes = MinesR.string.mines_name,
+        sortOrder = 20,
+        difficultyNames = MinesDifficulty.entries.associate { it.name.lowercase() to it.nameRes },
     )
 
     @Provides @IntoSet

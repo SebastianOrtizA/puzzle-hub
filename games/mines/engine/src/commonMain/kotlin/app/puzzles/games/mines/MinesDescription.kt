@@ -3,7 +3,6 @@ package app.puzzles.games.mines
 import app.puzzles.core.engine.game.A11yModel
 import app.puzzles.core.engine.game.A11yText
 import app.puzzles.core.engine.game.CellRef
-import app.puzzles.games.mines.generators.v1.Grid
 
 internal fun minesDescription(state: MinesState, focus: CellRef?): A11yModel {
     val summary = when {
@@ -21,7 +20,7 @@ private fun cellDescription(state: MinesState, ref: CellRef): A11yText {
     val cell = ref.row * state.width + ref.col
     val position = listOf(ref.row + 1, ref.col + 1)
     if (cell in state.revealed) {
-        val number = Grid(state.width, state.height).neighbours[cell].count { it in state.mines }
+        val number = state.number(cell)
         return if (number == 0) {
             A11yText("mines_a11y_cell_empty", position)
         } else {

@@ -46,6 +46,25 @@ data class MinesState(
 
     /** What the counter shows; negative when the player has placed too many flags. */
     val minesLeft: Int get() = difficulty.mines - flags.size
+
+    /** Mines around [cell]. Allocation-free: the board asks this for every cell. */
+    fun number(cell: Int): Int = countAround(cell, mines)
+
+    /** An opened number with more flags around it than it counts, so one of them is wrong. Uses only what the player sees. */
+    fun hasTooManyFlags(cell: Int): Boolean = cell in revealed && countAround(cell, flags) > number(cell)
+
+    private fun countAround(cell: Int, cells: Set<Int>): Int {
+        val row = cell / width
+        val col = cell % width
+        var count = 0
+        for (r in maxOf(row - 1, 0)..minOf(row + 1, height - 1)) {
+            for (c in maxOf(col - 1, 0)..minOf(col + 1, width - 1)) {
+                val next = r * width + c
+                if (next != cell && next in cells) count++
+            }
+        }
+        return count
+    }
 }
 
 @Serializable

@@ -1,5 +1,6 @@
 package app.puzzles.feature.settings
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -36,7 +37,9 @@ import app.puzzles.data.ThemeMode
 @Composable
 fun SettingsRoute(onBack: () -> Unit, modifier: Modifier = Modifier, viewModel: SettingsViewModel = hiltViewModel()) {
     val settings by viewModel.settings.collectAsStateWithLifecycle()
-    settings?.let { SettingsScreen(it, viewModel::setTheme, viewModel::setHaptics, onBack, modifier) }
+    settings?.let {
+        SettingsScreen(it, viewModel::setTheme, viewModel::setHaptics, viewModel::setFlagWarnings, onBack, modifier)
+    }
 }
 
 @Composable
@@ -44,6 +47,7 @@ fun SettingsScreen(
     settings: Settings,
     onThemeChange: (ThemeMode) -> Unit,
     onHapticsChange: (Boolean) -> Unit,
+    onFlagWarningsChange: (Boolean) -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -77,16 +81,21 @@ fun SettingsScreen(
                     }
                 }
             }
-            Row(
-                Modifier.fillMaxWidth().heightIn(min = 48.dp)
-                    .toggleable(value = settings.haptics, role = Role.Switch, onValueChange = onHapticsChange),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(stringResource(R.string.settings_haptics), Modifier.weight(1f))
-                Switch(checked = settings.haptics, onCheckedChange = null)
-            }
+            SwitchRow(R.string.settings_haptics, settings.haptics, onHapticsChange)
+            SwitchRow(R.string.settings_flag_warnings, settings.flagWarnings, onFlagWarningsChange)
         }
+    }
+}
+
+@Composable
+private fun SwitchRow(@StringRes label: Int, checked: Boolean, onCheckedChange: (Boolean) -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().heightIn(min = 48.dp).toggleable(value = checked, role = Role.Switch, onValueChange = onCheckedChange),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(stringResource(label), Modifier.weight(1f))
+        Switch(checked = checked, onCheckedChange = null)
     }
 }
 

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mines_name">Minas</string>
+    <string name="mines_easy">Fácil</string>
+    <string name="mines_medium">Médio</string>
+    <string name="mines_expert">Especialista</string>
+    <string name="mines_undo">Desfazer</string>
+    <string name="mines_redo">Refazer</string>
+    <string name="mines_hint">Dica</string>
+    <string name="mines_flag_mode">Bandeira</string>
+    <string name="mines_new_game">Novo jogo</string>
+    <string name="mines_daily">Diário</string>
+    <string name="mines_daily_label">Desafio diário · %1$s</string>
+    <string name="mines_left">Minas restantes: %1$d</string>
+    <string name="mines_start">Toque em uma casa para começar.</string>
+    <string name="mines_solved_message">Campo limpo!</string>
+    <string name="mines_lost_message">Você pisou em uma mina. Desfaça para continuar.</string>
+    <string name="mines_hint_safe">Esta casa é segura.</string>
+    <string name="mines_hint_mine">Esta casa tem uma mina.</string>
+    <string name="mines_hint_wrong_flag">Esta bandeira está errada.</string>
+    <string name="mines_a11y_summary">Campo minado, %1$d linhas, %2$d colunas, %3$d minas restantes</string>
+    <string name="mines_a11y_won">Campo minado limpo</string>
+    <string name="mines_a11y_lost">Campo minado, uma mina explodiu</string>
+    <string name="mines_a11y_cell_hidden">Linha %1$d, coluna %2$d, oculta</string>
+    <string name="mines_a11y_cell_empty">Linha %1$d, coluna %2$d, vazia</string>
+    <string name="mines_a11y_cell_number">Linha %1$d, coluna %2$d, número %3$d</string>
+    <string name="mines_a11y_cell_flagged">Linha %1$d, coluna %2$d, com bandeira</string>
+    <string name="mines_a11y_cell_mine">Linha %1$d, coluna %2$d, mina</string>
+    <string name="mines_a11y_cell_exploded">Linha %1$d, coluna %2$d, mina explodida</string>
+    <string name="mines_a11y_cell_wrong_flag">Linha %1$d, coluna %2$d, bandeira errada</string>
+    <string name="mines_a11y_hinted">Destacada pela dica</string>
+    <string name="mines_action_flag">Marcar com bandeira</string>
+    <string name="mines_action_unflag">Remover bandeira</string>
+    <string name="mines_action_reveal">Revelar</string>
+    <string name="mines_action_chord">Revelar vizinhas</string>
+    <string name="mines_a11y_too_many_flags">Há mais bandeiras ao redor do que o número</string>
+</resources>

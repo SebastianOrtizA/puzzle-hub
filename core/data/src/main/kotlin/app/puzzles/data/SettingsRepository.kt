@@ -20,6 +20,8 @@ data class Settings(
     val theme: ThemeMode = ThemeMode.SYSTEM,
     val haptics: Boolean = true,
     val sounds: Boolean = false,
+    /** Mines: mark opened numbers that have more flags around them than they count. */
+    val flagWarnings: Boolean = false,
 )
 
 /** Settings over a Preferences [DataStore]. The store is created by the app (one instance per file). */
@@ -29,6 +31,7 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
             theme = p[THEME]?.let { name -> ThemeMode.entries.firstOrNull { it.name == name } } ?: ThemeMode.SYSTEM,
             haptics = p[HAPTICS] ?: true,
             sounds = p[SOUNDS] ?: false,
+            flagWarnings = p[FLAG_WARNINGS] ?: false,
         )
     }
 
@@ -44,11 +47,16 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
         store.edit { it[SOUNDS] = enabled }
     }
 
+    suspend fun setFlagWarnings(enabled: Boolean) {
+        store.edit { it[FLAG_WARNINGS] = enabled }
+    }
+
     // Key names are part of the stored format: never rename.
     private companion object {
         val THEME = stringPreferencesKey("theme")
         val HAPTICS = booleanPreferencesKey("haptics")
         val SOUNDS = booleanPreferencesKey("sounds")
+        val FLAG_WARNINGS = booleanPreferencesKey("flagWarnings")
     }
 }
 

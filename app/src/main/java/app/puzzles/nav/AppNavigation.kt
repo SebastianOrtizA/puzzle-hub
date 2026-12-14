@@ -13,6 +13,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalView
@@ -28,10 +29,12 @@ import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
+import app.puzzles.core.engine.game.GameEvent
 import app.puzzles.core.engine.game.History
 import app.puzzles.feature.hub.GameStatsLine
 import app.puzzles.feature.hub.HubRoute
 import app.puzzles.feature.settings.SettingsRoute
+import app.puzzles.games.mines.ui.MinesGameScreen
 import app.puzzles.games.sudoku.ui.SudokuGameScreen
 import app.puzzles.games.switches.ui.SwitchesGameScreen
 import kotlinx.coroutines.launch
@@ -47,7 +50,9 @@ data class GameKey(val gameId: String) : NavKey
 data object SettingsKey : NavKey
 
 @Composable
-fun AppNavigation(haptics: Boolean) {
+fun AppNavigation(haptics: Boolean, flagWarnings: Boolean) {
+    // Nav entries are remembered, so they must read the setting through state to see a change.
+    val warnFlags by rememberUpdatedState(flagWarnings)
     val backStack = rememberNavBackStack(HubKey)
     NavDisplay(
         backStack = backStack,
@@ -64,6 +69,7 @@ fun AppNavigation(haptics: Boolean) {
             entry<GameKey> { key ->
                 when (key.gameId) {
                     "sudoku" -> SudokuRoute(haptics)
+                    "mines" -> MinesRoute(haptics, warnFlags)
                     else -> SwitchesRoute(haptics)
                 }
             }
@@ -74,7 +80,7 @@ fun AppNavigation(haptics: Boolean) {
 @Composable
 private fun SwitchesRoute(haptics: Boolean, viewModel: SwitchesViewModel = hiltViewModel()) {
     val view = LocalView.current
-    GameFrame(viewModel) { history ->
+    GameFrame(viewModel) { history, _ ->
         SwitchesGameScreen(
             history = history,
             onHistoryChange = viewModel::onHistoryChange,
@@ -89,7 +95,7 @@ private fun SwitchesRoute(haptics: Boolean, viewModel: SwitchesViewModel = hiltV
 @Composable
 private fun SudokuRoute(haptics: Boolean, viewModel: SudokuViewModel = hiltViewModel()) {
     val view = LocalView.current
-    GameFrame(viewModel) { history ->
+    GameFrame(viewModel) { history, _ ->
         SudokuGameScreen(
             history = history,
             onHistoryChange = viewModel::onHistoryChange,
@@ -101,9 +107,34 @@ private fun SudokuRoute(haptics: Boolean, viewModel: SudokuViewModel = hiltViewM
     }
 }
 
-/** What every game screen shares: time tracking, save flushing, the busy indicator and the stats line. */
 @Composable
-private fun <S : Any, A : Any> GameFrame(viewModel: GameViewModel<S, A, *>, board: @Composable (History<S, A>) -> Unit) {
+private fun MinesRoute(haptics: Boolean, warnFlags: Boolean, viewModel: MinesViewModel = hiltViewModel()) {
+    val view = LocalView.current
+    val onEvents = { events: List<GameEvent> -> if (haptics) view.performHaptic(events) }
+    GameFrame(viewModel, scrolls = false) { history, modifier ->
+        MinesGameScreen(
+            history = history,
+            onHistoryChange = viewModel::onHistoryChange,
+            onFirstTap = { viewModel.onFirstTap(it, onEvents) },
+            onNewGame = viewModel::onNewGame,
+            onDaily = viewModel::onDaily,
+            daily = viewModel.daily,
+            modifier = modifier,
+            onEvents = onEvents,
+            warnFlags = warnFlags,
+        )
+    }
+}
+
+/** What every game screen shares: time tracking, save flushing, the busy indicator and the stats line.
+ * A board that pans by itself turns [scrolls] off and takes the height the rest leaves, given in its modifier.
+ */
+@Composable
+private fun <S : Any, A : Any> GameFrame(
+    viewModel: GameViewModel<S, A, *>,
+    scrolls: Boolean = true,
+    board: @Composable (History<S, A>, Modifier) -> Unit,
+) {
     val scope = rememberCoroutineScope()
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     DisposableEffect(lifecycle) {
@@ -123,12 +154,13 @@ private fun <S : Any, A : Any> GameFrame(viewModel: GameViewModel<S, A, *>, boar
     val summary by viewModel.summary.collectAsStateWithLifecycle()
     val streaks by viewModel.streaks.collectAsStateWithLifecycle()
     Surface(Modifier.fillMaxSize()) {
-        Column(Modifier.safeDrawingPadding().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        val scroll = if (scrolls) Modifier.verticalScroll(rememberScrollState()) else Modifier
+        Column(Modifier.safeDrawingPadding().then(scroll).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             val history = viewModel.history
             if (viewModel.generating || history == null) {
                 CircularProgressIndicator(Modifier.align(Alignment.CenterHorizontally))
             } else {
-                board(history)
+                board(history, if (scrolls) Modifier else Modifier.weight(1f))
                 GameStatsLine(summary, streaks)
             }
         }

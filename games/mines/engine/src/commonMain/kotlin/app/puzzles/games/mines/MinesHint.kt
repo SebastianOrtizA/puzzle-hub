@@ -18,7 +18,7 @@ internal fun minesHint(state: MinesState): Hint<MinesAction>? {
 private fun deducedHint(state: MinesState): Hint<MinesAction>? {
     val grid = Grid(state.width, state.height)
     val numbers = IntArray(state.cellCount) { cell ->
-        if (cell in state.revealed) grid.neighbours[cell].count { it in state.mines } else Deducer.HIDDEN
+        if (cell in state.revealed) state.number(cell) else Deducer.HIDDEN
     }
     val deducer = Deducer(grid, state.difficulty.mines)
     val knownMines = BooleanArray(state.cellCount)

@@ -21,6 +21,10 @@ class SettingsViewModel @Inject constructor(private val repository: SettingsRepo
         viewModelScope.launch { repository.setTheme(mode) }
     }
 
+    fun setFlagWarnings(enabled: Boolean) {
+        viewModelScope.launch { repository.setFlagWarnings(enabled) }
+    }
+
     fun setHaptics(enabled: Boolean) {
         viewModelScope.launch { repository.setHaptics(enabled) }
     }

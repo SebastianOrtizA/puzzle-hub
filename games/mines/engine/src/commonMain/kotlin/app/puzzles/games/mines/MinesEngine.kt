@@ -76,7 +76,7 @@ object MinesEngine : GameEngine<MinesState, MinesAction, MinesConfig> {
     private fun chord(state: MinesState, cell: Int): Reduction<MinesState> {
         if (cell !in state.revealed) return rejected(state, "mines_error_not_a_number")
         val around = Grid(state.width, state.height).neighbours[cell]
-        val number = around.count { it in state.mines }
+        val number = state.number(cell)
         val targets = around.filter { it !in state.revealed && it !in state.flags }
         return when {
             number == 0 -> rejected(state, "mines_error_not_a_number")

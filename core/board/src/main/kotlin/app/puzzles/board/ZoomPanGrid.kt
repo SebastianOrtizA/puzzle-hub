@@ -59,7 +59,6 @@ fun ZoomPanGrid(
     var viewport by remember { mutableStateOf(IntSize.Zero) }
     val currentOnTap by rememberUpdatedState(onTap)
     val currentOnLongPress by rememberUpdatedState(onLongPress)
-    val fitScale = PanZoom.fitScale(boardW.toFloat(), viewport.width.toFloat())
 
     fun PanZoom.fit() = clamped(boardW.toFloat(), boardH.toFloat(), viewport.width.toFloat(), viewport.height.toFloat())
 
@@ -72,6 +71,8 @@ fun ZoomPanGrid(
             }
             .pointerInput(Unit) {
                 detectTransformGestures { centroid, pan, zoom, _ ->
+                    // Read here, not captured: the viewport is unknown when this handler is first created.
+                    val fitScale = PanZoom.fitScale(boardW.toFloat(), viewport.width.toFloat())
                     pz = pz.transformed(centroid, pan, zoom, fitScale, maxZoom * fitScale).fit()
                 }
             }

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mines_name">Mine</string>
+    <string name="mines_easy">Facile</string>
+    <string name="mines_medium">Medio</string>
+    <string name="mines_expert">Esperto</string>
+    <string name="mines_undo">Annulla</string>
+    <string name="mines_redo">Ripeti</string>
+    <string name="mines_hint">Suggerimento</string>
+    <string name="mines_flag_mode">Bandiera</string>
+    <string name="mines_new_game">Nuova partita</string>
+    <string name="mines_daily">Del giorno</string>
+    <string name="mines_daily_label">Sfida del giorno · %1$s</string>
+    <string name="mines_left">Mine rimaste: %1$d</string>
+    <string name="mines_start">Tocca una casella per iniziare.</string>
+    <string name="mines_solved_message">Campo liberato!</string>
+    <string name="mines_lost_message">Hai colpito una mina. Annulla per continuare.</string>
+    <string name="mines_hint_safe">Questa casella è sicura.</string>
+    <string name="mines_hint_mine">Questa casella è una mina.</string>
+    <string name="mines_hint_wrong_flag">Questa bandiera è sbagliata.</string>
+    <string name="mines_a11y_summary">Campo minato, %1$d righe, %2$d colonne, %3$d mine rimaste</string>
+    <string name="mines_a11y_won">Campo minato liberato</string>
+    <string name="mines_a11y_lost">Campo minato, è esplosa una mina</string>
+    <string name="mines_a11y_cell_hidden">Riga %1$d, colonna %2$d, coperta</string>
+    <string name="mines_a11y_cell_empty">Riga %1$d, colonna %2$d, vuota</string>
+    <string name="mines_a11y_cell_number">Riga %1$d, colonna %2$d, numero %3$d</string>
+    <string name="mines_a11y_cell_flagged">Riga %1$d, colonna %2$d, con bandiera</string>
+    <string name="mines_a11y_cell_mine">Riga %1$d, colonna %2$d, mina</string>
+    <string name="mines_a11y_cell_exploded">Riga %1$d, colonna %2$d, mina esplosa</string>
+    <string name="mines_a11y_cell_wrong_flag">Riga %1$d, colonna %2$d, bandiera sbagliata</string>
+    <string name="mines_a11y_hinted">Evidenziata dal suggerimento</string>
+    <string name="mines_action_flag">Metti bandiera</string>
+    <string name="mines_action_unflag">Togli bandiera</string>
+    <string name="mines_action_reveal">Scopri</string>
+    <string name="mines_action_chord">Scopri le vicine</string>
+    <string name="mines_a11y_too_many_flags">Ha più bandiere intorno del suo numero</string>
+</resources>

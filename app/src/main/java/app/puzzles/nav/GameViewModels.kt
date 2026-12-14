@@ -1,10 +1,16 @@
 package app.puzzles.nav
 
+import app.puzzles.core.engine.game.GameEvent
 import app.puzzles.data.HubStore
 import app.puzzles.data.SaveStore
 import app.puzzles.data.SaveWriter
 import app.puzzles.data.SessionStore
 import app.puzzles.data.stats.StatsRepository
+import app.puzzles.games.mines.MinesAction
+import app.puzzles.games.mines.MinesConfig
+import app.puzzles.games.mines.MinesEngine
+import app.puzzles.games.mines.MinesState
+import app.puzzles.games.mines.Difficulty as MinesDifficulty
 import app.puzzles.games.switches.SwitchesAction
 import app.puzzles.games.switches.SwitchesConfig
 import app.puzzles.games.switches.SwitchesEngine
@@ -36,6 +42,35 @@ private val sudokuSpec = GameSpec(
     defaultDifficulty = Difficulty.EASY.id,
     dailyDifficulty = Difficulty.MEDIUM.id,
 )
+
+private val MinesDifficulty.id get() = name.lowercase()
+
+private val minesSpec = GameSpec(
+    engine = MinesEngine,
+    difficultyOf = { state: MinesState -> state.difficulty.id },
+    configFor = { id -> MinesConfig(MinesDifficulty.entries.first { it.id == id }) },
+    defaultDifficulty = MinesDifficulty.EASY.id,
+    dailyDifficulty = MinesDifficulty.MEDIUM.id,
+    // The daily opens in the middle, so that everyone gets the same board.
+    prepare = { board, daily, isActive ->
+        if (daily) MinesEngine.start(board, board.height / 2 * board.width + board.width / 2, isActive).state else board
+    },
+    isLost = { it.isLost },
+)
+
+@HiltViewModel
+class MinesViewModel @Inject constructor(
+    store: SaveStore,
+    writer: SaveWriter,
+    hubStore: HubStore,
+    sessions: SessionStore,
+    stats: StatsRepository,
+) : GameViewModel<MinesState, MinesAction, MinesConfig>(minesSpec, store, writer, hubStore, sessions, stats) {
+    fun onNewGame(difficulty: MinesDifficulty) = onNewGame(difficulty.id)
+
+    fun onFirstTap(cell: Int, onEvents: (List<GameEvent>) -> Unit) =
+        onOpeningMove({ board, isActive -> MinesEngine.start(board, cell, isActive) }, onEvents)
+}
 
 @HiltViewModel
 class SwitchesViewModel @Inject constructor(

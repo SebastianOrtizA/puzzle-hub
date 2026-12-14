@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mines_name">Démineur</string>
+    <string name="mines_easy">Facile</string>
+    <string name="mines_medium">Moyen</string>
+    <string name="mines_expert">Expert</string>
+    <string name="mines_undo">Annuler</string>
+    <string name="mines_redo">Rétablir</string>
+    <string name="mines_hint">Indice</string>
+    <string name="mines_flag_mode">Drapeau</string>
+    <string name="mines_new_game">Nouvelle partie</string>
+    <string name="mines_daily">Du jour</string>
+    <string name="mines_daily_label">Grille du jour · %1$s</string>
+    <string name="mines_left">Mines restantes : %1$d</string>
+    <string name="mines_start">Touchez une case pour commencer.</string>
+    <string name="mines_solved_message">Terrain déminé !</string>
+    <string name="mines_lost_message">Vous avez touché une mine. Annulez pour continuer.</string>
+    <string name="mines_hint_safe">Cette case est sûre.</string>
+    <string name="mines_hint_mine">Cette case est une mine.</string>
+    <string name="mines_hint_wrong_flag">Ce drapeau est mal placé.</string>
+    <string name="mines_a11y_summary">Champ de mines, %1$d lignes, %2$d colonnes, %3$d mines restantes</string>
+    <string name="mines_a11y_won">Champ de mines déminé</string>
+    <string name="mines_a11y_lost">Champ de mines, une mine a explosé</string>
+    <string name="mines_a11y_cell_hidden">Ligne %1$d, colonne %2$d, cachée</string>
+    <string name="mines_a11y_cell_empty">Ligne %1$d, colonne %2$d, vide</string>
+    <string name="mines_a11y_cell_number">Ligne %1$d, colonne %2$d, chiffre %3$d</string>
+    <string name="mines_a11y_cell_flagged">Ligne %1$d, colonne %2$d, drapeau</string>
+    <string name="mines_a11y_cell_mine">Ligne %1$d, colonne %2$d, mine</string>
+    <string name="mines_a11y_cell_exploded">Ligne %1$d, colonne %2$d, mine explosée</string>
+    <string name="mines_a11y_cell_wrong_flag">Ligne %1$d, colonne %2$d, drapeau erroné</string>
+    <string name="mines_a11y_hinted">Mise en évidence par l\'indice</string>
+    <string name="mines_action_flag">Placer un drapeau</string>
+    <string name="mines_action_unflag">Retirer le drapeau</string>
+    <string name="mines_action_reveal">Découvrir</string>
+    <string name="mines_action_chord">Découvrir les voisines</string>
+    <string name="mines_a11y_too_many_flags">Plus de drapeaux autour que son chiffre</string>
+</resources>

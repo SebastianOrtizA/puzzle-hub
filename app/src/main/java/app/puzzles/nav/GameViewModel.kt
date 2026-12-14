@@ -7,7 +7,9 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import app.puzzles.core.engine.game.GameEngine
+import app.puzzles.core.engine.game.GameEvent
 import app.puzzles.core.engine.game.History
+import app.puzzles.core.engine.game.Reduction
 import app.puzzles.core.engine.random.dailySeed
 import app.puzzles.data.HubEntry
 import app.puzzles.data.HubStore
@@ -42,12 +44,16 @@ class GameSpec<S : Any, A : Any, C : Any>(
     val configFor: (difficulty: String) -> C,
     val defaultDifficulty: String,
     val dailyDifficulty: String = defaultDifficulty,
+    /** Last step of generating a board, off the main thread. */
+    val prepare: (board: S, daily: Boolean, isActive: () -> Boolean) -> S = { board, _, _ -> board },
+    val isLost: (S) -> Boolean = { false },
 )
 
 /**
  * Owns a game's [History] and its session ([SessionMeta]): saves on every change, keeps `hub.json` current,
  * tracks time played while the screen is visible, and records the result in the stats when a game is won
- * (or abandoned by starting another one). Puzzles are generated off the main thread.
+ * or lost (or abandoned by starting another one). Only the first result counts, so undoing a loss cannot
+ * turn it into a win. Puzzles are generated off the main thread.
  */
 @OptIn(ExperimentalCoroutinesApi::class)
 abstract class GameViewModel<S : Any, A : Any, C : Any>(
@@ -105,6 +111,25 @@ abstract class GameViewModel<S : Any, A : Any, C : Any>(
         }
     }
 
+    /**
+     * A first move too slow to be an action (Mines places its mines on it): [move] runs off the main thread
+     * and the history, and the clock, start from its result. Ignored while a board is being generated.
+     */
+    fun onOpeningMove(move: (S, isActive: () -> Boolean) -> Reduction<S>, onEvents: (List<GameEvent>) -> Unit) {
+        val current = history?.current ?: return
+        if (generation?.isActive == true) return
+        generation = viewModelScope.launch {
+            val reduction = withContext(Dispatchers.Default) { move(current) { isActive } }
+            ensureActive()
+            if (!reduction.isRejected) {
+                meta = meta.copy(elapsedMs = 0)
+                visibleSince = visibleSince?.let { SystemClock.elapsedRealtime() }
+                publish(History.start(reduction.state), wasSolved = false)
+            }
+            onEvents(reduction.events)
+        }
+    }
+
     suspend fun flush() = writer.flush()
 
     private fun publish(next: History<S, A>, wasSolved: Boolean) {
@@ -112,11 +137,16 @@ abstract class GameViewModel<S : Any, A : Any, C : Any>(
         writer.submit(engine, next)
         val solved = engine.isSolved(next.current)
         val level = spec.difficultyOf(next.current)
+        val lost = spec.isLost(next.current)
         if (solved && !wasSolved && !meta.recorded) recordWin(level)
+        if (lost && !meta.recorded) {
+            meta = meta.copy(recorded = true)
+            recordLoss(level, meta.daily, meta.epochDay)
+        }
         persistMeta()
         viewModelScope.launch(Dispatchers.IO) {
             hubStore.update {
-                if (solved) it.without(id) else it.with(HubEntry(id, level, System.currentTimeMillis()))
+                if (solved || lost) it.without(id) else it.with(HubEntry(id, level, System.currentTimeMillis()))
             }
         }
     }
@@ -128,10 +158,14 @@ abstract class GameViewModel<S : Any, A : Any, C : Any>(
         generating = true
         val seed = if (daily) dailySeed(id, engine.generatorVersion, LocalDate.now().toString()) else System.nanoTime()
         generation = viewModelScope.launch {
-            val board = withContext(Dispatchers.Default) { engine.newGame(spec.configFor(difficulty), seed) { isActive } }
+            val board = withContext(Dispatchers.Default) {
+                spec.prepare(engine.newGame(spec.configFor(difficulty), seed) { isActive }, daily) { isActive }
+            }
             ensureActive()
             val old = history
-            if (old != null && !engine.isSolved(old.current) && old.canUndo && !meta.daily) recordLoss(spec.difficultyOf(old.current))
+            if (old != null && !engine.isSolved(old.current) && old.canUndo && !meta.daily && !meta.recorded) {
+                recordLoss(spec.difficultyOf(old.current), daily = false, epochDay = today())
+            }
             this@GameViewModel.daily = daily
             this@GameViewModel.difficulty.value = difficulty
             meta = SessionMeta(daily = daily, epochDay = today())
@@ -151,10 +185,10 @@ abstract class GameViewModel<S : Any, A : Any, C : Any>(
         }
     }
 
-    private fun recordLoss(level: String) {
+    private fun recordLoss(level: String, daily: Boolean, epochDay: Long) {
         val m = meta.copy(elapsedMs = elapsedMs())
         viewModelScope.launch(Dispatchers.IO) {
-            stats.record(GameResult(gameId = id, difficulty = level, daily = false, won = false, durationMs = m.elapsedMs, epochDay = today()))
+            stats.record(GameResult(gameId = id, difficulty = level, daily = daily, won = false, durationMs = m.elapsedMs, epochDay = epochDay))
         }
     }
 

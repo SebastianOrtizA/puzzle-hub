@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mines_name">Minas</string>
+    <string name="mines_easy">Fácil</string>
+    <string name="mines_medium">Medio</string>
+    <string name="mines_expert">Experto</string>
+    <string name="mines_undo">Deshacer</string>
+    <string name="mines_redo">Rehacer</string>
+    <string name="mines_hint">Pista</string>
+    <string name="mines_flag_mode">Bandera</string>
+    <string name="mines_new_game">Partida nueva</string>
+    <string name="mines_daily">Diario</string>
+    <string name="mines_daily_label">Puzle del día · %1$s</string>
+    <string name="mines_left">Minas restantes: %1$d</string>
+    <string name="mines_start">Toca una casilla para empezar.</string>
+    <string name="mines_solved_message">¡Despejado!</string>
+    <string name="mines_lost_message">Has pisado una mina. Deshaz para seguir jugando.</string>
+    <string name="mines_hint_safe">Esta casilla es segura.</string>
+    <string name="mines_hint_mine">Esta casilla es una mina.</string>
+    <string name="mines_hint_wrong_flag">Esta bandera está mal puesta.</string>
+    <string name="mines_a11y_summary">Campo de minas, %1$d filas, %2$d columnas, quedan %3$d minas</string>
+    <string name="mines_a11y_won">Campo de minas despejado</string>
+    <string name="mines_a11y_lost">Campo de minas, ha explotado una mina</string>
+    <string name="mines_a11y_cell_hidden">Fila %1$d, columna %2$d, oculta</string>
+    <string name="mines_a11y_cell_empty">Fila %1$d, columna %2$d, vacía</string>
+    <string name="mines_a11y_cell_number">Fila %1$d, columna %2$d, número %3$d</string>
+    <string name="mines_a11y_cell_flagged">Fila %1$d, columna %2$d, con bandera</string>
+    <string name="mines_a11y_cell_mine">Fila %1$d, columna %2$d, mina</string>
+    <string name="mines_a11y_cell_exploded">Fila %1$d, columna %2$d, mina explotada</string>
+    <string name="mines_a11y_cell_wrong_flag">Fila %1$d, columna %2$d, bandera equivocada</string>
+    <string name="mines_a11y_hinted">Resaltada por la pista</string>
+    <string name="mines_action_flag">Poner bandera</string>
+    <string name="mines_action_unflag">Quitar bandera</string>
+    <string name="mines_action_reveal">Descubrir</string>
+    <string name="mines_action_chord">Descubrir vecinas</string>
+    <string name="mines_a11y_too_many_flags">Tiene más banderas alrededor que su número</string>
+</resources>

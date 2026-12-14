@@ -34,7 +34,8 @@ class SettingsRepositoryTest {
         r.setTheme(ThemeMode.DARK)
         r.setHaptics(false)
         r.setSounds(true)
-        assertEquals(Settings(ThemeMode.DARK, haptics = false, sounds = true), r.settings.first())
+        r.setFlagWarnings(true)
+        assertEquals(Settings(ThemeMode.DARK, haptics = false, sounds = true, flagWarnings = true), r.settings.first())
     }
 
     @Test fun unknownThemeNameFallsBackToSystem() = runBlocking {

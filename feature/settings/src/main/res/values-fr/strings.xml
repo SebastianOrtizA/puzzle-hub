@@ -7,4 +7,5 @@
     <string name="settings_theme_light">Clair</string>
     <string name="settings_theme_dark">Sombre</string>
     <string name="settings_haptics">Vibration</string>
+    <string name="settings_flag_warnings">Démineur : signaler les chiffres avec trop de drapeaux</string>
 </resources>
