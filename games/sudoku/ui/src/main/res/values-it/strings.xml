@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sudoku_name">Sudoku</string>
+    <string name="sudoku_easy">Facile</string>
+    <string name="sudoku_medium">Medio</string>
+    <string name="sudoku_hard">Difficile</string>
+    <string name="sudoku_expert">Esperto</string>
+    <string name="sudoku_undo">Annulla</string>
+    <string name="sudoku_redo">Ripristina</string>
+    <string name="sudoku_hint">Aiuto</string>
+    <string name="sudoku_notes">Note</string>
+    <string name="sudoku_erase">Cancella</string>
+    <string name="sudoku_new_game">Nuova partita</string>
+    <string name="sudoku_daily">Del giorno</string>
+    <string name="sudoku_daily_label">Sfida del giorno · %1$s</string>
+    <string name="sudoku_solved_message">Risolto!</string>
+    <string name="sudoku_a11y_summary">Griglia di sudoku, %1$d caselle piene su %2$d, %3$d in conflitto</string>
+    <string name="sudoku_a11y_solved">Griglia di sudoku, risolta</string>
+    <string name="sudoku_a11y_cell_given">Riga %1$d, colonna %2$d, %3$d, iniziale</string>
+    <string name="sudoku_a11y_cell_filled">Riga %1$d, colonna %2$d, %3$d</string>
+    <string name="sudoku_a11y_cell_conflict">Riga %1$d, colonna %2$d, %3$d, conflitto</string>
+    <string name="sudoku_a11y_cell_empty">Riga %1$d, colonna %2$d, vuota</string>
+    <string name="sudoku_a11y_cell_notes">Riga %1$d, colonna %2$d, note %3$s</string>
+    <string name="sudoku_a11y_hinted">Evidenziata dall\'aiuto</string>
+    <string name="sudoku_hint_wrong">Questo numero è sbagliato.</string>
+    <string name="sudoku_hint_hidden_single">Singolo nascosto: un numero può stare in una sola casella di riga, colonna o riquadro.</string>
+    <string name="sudoku_hint_naked_single">Singolo nudo: in questa casella può andare un solo numero.</string>
+    <string name="sudoku_hint_locked_candidates">Candidati bloccati: un numero è vincolato a una linea in un riquadro, o a un riquadro in una linea.</string>
+    <string name="sudoku_hint_naked_pair">Coppia nuda: due caselle condividono gli stessi due numeri.</string>
+    <string name="sudoku_hint_hidden_pair">Coppia nascosta: due numeri possono stare solo nelle stesse due caselle.</string>
+    <string name="sudoku_hint_naked_triple">Tripletta nuda: tre caselle condividono solo tre numeri.</string>
+    <string name="sudoku_hint_hidden_triple">Tripletta nascosta: tre numeri possono stare solo nelle stesse tre caselle.</string>
+    <string name="sudoku_hint_x_wing">X-Wing: un numero forma un rettangolo su due linee.</string>
+    <string name="sudoku_hint_swordfish">Pesce spada: un numero è confinato su tre linee.</string>
+    <string name="sudoku_hint_xy_wing">XY-Wing: tre caselle con due numeri escludono un numero.</string>
+</resources>

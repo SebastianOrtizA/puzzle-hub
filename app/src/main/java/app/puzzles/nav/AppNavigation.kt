@@ -7,11 +7,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.dp
@@ -26,9 +28,11 @@ import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
+import app.puzzles.core.engine.game.History
 import app.puzzles.feature.hub.GameStatsLine
 import app.puzzles.feature.hub.HubRoute
 import app.puzzles.feature.settings.SettingsRoute
+import app.puzzles.games.sudoku.ui.SudokuGameScreen
 import app.puzzles.games.switches.ui.SwitchesGameScreen
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
@@ -57,15 +61,50 @@ fun AppNavigation(haptics: Boolean) {
                 HubRoute(onOpenGame = { backStack.add(GameKey(it)) }, onOpenSettings = { backStack.add(SettingsKey) })
             }
             entry<SettingsKey> { SettingsRoute(onBack = { backStack.removeLastOrNull() }) }
-            entry<GameKey> { SwitchesRoute(haptics) } // one game so far; dispatch on key.gameId when the next one lands
+            entry<GameKey> { key ->
+                when (key.gameId) {
+                    "sudoku" -> SudokuRoute(haptics)
+                    else -> SwitchesRoute(haptics)
+                }
+            }
         },
     )
 }
 
 @Composable
 private fun SwitchesRoute(haptics: Boolean, viewModel: SwitchesViewModel = hiltViewModel()) {
-    val scope = rememberCoroutineScope()
     val view = LocalView.current
+    GameFrame(viewModel) { history ->
+        SwitchesGameScreen(
+            history = history,
+            onHistoryChange = viewModel::onHistoryChange,
+            onNewGame = viewModel::onNewGame,
+            onDaily = viewModel::onDaily,
+            daily = viewModel.daily,
+            onEvents = { if (haptics) view.performHaptic(it) },
+        )
+    }
+}
+
+@Composable
+private fun SudokuRoute(haptics: Boolean, viewModel: SudokuViewModel = hiltViewModel()) {
+    val view = LocalView.current
+    GameFrame(viewModel) { history ->
+        SudokuGameScreen(
+            history = history,
+            onHistoryChange = viewModel::onHistoryChange,
+            onNewGame = viewModel::onNewGame,
+            onDaily = viewModel::onDaily,
+            daily = viewModel.daily,
+            onEvents = { if (haptics) view.performHaptic(it) },
+        )
+    }
+}
+
+/** What every game screen shares: time tracking, save flushing, the busy indicator and the stats line. */
+@Composable
+private fun <S : Any, A : Any> GameFrame(viewModel: GameViewModel<S, A, *>, board: @Composable (History<S, A>) -> Unit) {
+    val scope = rememberCoroutineScope()
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     DisposableEffect(lifecycle) {
         val observer = LifecycleEventObserver { _, event ->
@@ -85,15 +124,13 @@ private fun SwitchesRoute(haptics: Boolean, viewModel: SwitchesViewModel = hiltV
     val streaks by viewModel.streaks.collectAsStateWithLifecycle()
     Surface(Modifier.fillMaxSize()) {
         Column(Modifier.safeDrawingPadding().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            SwitchesGameScreen(
-                history = viewModel.history,
-                onHistoryChange = viewModel::onHistoryChange,
-                onNewGame = viewModel::onNewGame,
-                onDaily = viewModel::onDaily,
-                daily = viewModel.daily,
-                onEvents = { if (haptics) view.performHaptic(it) },
-            )
-            GameStatsLine(summary, streaks)
+            val history = viewModel.history
+            if (viewModel.generating || history == null) {
+                CircularProgressIndicator(Modifier.align(Alignment.CenterHorizontally))
+            } else {
+                board(history)
+                GameStatsLine(summary, streaks)
+            }
         }
     }
 }

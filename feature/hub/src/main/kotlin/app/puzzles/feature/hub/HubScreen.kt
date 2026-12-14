@@ -71,8 +71,9 @@ private fun ContinueCard(game: HubGame, difficulty: String, onOpenGame: (String)
     Card(Modifier.fillMaxWidth().heightIn(min = 72.dp).clickable { onOpenGame(game.id) }) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(stringResource(R.string.hub_continue), style = MaterialTheme.typography.labelLarge)
+            val label = game.difficultyNames[difficulty]?.let { stringResource(it) } ?: difficulty
             Text(
-                if (difficulty.isEmpty()) name else "$name · $difficulty",
+                if (label.isEmpty()) name else "$name · $label",
                 style = MaterialTheme.typography.titleMedium,
             )
             Text(resume, style = MaterialTheme.typography.bodyMedium)

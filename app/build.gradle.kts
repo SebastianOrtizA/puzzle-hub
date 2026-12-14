@@ -62,6 +62,8 @@ dependencies {
     implementation(project(":feature:settings"))
     implementation(project(":games:switches:engine"))
     implementation(project(":games:switches:ui"))
+    implementation(project(":games:sudoku:engine"))
+    implementation(project(":games:sudoku:ui"))
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.ui)
     implementation(libs.compose.material3)

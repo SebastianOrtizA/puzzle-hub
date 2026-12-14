@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sudoku_name">Sudoku</string>
+    <string name="sudoku_easy">Facile</string>
+    <string name="sudoku_medium">Moyen</string>
+    <string name="sudoku_hard">Difficile</string>
+    <string name="sudoku_expert">Expert</string>
+    <string name="sudoku_undo">Annuler</string>
+    <string name="sudoku_redo">Rétablir</string>
+    <string name="sudoku_hint">Indice</string>
+    <string name="sudoku_notes">Notes</string>
+    <string name="sudoku_erase">Effacer</string>
+    <string name="sudoku_new_game">Nouvelle partie</string>
+    <string name="sudoku_daily">Du jour</string>
+    <string name="sudoku_daily_label">Grille du jour · %1$s</string>
+    <string name="sudoku_solved_message">Résolu !</string>
+    <string name="sudoku_a11y_summary">Grille de sudoku, %1$d cases remplies sur %2$d, %3$d en conflit</string>
+    <string name="sudoku_a11y_solved">Grille de sudoku, résolue</string>
+    <string name="sudoku_a11y_cell_given">Ligne %1$d, colonne %2$d, %3$d, donné</string>
+    <string name="sudoku_a11y_cell_filled">Ligne %1$d, colonne %2$d, %3$d</string>
+    <string name="sudoku_a11y_cell_conflict">Ligne %1$d, colonne %2$d, %3$d, conflit</string>
+    <string name="sudoku_a11y_cell_empty">Ligne %1$d, colonne %2$d, vide</string>
+    <string name="sudoku_a11y_cell_notes">Ligne %1$d, colonne %2$d, notes %3$s</string>
+    <string name="sudoku_a11y_hinted">Mise en évidence par l\'indice</string>
+    <string name="sudoku_hint_wrong">Ce chiffre est faux.</string>
+    <string name="sudoku_hint_hidden_single">Single caché : un chiffre n\'a qu\'une case possible dans une ligne, colonne ou région.</string>
+    <string name="sudoku_hint_naked_single">Single nu : un seul chiffre convient à cette case.</string>
+    <string name="sudoku_hint_locked_candidates">Candidats verrouillés : un chiffre est limité à une ligne dans une région, ou à une région dans une ligne.</string>
+    <string name="sudoku_hint_naked_pair">Paire nue : deux cases partagent les deux mêmes chiffres.</string>
+    <string name="sudoku_hint_hidden_pair">Paire cachée : deux chiffres ne vont que dans les deux mêmes cases.</string>
+    <string name="sudoku_hint_naked_triple">Triplet nu : trois cases ne partagent que trois chiffres.</string>
+    <string name="sudoku_hint_hidden_triple">Triplet caché : trois chiffres ne vont que dans les trois mêmes cases.</string>
+    <string name="sudoku_hint_x_wing">X-Wing : un chiffre forme un rectangle sur deux lignes.</string>
+    <string name="sudoku_hint_swordfish">Espadon : un chiffre est confiné sur trois lignes.</string>
+    <string name="sudoku_hint_xy_wing">XY-Wing : trois cases à deux chiffres éliminent un chiffre.</string>
+</resources>

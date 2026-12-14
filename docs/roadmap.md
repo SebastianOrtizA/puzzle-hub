@@ -31,7 +31,9 @@ If (3) fails → `ExploreByTouchHelper` fallback; if (6) fails badly → Flutter
 
 **Sudoku engine** (`:games:sudoku:engine`) is in: rules, notes, hints, `describe`, generator v1 with 200 golden seeds (50 per difficulty). JVM timings on the dev PC, p95 / max over 200 seeds: Easy 0.6 / 0.7 ms, Medium 37 / 68 ms, Hard 331 / 1175 ms, Expert 144 / 369 ms. Open before v1 is frozen (not yet in `frozen.txt`): measure on a device (Hard may miss the 2 s budget on a low-end phone), play-test the difficulty levels, build the Expert bank.
 
-**Next (proposed):** Sudoku UI (`:games:sudoku:ui`: board, number pad, notes, 5-locale strings, screenshot tests).
+**Sudoku UI** (`:games:sudoku:ui`) is in and wired into the app: board, number pad, notes, 3-step hints, difficulty menu, daily (Medium), stats per difficulty, 5 locales, screenshot tests. Verified on the emulator, including process kill. Missing for the definition of done: long-press to lock a digit, on-screen timer, TalkBack walkthrough, frame-time benchmark, store screenshots.
+
+**Next (proposed):** play-test on the Xiaomi 15 (difficulty feel, Hard generation time), then freeze generator v1.
 
 Weeks 2–4: `:core:engine`, `:core:board`, `:core:data`, `:core:designsystem`; Hub with Continue + thumbnails; settings; stats; daily framework; Switches to full definition of done; release pipeline to Play internal. In parallel (agents): Sudoku engine; tokens v1; locale scaffolding.
 

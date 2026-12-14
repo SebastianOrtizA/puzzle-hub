@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sudoku_name">Sudoku</string>
+    <string name="sudoku_easy">Easy</string>
+    <string name="sudoku_medium">Medium</string>
+    <string name="sudoku_hard">Hard</string>
+    <string name="sudoku_expert">Expert</string>
+    <string name="sudoku_undo">Undo</string>
+    <string name="sudoku_redo">Redo</string>
+    <string name="sudoku_hint">Hint</string>
+    <string name="sudoku_notes">Notes</string>
+    <string name="sudoku_erase">Erase</string>
+    <string name="sudoku_new_game">New game</string>
+    <string name="sudoku_daily">Daily</string>
+    <string name="sudoku_daily_label">Daily puzzle · %1$s</string>
+    <string name="sudoku_solved_message">Solved!</string>
+    <string name="sudoku_a11y_summary">Sudoku board, %1$d of %2$d filled, %3$d conflicting</string>
+    <string name="sudoku_a11y_solved">Sudoku board, solved</string>
+    <string name="sudoku_a11y_cell_given">Row %1$d, column %2$d, %3$d, given</string>
+    <string name="sudoku_a11y_cell_filled">Row %1$d, column %2$d, %3$d</string>
+    <string name="sudoku_a11y_cell_conflict">Row %1$d, column %2$d, %3$d, conflict</string>
+    <string name="sudoku_a11y_cell_empty">Row %1$d, column %2$d, empty</string>
+    <string name="sudoku_a11y_cell_notes">Row %1$d, column %2$d, notes %3$s</string>
+    <string name="sudoku_a11y_hinted">Highlighted by the hint</string>
+    <string name="sudoku_hint_wrong">This digit is wrong.</string>
+    <string name="sudoku_hint_hidden_single">Hidden single: a digit fits only one cell in a row, column or box.</string>
+    <string name="sudoku_hint_naked_single">Naked single: only one digit fits this cell.</string>
+    <string name="sudoku_hint_locked_candidates">Locked candidates: a digit is tied to one line inside a box, or to one box inside a line.</string>
+    <string name="sudoku_hint_naked_pair">Naked pair: two cells share the same two digits.</string>
+    <string name="sudoku_hint_hidden_pair">Hidden pair: two digits fit only in the same two cells.</string>
+    <string name="sudoku_hint_naked_triple">Naked triple: three cells share only three digits.</string>
+    <string name="sudoku_hint_hidden_triple">Hidden triple: three digits fit only in the same three cells.</string>
+    <string name="sudoku_hint_x_wing">X-Wing: a digit forms a rectangle across two lines.</string>
+    <string name="sudoku_hint_swordfish">Swordfish: a digit is confined across three lines.</string>
+    <string name="sudoku_hint_xy_wing">XY-Wing: three two-digit cells rule out a digit.</string>
+</resources>

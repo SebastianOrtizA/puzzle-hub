@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sudoku_name">Sudoku</string>
+    <string name="sudoku_easy">Fácil</string>
+    <string name="sudoku_medium">Medio</string>
+    <string name="sudoku_hard">Difícil</string>
+    <string name="sudoku_expert">Experto</string>
+    <string name="sudoku_undo">Deshacer</string>
+    <string name="sudoku_redo">Rehacer</string>
+    <string name="sudoku_hint">Pista</string>
+    <string name="sudoku_notes">Notas</string>
+    <string name="sudoku_erase">Borrar</string>
+    <string name="sudoku_new_game">Nueva partida</string>
+    <string name="sudoku_daily">Diario</string>
+    <string name="sudoku_daily_label">Reto diario · %1$s</string>
+    <string name="sudoku_solved_message">¡Resuelto!</string>
+    <string name="sudoku_a11y_summary">Tablero de sudoku, %1$d de %2$d rellenas, %3$d en conflicto</string>
+    <string name="sudoku_a11y_solved">Tablero de sudoku, resuelto</string>
+    <string name="sudoku_a11y_cell_given">Fila %1$d, columna %2$d, %3$d, fijo</string>
+    <string name="sudoku_a11y_cell_filled">Fila %1$d, columna %2$d, %3$d</string>
+    <string name="sudoku_a11y_cell_conflict">Fila %1$d, columna %2$d, %3$d, conflicto</string>
+    <string name="sudoku_a11y_cell_empty">Fila %1$d, columna %2$d, vacía</string>
+    <string name="sudoku_a11y_cell_notes">Fila %1$d, columna %2$d, notas %3$s</string>
+    <string name="sudoku_a11y_hinted">Resaltada por la pista</string>
+    <string name="sudoku_hint_wrong">Este número es incorrecto.</string>
+    <string name="sudoku_hint_hidden_single">Único oculto: un número solo cabe en una casilla de la fila, columna o caja.</string>
+    <string name="sudoku_hint_naked_single">Único desnudo: en esta casilla solo cabe un número.</string>
+    <string name="sudoku_hint_locked_candidates">Candidatos bloqueados: un número queda limitado a una línea dentro de una caja, o a una caja dentro de una línea.</string>
+    <string name="sudoku_hint_naked_pair">Par desnudo: dos casillas comparten los mismos dos números.</string>
+    <string name="sudoku_hint_hidden_pair">Par oculto: dos números solo caben en las mismas dos casillas.</string>
+    <string name="sudoku_hint_naked_triple">Trío desnudo: tres casillas comparten solo tres números.</string>
+    <string name="sudoku_hint_hidden_triple">Trío oculto: tres números solo caben en las mismas tres casillas.</string>
+    <string name="sudoku_hint_x_wing">X-Wing: un número forma un rectángulo entre dos líneas.</string>
+    <string name="sudoku_hint_swordfish">Pez espada: un número queda confinado en tres líneas.</string>
+    <string name="sudoku_hint_xy_wing">XY-Wing: tres casillas de dos números descartan un número.</string>
+</resources>
