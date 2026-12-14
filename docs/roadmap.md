@@ -37,11 +37,11 @@ If (3) fails → `ExploreByTouchHelper` fallback; if (6) fails badly → Flutter
 
 **Mines UI** (`:games:mines:ui`) is in and wired into the app: pan/zoom board, Flag toggle, 350 ms long-press, chord on a number, 2-step hints, difficulty menu, daily (Medium, opened at the centre so everyone gets the same board), loss recorded in stats even if undone, optional highlight of numbers with too many flags (Settings, off by default), 5 locales, screenshot and touch tests. Verified on the emulator, including process kill. Missing for the definition of done: "Large cells" option, no-guess setting (always on), timer, TalkBack walkthrough, frame-time benchmark, store screenshots.
 
-**Merge engine** (`:games:merge:engine`) is in: slide, merge and spawn (generator v1, 200 golden seeds, not frozen until played), 4x4 to 6x6, win at the 2048 tile, tile movements for animation.
+**Merge engine** (`:games:merge:engine`) is in: slide, merge and spawn (generator v1, 200 golden seeds, frozen after the founder's play-test on 2026-12-13), 4x4 to 6x6, win at the 2048 tile, tile movements for animation.
 
 **Merge UI** (`:games:merge:ui`) is in and wired into the app: swipe anywhere, arrow keys, TalkBack move actions, 100 ms slide and 120 ms merge pop, board sizes, daily (4x4), best score in the stats line (stats DB v2), screenshot and swipe tests. Verified on the emulator, including process kill. A game counts in the stats when it is lost or abandoned; a daily win is reaching the 2048 tile. Missing for the definition of done: TalkBack walkthrough, frame-time benchmark, store screenshots.
 
-**Next (proposed):** founder play-test of Merge, freeze generator v1, then M4.
+**Next (proposed):** M4 (release).
 
 Weeks 2–4: `:core:engine`, `:core:board`, `:core:data`, `:core:designsystem`; Hub with Continue + thumbnails; settings; stats; daily framework; Switches to full definition of done; release pipeline to Play internal. In parallel (agents): Sudoku engine; tokens v1; locale scaffolding.
 
