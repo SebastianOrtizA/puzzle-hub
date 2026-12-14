@@ -15,7 +15,7 @@ val LocalPuzzleColors = staticCompositionLocalOf { LightPuzzleColors }
 @Composable
 fun PuzzlesTheme(dark: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
     CompositionLocalProvider(LocalPuzzleColors provides if (dark) DarkPuzzleColors else LightPuzzleColors) {
-        MaterialTheme(colorScheme = colorScheme(dark), content = content)
+        MaterialTheme(colorScheme = colorScheme(dark), shapes = PuzzleShapes, typography = PuzzleTypography, content = content)
     }
 }
 

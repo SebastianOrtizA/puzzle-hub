@@ -11,6 +11,7 @@ import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import app.puzzles.design.PuzzleColors
+import app.puzzles.design.PuzzleFontFamily
 
 /** Everything the Sudoku board shows: 81 cells row-major, 0 = empty, notes as bit masks (bit `d - 1` for digit `d`). */
 data class SudokuBoardModel(
@@ -81,7 +82,7 @@ private fun DrawScope.digit(
         else -> colors.cellUser
     }
     // Sized from the cell, not the user's font scale: the digit has to fit its box.
-    val style = TextStyle(color = color, fontSize = (cell * 0.6f).toSp(), fontWeight = if (given) FontWeight.Bold else FontWeight.Normal)
+    val style = TextStyle(fontFamily = PuzzleFontFamily, color = color, fontSize = (cell * 0.6f).toSp(), fontWeight = if (given) FontWeight.Bold else FontWeight.Normal)
     centred(text, model.values[i], style, topLeft + Offset(cell / 2, cell / 2))
     if (conflict) {
         drawLine(color, topLeft + Offset(cell * 0.25f, cell * 0.86f), topLeft + Offset(cell * 0.75f, cell * 0.86f), 2.dp.toPx())
@@ -91,7 +92,7 @@ private fun DrawScope.digit(
 private fun DrawScope.notes(mask: Int, topLeft: Offset, cell: Float, colors: PuzzleColors, text: TextMeasurer) {
     if (mask == 0) return
     val slot = cell / BOX
-    val style = TextStyle(color = colors.onSurfaceVariant, fontSize = (slot * 0.8f).toSp())
+    val style = TextStyle(fontFamily = PuzzleFontFamily, color = colors.onSurfaceVariant, fontSize = (slot * 0.8f).toSp())
     for (d in 1..SIDE) {
         if (mask and (1 shl (d - 1)) == 0) continue
         centred(text, d, style, topLeft + Offset(((d - 1) % BOX + 0.5f) * slot, ((d - 1) / BOX + 0.5f) * slot))

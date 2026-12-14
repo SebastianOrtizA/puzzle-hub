@@ -1,5 +1,9 @@
 package app.puzzles.feature.hub
 
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.ui.res.painterResource
+import app.puzzles.core.designsystem.R as DesignR
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -16,7 +20,6 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -48,7 +51,9 @@ fun HubScreen(state: HubUiState, onOpenGame: (String) -> Unit, onOpenSettings: (
         Column(Modifier.safeDrawingPadding().padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Text(stringResource(R.string.hub_title), Modifier.weight(1f), style = MaterialTheme.typography.headlineMedium)
-                TextButton(onClick = onOpenSettings) { Text(stringResource(R.string.hub_settings)) }
+                IconButton(onClick = onOpenSettings) {
+                    Icon(painterResource(DesignR.drawable.ic_settings), stringResource(R.string.hub_settings))
+                }
             }
             val game = state.continueGame
             if (game != null) ContinueCard(game, state.continueEntry?.difficulty.orEmpty(), onOpenGame)

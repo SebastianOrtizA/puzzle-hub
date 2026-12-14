@@ -1,5 +1,8 @@
 package app.puzzles.games.sudoku.ui
 
+import androidx.compose.material3.Icon
+import androidx.compose.ui.res.painterResource
+import app.puzzles.core.designsystem.R as DesignR
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -35,7 +38,12 @@ internal fun SudokuPad(enabled: Boolean, onDigit: (Int) -> Unit, modifier: Modif
                         modifier = Modifier.weight(1f).heightIn(min = 48.dp)
                             .semantics { if (digit == 0) contentDescription = erase },
                     ) {
-                        Text(if (digit == 0) "⌫" else digit.toString(), style = MaterialTheme.typography.titleLarge)
+                        if (digit == 0) {
+                            // The button carries the description.
+                            Icon(painterResource(DesignR.drawable.ic_backspace), contentDescription = null)
+                        } else {
+                            Text(digit.toString(), style = MaterialTheme.typography.titleLarge)
+                        }
                     }
                 }
             }

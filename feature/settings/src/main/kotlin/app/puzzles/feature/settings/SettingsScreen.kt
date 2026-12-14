@@ -1,5 +1,9 @@
 package app.puzzles.feature.settings
 
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.ui.res.painterResource
+import app.puzzles.core.designsystem.R as DesignR
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -19,7 +23,6 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -56,7 +59,9 @@ fun SettingsScreen(
             Modifier.safeDrawingPadding().verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            TextButton(onClick = onBack) { Text(stringResource(R.string.settings_back)) }
+            IconButton(onClick = onBack) {
+                Icon(painterResource(DesignR.drawable.ic_arrow_back), stringResource(R.string.settings_back))
+            }
             Text(
                 stringResource(R.string.settings_title),
                 Modifier.semantics { heading() },

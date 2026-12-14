@@ -11,6 +11,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
 import app.puzzles.design.PuzzleColors
+import app.puzzles.design.PuzzleFontFamily
 
 enum class MinesTile { HIDDEN, FLAG, OPEN, MINE, EXPLODED, WRONG_FLAG }
 
@@ -68,7 +69,7 @@ private fun DrawScope.number(number: Int, warned: Boolean, topLeft: Offset, cell
     if (number == 0 && !warned) return
     val color = if (warned) colors.stateError else colors.cellGiven
     // Sized from the cell, not the user's font scale: the digit has to fit its box.
-    val style = TextStyle(color = color, fontSize = (cell * 0.6f).toSp(), fontWeight = FontWeight.Bold)
+    val style = TextStyle(fontFamily = PuzzleFontFamily, color = color, fontSize = (cell * 0.6f).toSp(), fontWeight = FontWeight.Bold)
     val layout = text.measure(number.toString(), style)
     drawText(layout, topLeft = topLeft + Offset((cell - layout.size.width) / 2, (cell - layout.size.height) / 2))
     if (warned) drawLine(color, topLeft + Offset(cell * 0.28f, cell * 0.85f), topLeft + Offset(cell * 0.72f, cell * 0.85f), cell * 0.07f)

@@ -20,6 +20,10 @@ abstract class GenerateTokensTask : DefaultTask() {
     @get:OutputDirectory
     abstract val outputDir: DirectoryProperty
 
+    /** Colour resources for what XML draws before any Compose code runs: the splash and the launcher icon. */
+    @get:OutputDirectory
+    abstract val resDir: DirectoryProperty
+
     @TaskAction
     fun generate() {
         @Suppress("UNCHECKED_CAST")
@@ -51,6 +55,22 @@ abstract class GenerateTokensTask : DefaultTask() {
 
         val dir = outputDir.get().asFile.resolve("app/puzzles/design").apply { mkdirs() }
         dir.resolve("Tokens.kt").writeText(out.toString())
+
+        writeColors(
+            "values",
+            "puzzle_window" to light.getValue("surface"),
+            "puzzle_icon_background" to light.getValue("primary"),
+            "puzzle_icon_tile" to light.getValue("surface"),
+            "puzzle_icon_accent" to dark.getValue("game.merge"),
+        )
+        writeColors("values-night", "puzzle_window" to dark.getValue("surface"))
+    }
+
+    private fun writeColors(folder: String, vararg colors: Pair<String, String>) {
+        val items = colors.joinToString("\n") { (name, value) -> "    <color name=\"$name\">#${hex(value)}</color>" }
+        val file = resDir.get().asFile.resolve("$folder/tokens.xml")
+        file.parentFile.mkdirs()
+        file.writeText("<resources>\n$items\n</resources>\n")
     }
 
     private infix fun Set<String>.xor(o: Set<String>) = (this - o) + (o - this)

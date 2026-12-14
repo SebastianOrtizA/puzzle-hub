@@ -30,6 +30,7 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import app.puzzles.core.engine.game.CellRef
 import app.puzzles.design.LocalPuzzleColors
 import app.puzzles.design.PuzzleColors
+import app.puzzles.design.PuzzleFontFamily
 import app.puzzles.design.RadiusTokens
 import app.puzzles.games.merge.MergeEngine
 import app.puzzles.games.merge.MergeState
@@ -148,7 +149,7 @@ private fun DrawScope.drawTile(exponent: Int, at: Offset, size: Size, colors: Pu
     drawRoundRect(fill, at, size, corner())
     val text = MergeEngine.tileValue(exponent).toString()
     val height = size.height * if (text.length <= 2) FONT else FONT * 3f / (text.length + 1)
-    val style = TextStyle(color = readableOn(fill, colors), fontSize = height.toSp(), fontWeight = FontWeight.Bold)
+    val style = TextStyle(fontFamily = PuzzleFontFamily, color = readableOn(fill, colors), fontSize = height.toSp(), fontWeight = FontWeight.Bold)
     val layout = measurer.measure(text, style)
     drawText(layout, topLeft = at + Offset((size.width - layout.size.width) / 2, (size.height - layout.size.height) / 2))
 }

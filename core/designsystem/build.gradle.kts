@@ -21,11 +21,13 @@ kotlin {
 val generateTokens = tasks.register<GenerateTokensTask>("generateTokens") {
     tokensFile.set(rootProject.layout.projectDirectory.file("design/tokens/tokens.json"))
     outputDir.set(layout.buildDirectory.dir("generated/tokens"))
+    resDir.set(layout.buildDirectory.dir("generated/tokenRes"))
 }
 
 androidComponents {
     onVariants { variant ->
         variant.sources.kotlin?.addGeneratedSourceDirectory(generateTokens, GenerateTokensTask::outputDir)
+        variant.sources.res?.addGeneratedSourceDirectory(generateTokens, GenerateTokensTask::resDir)
     }
 }
 

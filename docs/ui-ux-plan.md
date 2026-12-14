@@ -104,7 +104,7 @@ Check each licence and current version when adding, and the APK against the 8 MB
 | Phase | Content | Size |
 |---|---|---|
 | 1. Fix (done 2026-12-13) | Findings 1–5; token contrast test | S |
-| 2. Foundation | New tokens, full colour scheme, Inter, shapes, icons, launcher icon | M |
+| 2. Foundation (done 2026-12-13) | New tokens, full colour scheme, Inter, shapes, icons, launcher icon | M |
 | 3. Game frame | `:core:ui` scaffold, bottom bar, menu sheet, timer, status lines; migrate 4 games | L |
 | 4. Hub | Thumbnails, daily state, Continue card | M |
 | 5. Moments | Results sheet, how to play, motion | M |
@@ -115,5 +115,5 @@ Check each licence and current version when adding, and the APK against the 8 MB
 Every phase re-records goldens and ships all 5 locales. Phases 1–6 should precede release; in 7, only About is release-critical.
 
 ## Decisions for the founder
-1. Theme: Ink & Paper, Slate & Teal, or keep indigo?
+1. Theme: Ink & Paper, Slate & Teal, or keep indigo? Phase 2 shipped Ink & Paper as the recommended default; still open to change (values in `tokens.json`).
 2. Do this before M4? It moves the end-of-February target.
