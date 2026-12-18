@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -55,6 +56,7 @@ private const val MAX_ACTIONS = 4
 private const val DISABLED_ALPHA = 0.38f
 private const val BUSY_ALPHA = 0.7f
 private const val TICK_MS = 500L
+private val SPACING = 12.dp
 
 /**
  * The frame every game shares: title bar with timer and menu, [status] above the board, the [board] with
@@ -102,14 +104,26 @@ fun GameScaffold(
         contentWindowInsets = WindowInsets.safeDrawing,
     ) { insets ->
         Box(Modifier.padding(insets).fillMaxSize()) {
-            val scroll = if (scrolls) Modifier.verticalScroll(rememberScrollState()) else Modifier
             Column(
-                Modifier.fillMaxSize().then(scroll).padding(horizontal = 16.dp, vertical = 8.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
+                Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 8.dp),
+                verticalArrangement = Arrangement.spacedBy(SPACING),
             ) {
                 Column(Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite }, content = status)
-                board()
-                Column(Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite }, content = message)
+                if (scrolls) {
+                    // Short content sits at the bottom, within thumb reach; tall content scrolls.
+                    BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
+                        Column(
+                            Modifier.heightIn(min = maxHeight).verticalScroll(rememberScrollState()),
+                            verticalArrangement = Arrangement.spacedBy(SPACING, Alignment.Bottom),
+                        ) {
+                            board()
+                            Column(Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite }, content = message)
+                        }
+                    }
+                } else {
+                    board()
+                    Column(Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite }, content = message)
+                }
             }
             if (chrome.busy) Busy()
         }

@@ -141,7 +141,7 @@ fun MergeGameScreen(
             }
         },
     ) {
-        Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+        Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.BottomCenter) {
             MergeBoardView(state, moves, motion = motion, slide = { slide.value }, pop = { pop.value })
         }
     }
