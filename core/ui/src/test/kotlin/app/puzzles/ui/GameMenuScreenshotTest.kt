@@ -26,7 +26,13 @@ class GameMenuScreenshotTest {
     @Composable
     private fun Menu() {
         val options = listOf("Easy", "Medium", "Hard", "Expert").map { NewGameOption(it) {} }
-        GameMenu(GameChrome(), options, onHowTo = {}, onDone = {})
+        GameMenu(
+            GameChrome(dailyStatus = DailyStatus(done = false, elapsedMs = 271_000)),
+            options,
+            level = "Medium",
+            onHowTo = {},
+            onDone = {},
+        )
     }
 
     private fun capture(name: String, dark: Boolean = false, fontScale: Float = 1f, content: @Composable () -> Unit) {

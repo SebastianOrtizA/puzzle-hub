@@ -7,6 +7,8 @@ class GameChrome(
     val daily: Boolean = false,
     /** The daily is shown and there is a free game to go back to: the Daily entry leads there. */
     val canResume: Boolean = false,
+    /** How today's daily stands, whichever board is shown; null while it has not been played. */
+    val dailyStatus: DailyStatus? = null,
     /** A board is being generated: the one shown cannot be played. */
     val busy: Boolean = false,
     /** Time played, read again as it passes; null shows no timer. */
@@ -23,6 +25,9 @@ class GameChrome(
     val stats: @Composable () -> Unit = {},
     val snackbars: @Composable () -> Unit = {},
 )
+
+/** Today's daily as far as it has got; [elapsedMs] is null where the game keeps no time. */
+class DailyStatus(val done: Boolean, val elapsedMs: Long? = null)
 
 /** One thing New game can start, such as a difficulty. A blank label means the game has only one. */
 class NewGameOption(val label: String, val start: () -> Unit)

@@ -1,5 +1,6 @@
 package app.puzzles.ui
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -10,18 +11,20 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -30,46 +33,82 @@ import app.puzzles.core.ui.R
 
 @Composable
 @OptIn(ExperimentalMaterial3Api::class)
-internal fun GameMenuSheet(chrome: GameChrome, newGame: List<NewGameOption>, onHowTo: (() -> Unit)?, onDismiss: () -> Unit) {
+internal fun GameMenuSheet(
+    chrome: GameChrome,
+    newGame: List<NewGameOption>,
+    level: String,
+    onHowTo: (() -> Unit)?,
+    onDismiss: () -> Unit,
+) {
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
-        GameMenu(chrome, newGame, onHowTo, onDone = onDismiss)
+        GameMenu(chrome, newGame, level, onHowTo, onDone = onDismiss)
     }
 }
 
-/** What the menu holds; [onDone] runs before a choice, to close the sheet. */
+/** What the menu holds; [onDone] runs before a choice, to close the sheet. [level] marks the option now being played. */
 @Composable
-@OptIn(ExperimentalLayoutApi::class)
-internal fun GameMenu(chrome: GameChrome, newGame: List<NewGameOption>, onHowTo: (() -> Unit)?, onDone: () -> Unit) {
+@OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3Api::class)
+internal fun GameMenu(chrome: GameChrome, newGame: List<NewGameOption>, level: String, onHowTo: (() -> Unit)?, onDone: () -> Unit) {
     fun choose(choice: () -> Unit) {
         onDone()
         choice()
     }
-    Column(
-        Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(start = 24.dp, end = 24.dp, bottom = 24.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        val single = newGame.singleOrNull()
-        if (single != null) {
-            Button(onClick = { choose(single.start) }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.game_new)) }
-        } else {
-            Text(stringResource(R.string.game_new), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                for (option in newGame) OutlinedButton(onClick = { choose(option.start) }) { Text(option.label) }
+    Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(bottom = 24.dp)) {
+        Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            val single = newGame.singleOrNull()
+            if (single != null) {
+                Button(onClick = { choose(single.start) }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.game_new)) }
+            } else {
+                Text(stringResource(R.string.game_new), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    for (option in newGame) {
+                        FilterChip(
+                            // A daily is its own difficulty: nothing in the list is the one being played then.
+                            selected = !chrome.daily && option.label == level,
+                            onClick = { choose(option.start) },
+                            label = { Text(option.label) },
+                        )
+                    }
+                }
             }
         }
-        FilledTonalButton(onClick = { choose(chrome.onDaily) }, Modifier.fillMaxWidth()) {
-            Text(stringResource(if (chrome.canResume) R.string.game_my_game else R.string.game_daily))
-        }
-        chrome.stats()
-        if (onHowTo != null) {
-            TextButton(onClick = { choose(onHowTo) }) {
-                Icon(painterResource(DesignR.drawable.ic_help), contentDescription = null, Modifier.padding(end = 8.dp))
-                Text(stringResource(R.string.game_how_to_play))
-            }
-        }
-        TextButton(onClick = { choose(chrome.onSettings) }) {
-            Icon(painterResource(DesignR.drawable.ic_settings), contentDescription = null, Modifier.padding(end = 8.dp))
-            Text(stringResource(R.string.game_settings))
-        }
+        // The Daily row leads to the daily; while it is shown, the row goes back to the free game.
+        val status = chrome.dailyStatus
+        val statusText = if (chrome.canResume) null else dailyText(status)
+        MenuRow(
+            headline = stringResource(if (chrome.canResume) R.string.game_my_game else R.string.game_daily),
+            supporting = statusText,
+            icon = null,
+            onClick = { choose(chrome.onDaily) },
+        )
+        Column(Modifier.padding(horizontal = 16.dp)) { chrome.stats() }
+        if (onHowTo != null) MenuRow(stringResource(R.string.game_how_to_play), null, DesignR.drawable.ic_help) { choose(onHowTo) }
+        MenuRow(stringResource(R.string.game_settings), null, DesignR.drawable.ic_settings) { choose(chrome.onSettings) }
     }
+}
+
+@Composable
+private fun dailyText(status: DailyStatus?): String {
+    val state = stringResource(
+        when {
+            status == null -> R.string.game_daily_not_played
+            status.done -> R.string.game_daily_done
+            else -> R.string.game_daily_in_progress
+        },
+    )
+    val time = status?.elapsedMs?.takeIf { it > 0 }?.let { formatDuration(it) }
+    return if (time == null) state else stringResource(R.string.game_daily_status, state, time)
+}
+
+/** One tappable row of the menu. */
+@Composable
+@OptIn(ExperimentalMaterial3Api::class)
+private fun MenuRow(headline: String, supporting: String?, icon: Int?, onClick: () -> Unit) {
+    ListItem(
+        headlineContent = { Text(headline) },
+        modifier = Modifier.clickable(role = Role.Button, onClick = onClick),
+        supportingContent = supporting?.let { { Text(it) } },
+        leadingContent = icon?.let { { Icon(painterResource(it), contentDescription = null) } },
+        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+    )
 }

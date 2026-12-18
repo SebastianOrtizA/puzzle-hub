@@ -132,7 +132,7 @@ fun GameScaffold(
     LaunchedEffect(howTo != null, chrome.helpSeen) {
         if (howTo != null && !chrome.helpSeen) help = true
     }
-    if (menu) GameMenuSheet(chrome, newGame, onHowTo = howTo?.let { { help = true } }, onDismiss = { menu = false })
+    if (menu) GameMenuSheet(chrome, newGame, level, onHowTo = howTo?.let { { help = true } }, onDismiss = { menu = false })
     if (help && howTo != null) {
         HowToPlaySheet(title, howTo, onDismiss = {
             help = false

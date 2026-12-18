@@ -25,6 +25,7 @@ import app.puzzles.data.stats.StatsSummary
 import app.puzzles.data.stats.Streaks
 import app.puzzles.data.dailySlot
 import app.puzzles.data.moveDailyToItsSlot
+import app.puzzles.ui.DailyStatus
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -115,6 +116,10 @@ abstract class GameViewModel<S : Any, A : Any, C : Any>(
     var generating by mutableStateOf(false)
         private set
 
+    /** How today's daily stands, whichever board is shown; null while it has not been played. */
+    var dailyStatus by mutableStateOf<DailyStatus?>(null)
+        private set
+
     /** Today's daily is shown and there is a free game to go back to. */
     var canResume by mutableStateOf(false)
         private set
@@ -142,6 +147,7 @@ abstract class GameViewModel<S : Any, A : Any, C : Any>(
             history = saved.history
             stopped = isClockStopped(saved.history.current)
             difficulty.value = spec.difficultyOf(saved.history.current)
+            if (!saved.meta.daily) dailyStatus = savedDailyStatus()
             updateCanResume()
         } else {
             start(daily = false, difficulty = spec.defaultDifficulty)
@@ -261,12 +267,19 @@ abstract class GameViewModel<S : Any, A : Any, C : Any>(
         // A game that goes on after solving has done its daily when it gets there, or when it can go no further.
         val done = solved || (!spec.winEndsGame && lost)
         val mark = if (daily && (done || current.canUndo)) DailyMark(id, meta.epochDay, done) else null
+        if (mark != null) dailyStatus = DailyStatus(done, elapsedMs())
         diskWrites.trySend {
             hubStore.update {
                 val next = if (over) it.without(id) else it.with(entry)
                 if (mark == null) next else next.mark(mark)
             }
         }
+    }
+
+    /** From what the Hub knows, for a daily that is not on screen when the game opens. */
+    private fun savedDailyStatus(): DailyStatus? {
+        val mark = hubStore.read().dailies.firstOrNull { it.gameId == id && it.epochDay == today() } ?: return null
+        return DailyStatus(mark.done, sessions.read(dailySlot(id)).elapsedMs)
     }
 
     /** Time played on the game on screen. */
@@ -299,6 +312,7 @@ abstract class GameViewModel<S : Any, A : Any, C : Any>(
         if (to != daily) {
             // Leaving the board the offer was made on ends it.
             commitNewGame()
+            if (daily) dailyStatus?.let { dailyStatus = DailyStatus(it.done, elapsedMs()) }
             current()?.let {
                 persistMeta()
                 parked[daily] = it

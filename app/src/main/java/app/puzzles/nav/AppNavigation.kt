@@ -43,6 +43,7 @@ import app.puzzles.games.merge.ui.MergeGameScreen
 import app.puzzles.games.mines.ui.MinesGameScreen
 import app.puzzles.games.sudoku.ui.SudokuGameScreen
 import app.puzzles.games.switches.ui.SwitchesGameScreen
+import app.puzzles.ui.DailyStatus
 import app.puzzles.ui.GameChrome
 import app.puzzles.ui.ResultFacts
 import kotlinx.coroutines.launch
@@ -227,6 +228,7 @@ private fun <S : Any, A : Any> GameFrame(
         GameChrome(
             daily = viewModel.daily,
             canResume = viewModel.canResume,
+            dailyStatus = viewModel.dailyStatus?.let { if (timed) it else DailyStatus(it.done) },
             busy = viewModel.generating,
             elapsed = elapsed.takeIf { timed && frame.showTimer },
             facts = ResultFacts(

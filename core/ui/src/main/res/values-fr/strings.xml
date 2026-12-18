@@ -6,6 +6,10 @@
     <string name="game_new">Nouvelle partie</string>
     <string name="game_daily">Du jour</string>
     <string name="game_my_game">Ma partie</string>
+    <string name="game_daily_not_played">Pas encore jouée</string>
+    <string name="game_daily_in_progress">En cours</string>
+    <string name="game_daily_done">Terminée</string>
+    <string name="game_daily_status">%1$s · %2$s</string>
     <string name="game_settings">Paramètres</string>
     <string name="game_undo">Annuler</string>
     <string name="game_redo">Rétablir</string>

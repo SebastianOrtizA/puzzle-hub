@@ -6,6 +6,10 @@
     <string name="game_new">Nueva partida</string>
     <string name="game_daily">Diario</string>
     <string name="game_my_game">Mi partida</string>
+    <string name="game_daily_not_played">Sin jugar</string>
+    <string name="game_daily_in_progress">En curso</string>
+    <string name="game_daily_done">Hecho</string>
+    <string name="game_daily_status">%1$s · %2$s</string>
     <string name="game_settings">Ajustes</string>
     <string name="game_undo">Deshacer</string>
     <string name="game_redo">Rehacer</string>
