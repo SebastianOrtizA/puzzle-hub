@@ -13,11 +13,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.scale
-import androidx.compose.ui.graphics.lerp
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
@@ -142,22 +139,15 @@ private fun DrawScope.drawSettled(
     }
 }
 
-/** The number is the cue; the colour only deepens with it. */
+/** The number is the cue; the colour only deepens with it (see [tileFill]). */
 private fun DrawScope.drawTile(exponent: Int, at: Offset, size: Size, colors: PuzzleColors, measurer: TextMeasurer) {
-    val depth = (exponent.toFloat() / MergeEngine.GOAL).coerceAtMost(1f)
-    val fill = lerp(colors.boardBg, colors.gameMerge, depth)
+    val fill = tileFill(exponent, colors)
     drawRoundRect(fill, at, size, corner())
     val text = MergeEngine.tileValue(exponent).toString()
     val height = size.height * if (text.length <= 2) FONT else FONT * 3f / (text.length + 1)
     val style = TextStyle(fontFamily = PuzzleFontFamily, color = readableOn(fill, colors), fontSize = height.toSp(), fontWeight = FontWeight.Bold)
     val layout = measurer.measure(text, style)
     drawText(layout, topLeft = at + Offset((size.width - layout.size.width) / 2, (size.height - layout.size.height) / 2))
-}
-
-/** Whichever of the text and surface colours contrasts more with [fill]. */
-private fun readableOn(fill: Color, colors: PuzzleColors): Color {
-    fun contrast(c: Color) = (maxOf(c.luminance(), fill.luminance()) + 0.05f) / (minOf(c.luminance(), fill.luminance()) + 0.05f)
-    return if (contrast(colors.onSurface) >= contrast(colors.surface)) colors.onSurface else colors.surface
 }
 
 private const val FONT = 0.42f

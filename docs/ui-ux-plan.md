@@ -108,7 +108,7 @@ Check each licence and current version when adding, and the APK against the 8 MB
 | 3. Game frame (done 2026-12-13) | `:core:ui` scaffold, bottom bar, menu sheet, timer, status lines; migrate 4 games | L |
 | 4. Hub (done 2026-12-13) | Thumbnails, daily state, Continue card | M |
 | 5. Moments (results sheet and how to play done 2026-12-17) | Results sheet (`ResultSheet`), how to play (`HowToPlay`, both in `:core:ui`), solved wave done 2026-12-17 (`solvedWave` in `:core:board`, off with system animations off; Switches, Sudoku, Mines); cell feedback 100 ms and Merge win left | M |
-| 6. Per game (Sudoku counts and lock, Mines numbers and Large cells done 2026-12-17) | Merge tile ramp | M |
+| 6. Per game (done 2026-12-17) | Mines numbers and Large cells; Sudoku counts and lock; Merge tile ramp (`tileFill`, tested for contrast and distinct steps) | M |
 | 7. Rest | Stats page, About, High contrast, landscape/tablet | L |
 | 8. Verify | TalkBack walkthrough, frame benchmarks, store screenshots | M |
 
