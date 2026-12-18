@@ -38,6 +38,7 @@ import app.puzzles.core.engine.game.History
 import app.puzzles.feature.hub.GameStatsLine
 import app.puzzles.feature.hub.HubRoute
 import app.puzzles.feature.hub.R as HubR
+import app.puzzles.feature.settings.AboutRoute
 import app.puzzles.feature.settings.SettingsRoute
 import app.puzzles.games.merge.ui.MergeGameScreen
 import app.puzzles.games.mines.ui.MinesGameScreen
@@ -57,6 +58,9 @@ data class GameKey(val gameId: String, val daily: Boolean = false) : NavKey
 
 @Serializable
 data object SettingsKey : NavKey
+
+@Serializable
+data object AboutKey : NavKey
 
 @Composable
 fun AppNavigation(haptics: Boolean, flagWarnings: Boolean, largeCells: Boolean, showTimer: Boolean, helpSeen: Set<String>, onHelpSeen: (String) -> Unit) {
@@ -83,7 +87,8 @@ fun AppNavigation(haptics: Boolean, flagWarnings: Boolean, largeCells: Boolean, 
                     onOpenSettings = { backStack.add(SettingsKey) },
                 )
             }
-            entry<SettingsKey> { SettingsRoute(onBack = { backStack.removeLastOrNull() }) }
+            entry<SettingsKey> { SettingsRoute(onBack = { backStack.removeLastOrNull() }, onAbout = { backStack.add(AboutKey) }) }
+            entry<AboutKey> { AboutRoute(onBack = { backStack.removeLastOrNull() }) }
             entry<GameKey> { key ->
                 val frame = FrameOptions(
                     showTimer = timer,

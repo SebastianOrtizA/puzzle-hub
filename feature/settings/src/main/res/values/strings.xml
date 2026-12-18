@@ -10,4 +10,16 @@
     <string name="settings_flag_warnings">Mines: highlight numbers with too many flags</string>
     <string name="settings_large_cells">Mines: large cells (zoomed in, pan to move)</string>
     <string name="settings_timer">Show timer</string>
+    <string name="about_credit_libraries" translatable="false">Kotlin, Jetpack Compose, AndroidX, Hilt, Room, kotlinx: Apache-2.0</string>
+    <string name="about_credit_font" translatable="false">Inter typeface: SIL Open Font Licence 1.1</string>
+    <string name="about_credit_icons" translatable="false">Material Symbols icons: Apache-2.0</string>
+    <string name="settings_about">About</string>
+    <string name="about_title">About</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_free_title">Free software</string>
+    <string name="about_free_body">Puzzles is free software under the GNU Affero General Public Licence 3.0. You may use it, study it, share it and change it.</string>
+    <string name="about_privacy_title">Privacy</string>
+    <string name="about_privacy_body">No ads, no trackers and no account. The app never connects to the internet: your games and results stay on this device.</string>
+    <string name="about_source">Source code</string>
+    <string name="about_credits_title">Made with</string>
 </resources>

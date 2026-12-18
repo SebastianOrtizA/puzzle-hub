@@ -10,4 +10,13 @@
     <string name="settings_flag_warnings">Minas: resaltar números con demasiadas banderas</string>
     <string name="settings_large_cells">Minas: casillas grandes (con zoom, desplaza para moverte)</string>
     <string name="settings_timer">Mostrar cronómetro</string>
+    <string name="settings_about">Acerca de</string>
+    <string name="about_title">Acerca de</string>
+    <string name="about_version">Versión %1$s</string>
+    <string name="about_free_title">Software libre</string>
+    <string name="about_free_body">Puzzles es software libre bajo la Licencia Pública General de Affero de GNU 3.0. Puedes usarlo, estudiarlo, compartirlo y modificarlo.</string>
+    <string name="about_privacy_title">Privacidad</string>
+    <string name="about_privacy_body">Sin anuncios, sin rastreadores y sin cuenta. La aplicación nunca se conecta a internet: tus partidas y resultados se quedan en este dispositivo.</string>
+    <string name="about_source">Código fuente</string>
+    <string name="about_credits_title">Hecho con</string>
 </resources>

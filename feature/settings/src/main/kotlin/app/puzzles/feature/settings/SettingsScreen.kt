@@ -13,6 +13,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
@@ -38,7 +40,7 @@ import app.puzzles.data.Settings
 import app.puzzles.data.ThemeMode
 
 @Composable
-fun SettingsRoute(onBack: () -> Unit, modifier: Modifier = Modifier, viewModel: SettingsViewModel = hiltViewModel()) {
+fun SettingsRoute(onBack: () -> Unit, onAbout: () -> Unit, modifier: Modifier = Modifier, viewModel: SettingsViewModel = hiltViewModel()) {
     val settings by viewModel.settings.collectAsStateWithLifecycle()
     settings?.let {
         SettingsScreen(
@@ -48,6 +50,7 @@ fun SettingsRoute(onBack: () -> Unit, modifier: Modifier = Modifier, viewModel: 
             viewModel::setFlagWarnings,
             viewModel::setLargeCells,
             viewModel::setShowTimer,
+            onAbout,
             onBack,
             modifier,
         )
@@ -62,6 +65,7 @@ fun SettingsScreen(
     onFlagWarningsChange: (Boolean) -> Unit,
     onLargeCellsChange: (Boolean) -> Unit,
     onShowTimerChange: (Boolean) -> Unit,
+    onAbout: () -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -101,6 +105,11 @@ fun SettingsScreen(
             SwitchRow(R.string.settings_haptics, settings.haptics, onHapticsChange)
             SwitchRow(R.string.settings_flag_warnings, settings.flagWarnings, onFlagWarningsChange)
             SwitchRow(R.string.settings_large_cells, settings.largeCells, onLargeCellsChange)
+            Text(
+                stringResource(R.string.settings_about),
+                Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(role = Role.Button, onClick = onAbout).wrapContentHeight(Alignment.CenterVertically),
+                style = MaterialTheme.typography.titleMedium,
+            )
         }
     }
 }
