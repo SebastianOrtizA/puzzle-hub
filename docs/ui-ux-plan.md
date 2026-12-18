@@ -110,6 +110,7 @@ Check each licence and current version when adding, and the APK against the 8 MB
 | 5. Moments (results sheet and how to play done 2026-12-17) | Results sheet (`ResultSheet`), how to play (`HowToPlay`, both in `:core:ui`), solved wave done 2026-12-17 (`solvedWave` in `:core:board`, off with system animations off; Switches, Sudoku, Mines); cell feedback 100 ms and Merge win left | M |
 | 6. Per game (done 2026-12-17) | Mines numbers and Large cells; Sudoku counts and lock; Merge tile ramp (`tileFill`, tested for contrast and distinct steps) | M |
 | 7. Rest | Stats page, About, High contrast, landscape/tablet | L |
+| 7b. Layout and reach (2026-12-17 review, see `improvement-plan-2027.md` A1–A9, A11) | Board anchored to the bottom, fixed bottom-bar slots, `StatusStrip`, Sudoku count badge at 200% text, daily in one tap, menu sheet state, predictive back, settings groups | M |
 | 8. Verify | TalkBack walkthrough, frame benchmarks, store screenshots | M |
 
 Every phase re-records goldens and ships all 5 locales. Phases 1–6 should precede release; in 7, only About is release-critical.

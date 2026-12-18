@@ -12,12 +12,15 @@
 |---|---|
 | Walking skeleton (internal) | Switches |
 | MVP v1.0 | Sudoku (unique solution, graded by technique), Mines (no-guess mode), Merge |
-| v1.1 | Pixel Logic, Code Breaker |
-| v1.2 | Slide 15, Solitaire (Klondike / FreeCell) |
-| v1.3 | Logic pack (Bridges, Tents, Kakuro, Star Battle) |
+| v1.1 (~Apr 2027) | Pixel Logic (heavy), Binary |
+| v1.2 (~Jun 2027) | Solitaire (Klondike / FreeCell, winnable deals only; heavy), Stars |
+| v1.3 (~Sep 2027) | Killer Sudoku, Code Breaker |
+| v1.4 (~Dec 2027) | Calcudoku, Pipes |
+| Filler | Slide 15 (ship when a release has slack) |
+| Later | Loop, Bridges, Tents, Lamps, Links, Spider, Kakuro |
 | Deferred | Word games |
 
-At most one heavy game per release. Generic names only; original art.
+At most one heavy game per release; a game must meet the full definition of done before the next starts. Generic names only (never Queens, Tango, KenKen, Flow); original art. Rationale: `docs/improvement-plan-2027.md`.
 
 ## Features
 - **Must (v1.0):** Hub with Continue card; auto-save every move, survives process death; ≥3 difficulties; unlimited undo; offline daily puzzle per game; stats (played, won, best, average time); light/dark/system; en, es, pt-BR, fr, it; accessibility basics.

@@ -41,7 +41,7 @@ If (3) fails → `ExploreByTouchHelper` fallback; if (6) fails badly → Flutter
 
 **Merge UI** (`:games:merge:ui`) is in and wired into the app: swipe anywhere, arrow keys, TalkBack move actions, 100 ms slide and 120 ms merge pop, board sizes, daily (4x4), best score in the stats line (stats DB v2), screenshot and swipe tests. Verified on the emulator, including process kill. A game counts in the stats when it is lost or abandoned; a daily win is reaching the 2048 tile. Missing for the definition of done: TalkBack walkthrough, frame-time benchmark, store screenshots.
 
-**Next (proposed):** M4 (release).
+**Next (proposed):** Tier A of `docs/improvement-plan-2027.md` (A1–A12: bottom-anchored board, fixed bottom-bar slots, status strip, daily in one tap, Stats + About, settings groups, TalkBack walkthrough and frame benchmarks as hard gates), then M4 (release). Tier A may move v1.0 by 1–2 weeks. Post-v1.0 order: v1.1 Pixel Logic + Binary, v1.2 Solitaire + Stars, v1.3 Killer Sudoku + Code Breaker, v1.4 Calcudoku + Pipes.
 
 Weeks 2–4: `:core:engine`, `:core:board`, `:core:data`, `:core:designsystem`; Hub with Continue + thumbnails; settings; stats; daily framework; Switches to full definition of done; release pipeline to Play internal. In parallel (agents): Sudoku engine; tokens v1; locale scaffolding.
 
@@ -56,7 +56,7 @@ Weeks 2–4: `:core:engine`, `:core:board`, `:core:data`, `:core:designsystem`; 
 v1.0 expected around the end of February 2027.
 
 ## After v1.0
-v1.1 Pixel Logic + Code Breaker · v1.2 Slide 15 + Solitaire · v1.3 Logic pack · May 2027 Compose Multiplatform iOS spike (Hub + Switches) · mid-2027 iOS decision.
+v1.1 Pixel Logic + Binary · v1.2 Solitaire + Stars · v1.3 Killer Sudoku + Code Breaker · v1.4 Calcudoku + Pipes (see `docs/improvement-plan-2027.md`) · May 2027 Compose Multiplatform iOS spike (Hub + Switches) · mid-2027 iOS decision.
 
 ## Resolved disagreements
 - Sudoku difficulties: 4 (Easy, Medium, Hard, Expert).
