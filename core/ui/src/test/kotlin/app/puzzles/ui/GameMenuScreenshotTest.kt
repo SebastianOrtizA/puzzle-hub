@@ -23,6 +23,8 @@ class GameMenuScreenshotTest {
 
     @Test fun largeText() = capture("menu_large_text", fontScale = 2f) { Menu() }
 
+    @Test fun french() = capture("menu_fr", locale = "fr") { Menu() }
+
     @Composable
     private fun Menu() {
         val options = listOf("Easy", "Medium", "Hard", "Expert").map { NewGameOption(it) {} }
@@ -35,8 +37,9 @@ class GameMenuScreenshotTest {
         )
     }
 
-    private fun capture(name: String, dark: Boolean = false, fontScale: Float = 1f, content: @Composable () -> Unit) {
+    private fun capture(name: String, dark: Boolean = false, fontScale: Float = 1f, locale: String? = null, content: @Composable () -> Unit) {
         RuntimeEnvironment.setFontScale(fontScale)
+        if (locale != null) RuntimeEnvironment.setQualifiers("+$locale")
         // A small tolerance absorbs anti-aliasing differences between the recording machine and CI.
         val options = RoborazziOptions(compareOptions = RoborazziOptions.CompareOptions(changeThreshold = 0.01f))
         captureRoboImage("src/test/screenshots/$name.png", roborazziOptions = options) {

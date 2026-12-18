@@ -40,5 +40,11 @@ dependencies {
     ksp(libs.hilt.compiler)
     implementation(libs.kotlinx.coroutines.core)
     testImplementation(kotlin("test-junit"))
+    // Real game names, so the goldens show the Hub as it ships, in every language.
+    testImplementation(project(":games:sudoku:ui"))
+    testImplementation(project(":games:sudoku:engine"))
+    testImplementation(project(":games:mines:ui"))
+    testImplementation(project(":games:merge:ui"))
+    testImplementation(project(":games:switches:ui"))
     testImplementation(libs.junit)
 }
