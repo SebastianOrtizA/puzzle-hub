@@ -5,6 +5,7 @@
     <string name="switches_a11y_cell_on">Fila %1$d, columna %2$d, encendido</string>
     <string name="switches_a11y_cell_off">Fila %1$d, columna %2$d, apagado</string>
     <string name="switches_hint_tap">Toca el interruptor resaltado.</string>
+    <string name="switches_a11y_hint_cell">%1$s. Movimiento sugerido: toca este interruptor.</string>
     <string name="switches_solved_message">¡Resuelto!</string>
     <string name="switches_name">Switches</string>
     <string name="switches_help_1">Toca un interruptor para cambiarlo a él y a los cuatro que tiene al lado: arriba, abajo, izquierda y derecha.</string>

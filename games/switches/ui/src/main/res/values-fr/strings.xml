@@ -5,6 +5,7 @@
     <string name="switches_a11y_cell_on">Ligne %1$d, colonne %2$d, allumé</string>
     <string name="switches_a11y_cell_off">Ligne %1$d, colonne %2$d, éteint</string>
     <string name="switches_hint_tap">Touchez l’interrupteur en surbrillance.</string>
+    <string name="switches_a11y_hint_cell">%1$s. Coup suggéré : touchez cet interrupteur.</string>
     <string name="switches_solved_message">Résolu !</string>
     <string name="switches_name">Switches</string>
     <string name="switches_help_1">Touchez un interrupteur pour inverser son état et celui des quatre voisins : au-dessus, en dessous, à gauche et à droite.</string>

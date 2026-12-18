@@ -5,6 +5,7 @@
     <string name="switches_a11y_cell_on">Riga %1$d, colonna %2$d, acceso</string>
     <string name="switches_a11y_cell_off">Riga %1$d, colonna %2$d, spento</string>
     <string name="switches_hint_tap">Tocca l’interruttore evidenziato.</string>
+    <string name="switches_a11y_hint_cell">%1$s. Mossa suggerita: tocca questo interruttore.</string>
     <string name="switches_solved_message">Risolto!</string>
     <string name="switches_name">Switches</string>
     <string name="switches_help_1">Tocca un interruttore per invertirlo insieme ai quattro accanto: sopra, sotto, a sinistra e a destra.</string>

@@ -5,6 +5,7 @@
     <string name="switches_a11y_cell_on">Linha %1$d, coluna %2$d, aceso</string>
     <string name="switches_a11y_cell_off">Linha %1$d, coluna %2$d, apagado</string>
     <string name="switches_hint_tap">Toque no interruptor destacado.</string>
+    <string name="switches_a11y_hint_cell">%1$s. Jogada sugerida: toque neste interruptor.</string>
     <string name="switches_solved_message">Resolvido!</string>
     <string name="switches_name">Switches</string>
     <string name="switches_help_1">Toque em um interruptor para invertê-lo e também os quatro ao lado: acima, abaixo, à esquerda e à direita.</string>

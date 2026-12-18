@@ -5,6 +5,7 @@
     <string name="switches_a11y_cell_on">Row %1$d, column %2$d, lit</string>
     <string name="switches_a11y_cell_off">Row %1$d, column %2$d, off</string>
     <string name="switches_hint_tap">Tap the highlighted switch.</string>
+    <string name="switches_a11y_hint_cell">%1$s. Suggested move: tap this switch.</string>
     <string name="switches_solved_message">Solved!</string>
     <string name="switches_name">Switches</string>
     <string name="switches_help_1">Tap a switch to flip it and the four switches next to it: above, below, left and right.</string>

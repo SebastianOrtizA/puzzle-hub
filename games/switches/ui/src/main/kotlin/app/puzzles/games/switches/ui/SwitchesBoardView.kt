@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onClick
@@ -39,7 +40,8 @@ fun SwitchesBoardView(state: SwitchesState, hintCell: Int?, onTap: (Int) -> Unit
             maxZoom = 1f,
             onTap = onTap,
             cellSemantics = { i ->
-                val label = SwitchesEngine.describe(state, CellRef(i / n, i % n)).focus?.resolve().orEmpty()
+                val cellLabel = SwitchesEngine.describe(state, CellRef(i / n, i % n)).focus?.resolve().orEmpty()
+                val label = if (i == hintCell) stringResource(R.string.switches_a11y_hint_cell, cellLabel) else cellLabel
                 Box(
                     Modifier.fillMaxSize().semantics {
                         contentDescription = label
