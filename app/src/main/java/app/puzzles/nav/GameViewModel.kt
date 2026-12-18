@@ -128,6 +128,10 @@ abstract class GameViewModel<S : Any, A : Any, C : Any>(
     var undoOffer by mutableStateOf<Int?>(null)
         private set
 
+    /** A save could not be read and was set aside; true until the screen has said so. */
+    var brokenSave by mutableStateOf(false)
+        private set
+
     private val difficulty = MutableStateFlow(spec.defaultDifficulty)
 
     val summary: StateFlow<StatsSummary?> =
@@ -299,8 +303,18 @@ abstract class GameViewModel<S : Any, A : Any, C : Any>(
 
     private fun slot(daily: Boolean) = if (daily) dailySlot(id) else id
 
-    private fun load(daily: Boolean): Session<S, A>? =
-        store.load(engine, slot(daily))?.let { Session(it.history, sessions.read(slot(daily)).copy(daily = daily)) }
+    private fun load(daily: Boolean): Session<S, A>? {
+        val existed = store.exists(slot(daily))
+        val loaded = store.load(engine, slot(daily))
+        // A save that was there but did not load has been moved to saves/broken.
+        if (existed && loaded == null) brokenSave = true
+        return loaded?.let { Session(it.history, sessions.read(slot(daily)).copy(daily = daily)) }
+    }
+
+    /** The screen has told the player about a broken save. */
+    fun brokenSaveShown() {
+        brokenSave = false
+    }
 
     private fun current(): Session<S, A>? = history?.let { Session(it, meta.copy(elapsedMs = elapsedMs())) }
 

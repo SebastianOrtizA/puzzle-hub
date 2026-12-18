@@ -120,6 +120,18 @@ class GameViewModelTest {
         assertEquals(listOf(false), results.rows.map { it.won })
     }
 
+    @Test fun anUnreadableSaveIsSetAsideAndReported() {
+        val saves = java.io.File(folder.root, "saves").apply { mkdirs() }
+        java.io.File(saves, "switches.json").writeText("not a save")
+
+        val model = open()
+
+        assertTrue(model.brokenSave)
+        model.brokenSaveShown()
+        assertEquals(false, model.brokenSave)
+        assertTrue(java.io.File(saves, "broken").listFiles()!!.isNotEmpty())
+    }
+
     @Test fun showDailyOpensTheDailyAndNeverLeavesIt() {
         val model = open()
         assertEquals(false, model.daily)

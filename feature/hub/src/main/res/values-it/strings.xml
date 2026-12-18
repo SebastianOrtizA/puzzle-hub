@@ -14,4 +14,5 @@
     <string name="hub_daily_started">Del giorno: in corso</string>
     <string name="hub_daily_done">Del giorno: completata</string>
     <string name="hub_daily">Del giorno</string>
+    <string name="save_broken">Non è stato possibile leggere una partita salvata, ne è stata avviata una nuova.</string>
 </resources>

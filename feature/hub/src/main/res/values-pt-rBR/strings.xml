@@ -14,4 +14,5 @@
     <string name="hub_daily_started">Diário: em andamento</string>
     <string name="hub_daily_done">Diário: concluído</string>
     <string name="hub_daily">Diário</string>
+    <string name="save_broken">Não foi possível ler um jogo salvo, então um novo foi iniciado.</string>
 </resources>

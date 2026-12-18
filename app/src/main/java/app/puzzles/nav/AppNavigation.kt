@@ -215,6 +215,7 @@ private fun <S : Any, A : Any> GameFrame(
     val streaks by viewModel.streaks.collectAsStateWithLifecycle()
     val snackbars = remember { SnackbarHostState() }
     UndoNewGame(snackbars, viewModel)
+    BrokenSave(snackbars, viewModel)
     val history = viewModel.history
     if (history == null) {
         Surface(Modifier.fillMaxSize()) {
@@ -246,6 +247,18 @@ private fun <S : Any, A : Any> GameFrame(
             snackbars = { SnackbarHost(snackbars) },
         ),
     )
+}
+
+/** A save the app could not read was set aside and a new game started: say so instead of failing silently. */
+@Composable
+private fun BrokenSave(snackbars: SnackbarHostState, viewModel: GameViewModel<*, *, *>) {
+    val broken = viewModel.brokenSave
+    val message = stringResource(HubR.string.save_broken)
+    LaunchedEffect(broken) {
+        if (!broken) return@LaunchedEffect
+        snackbars.showSnackbar(message, withDismissAction = true, duration = SnackbarDuration.Long)
+        viewModel.brokenSaveShown()
+    }
 }
 
 /** New game asks nothing first; instead the game it replaced can be brought back while this shows. */
