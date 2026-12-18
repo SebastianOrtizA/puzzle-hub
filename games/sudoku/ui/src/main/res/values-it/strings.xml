@@ -31,4 +31,8 @@
     <string name="sudoku_help_2">Seleziona una casella, poi tocca una cifra. Tocca di nuovo la stessa cifra per cancellarla.</string>
     <string name="sudoku_help_3">Attiva Note per annotare a matita le cifre possibili di una casella.</string>
     <string name="sudoku_help_4">Il suggerimento procede a passi: prima dove guardare, poi perché, infine fa la mossa.</string>
+    <string name="sudoku_help_5">Tieni premuta una cifra per bloccarla, poi tocca le caselle per inserirla. Il numero piccolo indica quante ne mancano.</string>
+    <string name="sudoku_a11y_digit">%1$d, ne mancano %2$d</string>
+    <string name="sudoku_a11y_digit_locked">%1$d, bloccata, ne mancano %2$d</string>
+    <string name="sudoku_lock_digit">Blocca cifra</string>
 </resources>

@@ -31,4 +31,8 @@
     <string name="sudoku_help_2">Sélectionnez une case, puis touchez un chiffre. Touchez-le de nouveau pour l\'effacer.</string>
     <string name="sudoku_help_3">Activez Notes pour inscrire au crayon les chiffres possibles d\'une case.</string>
     <string name="sudoku_help_4">L\'indice agit par étapes : d\'abord où regarder, puis pourquoi, puis il joue le coup.</string>
+    <string name="sudoku_help_5">Maintenez un chiffre pour le verrouiller, puis touchez des cases pour le placer. Le petit nombre indique combien il en reste.</string>
+    <string name="sudoku_a11y_digit">%1$d, %2$d restants</string>
+    <string name="sudoku_a11y_digit_locked">%1$d, verrouillé, %2$d restants</string>
+    <string name="sudoku_lock_digit">Verrouiller le chiffre</string>
 </resources>

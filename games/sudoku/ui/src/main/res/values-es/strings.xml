@@ -31,4 +31,8 @@
     <string name="sudoku_help_2">Selecciona una casilla y toca un dígito. Vuelve a tocar el mismo dígito para borrarlo.</string>
     <string name="sudoku_help_3">Activa Notas para anotar a lápiz los dígitos posibles de una casilla.</string>
     <string name="sudoku_help_4">La pista funciona por pasos: primero dónde mirar, luego por qué, y al final juega la jugada.</string>
+    <string name="sudoku_help_5">Mantén pulsado un dígito para fijarlo y toca casillas para rellenarlas. El número pequeño indica cuántos faltan.</string>
+    <string name="sudoku_a11y_digit">%1$d, faltan %2$d</string>
+    <string name="sudoku_a11y_digit_locked">%1$d, fijado, faltan %2$d</string>
+    <string name="sudoku_lock_digit">Fijar dígito</string>
 </resources>

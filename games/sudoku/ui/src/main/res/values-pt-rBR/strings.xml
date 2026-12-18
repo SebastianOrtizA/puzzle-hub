@@ -31,4 +31,8 @@
     <string name="sudoku_help_2">Selecione uma célula e toque em um dígito. Toque no mesmo dígito de novo para apagá-lo.</string>
     <string name="sudoku_help_3">Ative Notas para anotar a lápis os dígitos possíveis de uma célula.</string>
     <string name="sudoku_help_4">A dica funciona em etapas: primeiro onde olhar, depois o porquê e, por fim, ela faz a jogada.</string>
+    <string name="sudoku_help_5">Mantenha um dígito pressionado para travá-lo e toque nas células para preenchê-las. O número pequeno indica quantos faltam.</string>
+    <string name="sudoku_a11y_digit">%1$d, faltam %2$d</string>
+    <string name="sudoku_a11y_digit_locked">%1$d, travado, faltam %2$d</string>
+    <string name="sudoku_lock_digit">Travar dígito</string>
 </resources>

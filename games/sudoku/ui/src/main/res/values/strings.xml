@@ -31,4 +31,8 @@
     <string name="sudoku_help_2">Select a cell, then tap a digit. Tap the same digit again to erase it.</string>
     <string name="sudoku_help_3">Turn on Notes to pencil in the digits a cell could be.</string>
     <string name="sudoku_help_4">Hint works in steps: first where to look, then why, then it plays the move.</string>
+    <string name="sudoku_help_5">Press and hold a digit to lock it, then tap cells to fill them. The small number is how many are left.</string>
+    <string name="sudoku_a11y_digit">%1$d, %2$d left</string>
+    <string name="sudoku_a11y_digit_locked">%1$d, locked, %2$d left</string>
+    <string name="sudoku_lock_digit">Lock digit</string>
 </resources>

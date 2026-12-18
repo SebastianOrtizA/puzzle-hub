@@ -49,12 +49,14 @@ fun SudokuGameScreen(
     val state = history.current
     var selected by rememberSaveable { mutableStateOf(initialSelection) }
     var notesMode by rememberSaveable { mutableStateOf(false) }
+    var locked by rememberSaveable { mutableStateOf<Int?>(null) }
     // The hint step only counts for the board it was asked on.
     var hintedState by remember { mutableStateOf<SudokuState?>(null) }
     var hintStep by remember { mutableIntStateOf(0) }
     val step = if (hintedState == state) hintStep else 0
     val hint = remember(state, step > 0) { if (step > 0) SudokuEngine.hint(state) else null }
     val solved = SudokuEngine.isSolved(state)
+    val left = IntArray(10) { if (it == 0) 0 else (9 - state.values.count { v -> v == it }).coerceAtLeast(0) }
 
     fun play(action: SudokuAction) {
         val (next, reduction) = history.apply(SudokuEngine, action)
@@ -62,11 +64,23 @@ fun SudokuGameScreen(
         onEvents(reduction.events)
     }
 
-    fun onDigit(digit: Int) {
-        val cell = selected ?: return
+    fun fill(cell: Int, digit: Int) {
         // Entering the digit that is already there takes it out.
         val value = if (state.values[cell] == digit) 0 else digit
         play(if (notesMode && digit != 0) SudokuAction.ToggleNote(cell, digit) else SudokuAction.Set(cell, value))
+    }
+
+    fun onDigit(digit: Int) {
+        if (locked != null) {
+            locked = if (locked == digit) null else digit
+        } else {
+            selected?.let { fill(it, digit) }
+        }
+    }
+
+    fun onCell(cell: Int) {
+        selected = cell
+        locked?.let { fill(cell, it) }
     }
 
     fun onHint() {
@@ -95,6 +109,7 @@ fun SudokuGameScreen(
                 stringResource(R.string.sudoku_help_2),
                 stringResource(R.string.sudoku_help_3),
                 stringResource(R.string.sudoku_help_4),
+                stringResource(R.string.sudoku_help_5),
             ),
         ),
         hint = hintAction(!solved) { onHint() },
@@ -108,9 +123,15 @@ fun SudokuGameScreen(
             state = state,
             selected = selected,
             hint = if (step >= HINT_SHOWN) hint?.cells.orEmpty().map { it.row * 9 + it.col }.toSet() else emptySet(),
-            onTap = { selected = it },
+            onTap = { onCell(it) },
             modifier = Modifier.solvedWave(solved),
         )
-        SudokuPad(enabled = selected != null && !solved, onDigit = ::onDigit)
+        SudokuPad(
+            enabled = !solved,
+            left = left,
+            locked = locked,
+            onDigit = { onDigit(it) },
+            onLock = { locked = if (locked == it) null else it },
+        )
     }
 }
