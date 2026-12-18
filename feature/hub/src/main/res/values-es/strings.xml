@@ -15,4 +15,5 @@
     <string name="hub_daily_done">Diario: completado</string>
     <string name="hub_daily">Diario</string>
     <string name="save_broken">No se pudo leer una partida guardada, así que se empezó una nueva.</string>
+    <string name="hub_stats">Estadísticas</string>
 </resources>

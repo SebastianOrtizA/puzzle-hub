@@ -21,6 +21,7 @@ class GameChrome(
     val onBack: () -> Unit = {},
     val onDaily: () -> Unit = {},
     val onSettings: () -> Unit = {},
+    val onStats: () -> Unit = {},
     /** Shown in the menu. */
     val stats: @Composable () -> Unit = {},
     val snackbars: @Composable () -> Unit = {},

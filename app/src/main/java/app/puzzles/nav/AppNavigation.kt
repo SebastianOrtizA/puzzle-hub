@@ -39,6 +39,7 @@ import app.puzzles.feature.hub.GameStatsLine
 import app.puzzles.feature.hub.HubRoute
 import app.puzzles.feature.hub.R as HubR
 import app.puzzles.feature.settings.AboutRoute
+import app.puzzles.feature.stats.StatsRoute
 import app.puzzles.feature.settings.SettingsRoute
 import app.puzzles.games.merge.ui.MergeGameScreen
 import app.puzzles.games.mines.ui.MinesGameScreen
@@ -62,6 +63,9 @@ data object SettingsKey : NavKey
 @Serializable
 data object AboutKey : NavKey
 
+@Serializable
+data class StatsKey(val gameId: String? = null) : NavKey
+
 @Composable
 fun AppNavigation(haptics: Boolean, flagWarnings: Boolean, largeCells: Boolean, showTimer: Boolean, helpSeen: Set<String>, onHelpSeen: (String) -> Unit) {
     // Nav entries are remembered, so they must read the setting through state to see a change.
@@ -84,11 +88,13 @@ fun AppNavigation(haptics: Boolean, flagWarnings: Boolean, largeCells: Boolean, 
                     showTimer = timer,
                     onOpenGame = { backStack.add(GameKey(it)) },
                     onOpenDaily = { backStack.add(GameKey(it, daily = true)) },
+                    onOpenStats = { backStack.add(StatsKey()) },
                     onOpenSettings = { backStack.add(SettingsKey) },
                 )
             }
             entry<SettingsKey> { SettingsRoute(onBack = { backStack.removeLastOrNull() }, onAbout = { backStack.add(AboutKey) }) }
             entry<AboutKey> { AboutRoute(onBack = { backStack.removeLastOrNull() }) }
+            entry<StatsKey> { key -> StatsRoute(onBack = { backStack.removeLastOrNull() }, initialGame = key.gameId) }
             entry<GameKey> { key ->
                 val frame = FrameOptions(
                     showTimer = timer,
@@ -96,6 +102,7 @@ fun AppNavigation(haptics: Boolean, flagWarnings: Boolean, largeCells: Boolean, 
                     onHelpSeen = { markSeen(it) },
                     onBack = { backStack.removeLastOrNull() },
                     onSettings = { backStack.add(SettingsKey) },
+                    onStats = { backStack.add(StatsKey(key.gameId)) },
                     openDaily = key.daily,
                 )
                 when (key.gameId) {
@@ -116,6 +123,7 @@ private class FrameOptions(
     val onHelpSeen: (String) -> Unit,
     val onBack: () -> Unit,
     val onSettings: () -> Unit,
+    val onStats: () -> Unit,
     /** The Hub asked for today's daily rather than the game as it was left. */
     val openDaily: Boolean = false,
 )
@@ -248,6 +256,7 @@ private fun <S : Any, A : Any> GameFrame(
             onBack = frame.onBack,
             onDaily = viewModel::onDaily,
             onSettings = frame.onSettings,
+            onStats = frame.onStats,
             stats = { GameStatsLine(summary, streaks) },
             snackbars = { SnackbarHost(snackbars) },
         ),

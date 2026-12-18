@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stats_title">Estatísticas</string>
+    <string name="stats_back">Voltar</string>
+    <string name="stats_streak_current">Sequência diária</string>
+    <string name="stats_streak_best">Melhor sequência</string>
+    <string name="stats_daily_title">Desafios diários</string>
+    <string name="stats_prev_month">Mês anterior</string>
+    <string name="stats_next_month">Próximo mês</string>
+    <string name="stats_day_won">%1$s, desafio diário resolvido</string>
+    <string name="stats_by_level">Por dificuldade</string>
+    <string name="stats_empty">Nenhum jogo jogado ainda.</string>
+    <string name="stats_played_won">Jogados %1$d · Vencidos %2$d</string>
+    <string name="stats_best_time">Melhor tempo %1$s</string>
+    <string name="stats_average_time">Tempo médio %1$s</string>
+    <string name="stats_best_score">Melhor pontuação %1$d</string>
+</resources>

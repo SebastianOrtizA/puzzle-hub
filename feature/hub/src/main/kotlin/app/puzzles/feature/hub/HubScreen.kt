@@ -48,6 +48,7 @@ fun HubRoute(
     showTimer: Boolean,
     onOpenGame: (String) -> Unit,
     onOpenDaily: (String) -> Unit,
+    onOpenStats: () -> Unit,
     onOpenSettings: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: HubViewModel = hiltViewModel(),
@@ -59,7 +60,7 @@ fun HubRoute(
         lifecycle.addObserver(observer)
         onDispose { lifecycle.removeObserver(observer) }
     }
-    HubScreen(state, showTimer, onOpenGame, onOpenDaily, onOpenSettings, modifier)
+    HubScreen(state, showTimer, onOpenGame, onOpenDaily, onOpenStats, onOpenSettings, modifier)
 }
 
 @Composable
@@ -68,6 +69,7 @@ fun HubScreen(
     showTimer: Boolean,
     onOpenGame: (String) -> Unit,
     onOpenDaily: (String) -> Unit,
+    onOpenStats: () -> Unit,
     onOpenSettings: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -80,7 +82,7 @@ fun HubScreen(
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            item(span = { GridItemSpan(maxLineSpan) }) { Header(state, onOpenSettings) }
+            item(span = { GridItemSpan(maxLineSpan) }) { Header(state, onOpenStats, onOpenSettings) }
             val game = state.continueGame
             val entry = state.continueEntry
             if (game != null && entry != null) {
@@ -95,7 +97,7 @@ fun HubScreen(
 }
 
 @Composable
-private fun Header(state: HubUiState, onOpenSettings: () -> Unit) {
+private fun Header(state: HubUiState, onOpenStats: () -> Unit, onOpenSettings: () -> Unit) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
             Text(stringResource(R.string.hub_title), style = MaterialTheme.typography.headlineMedium)
@@ -104,6 +106,9 @@ private fun Header(state: HubUiState, onOpenSettings: () -> Unit) {
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+        }
+        IconButton(onClick = onOpenStats) {
+            Icon(painterResource(DesignR.drawable.ic_bar_chart), stringResource(R.string.hub_stats))
         }
         IconButton(onClick = onOpenSettings) {
             Icon(painterResource(DesignR.drawable.ic_settings), stringResource(R.string.hub_settings))

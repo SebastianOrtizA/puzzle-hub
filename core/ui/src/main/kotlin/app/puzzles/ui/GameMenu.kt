@@ -83,6 +83,7 @@ internal fun GameMenu(chrome: GameChrome, newGame: List<NewGameOption>, level: S
         )
         Column(Modifier.padding(horizontal = 16.dp)) { chrome.stats() }
         if (onHowTo != null) MenuRow(stringResource(R.string.game_how_to_play), null, DesignR.drawable.ic_help) { choose(onHowTo) }
+        MenuRow(stringResource(R.string.game_stats), null, DesignR.drawable.ic_bar_chart) { choose(chrome.onStats) }
         MenuRow(stringResource(R.string.game_settings), null, DesignR.drawable.ic_settings) { choose(chrome.onSettings) }
     }
 }

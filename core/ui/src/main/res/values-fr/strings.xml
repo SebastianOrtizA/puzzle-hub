@@ -30,4 +30,5 @@
     <string name="status_moves">Coups</string>
     <string name="status_par">Par</string>
     <string name="status_filled">Remplies</string>
+    <string name="game_stats">Statistiques</string>
 </resources>

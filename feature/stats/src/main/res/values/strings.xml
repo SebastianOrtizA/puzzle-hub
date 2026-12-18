@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stats_title">Statistics</string>
+    <string name="stats_back">Back</string>
+    <string name="stats_streak_current">Daily streak</string>
+    <string name="stats_streak_best">Best streak</string>
+    <string name="stats_daily_title">Daily puzzles</string>
+    <string name="stats_prev_month">Previous month</string>
+    <string name="stats_next_month">Next month</string>
+    <string name="stats_day_won">%1$s, daily solved</string>
+    <string name="stats_by_level">By difficulty</string>
+    <string name="stats_empty">No games played yet.</string>
+    <string name="stats_played_won">Played %1$d · Won %2$d</string>
+    <string name="stats_best_time">Best time %1$s</string>
+    <string name="stats_average_time">Average time %1$s</string>
+    <string name="stats_best_score">Best score %1$d</string>
+</resources>

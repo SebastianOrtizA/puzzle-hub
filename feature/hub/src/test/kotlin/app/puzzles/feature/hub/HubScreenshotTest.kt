@@ -55,6 +55,7 @@ class HubScreenshotTest {
             showTimer = true,
             onOpenGame = {},
             onOpenDaily = {},
+            onOpenStats = {},
             onOpenSettings = {},
         )
     }

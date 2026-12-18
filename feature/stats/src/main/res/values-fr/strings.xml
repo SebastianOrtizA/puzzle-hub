@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stats_title">Statistiques</string>
+    <string name="stats_back">Retour</string>
+    <string name="stats_streak_current">Série quotidienne</string>
+    <string name="stats_streak_best">Meilleure série</string>
+    <string name="stats_daily_title">Grilles du jour</string>
+    <string name="stats_prev_month">Mois précédent</string>
+    <string name="stats_next_month">Mois suivant</string>
+    <string name="stats_day_won">%1$s, grille du jour résolue</string>
+    <string name="stats_by_level">Par difficulté</string>
+    <string name="stats_empty">Aucune partie jouée pour l’instant.</string>
+    <string name="stats_played_won">Jouées %1$d · Gagnées %2$d</string>
+    <string name="stats_best_time">Meilleur temps %1$s</string>
+    <string name="stats_average_time">Temps moyen %1$s</string>
+    <string name="stats_best_score">Meilleur score %1$d</string>
+</resources>

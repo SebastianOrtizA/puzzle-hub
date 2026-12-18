@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stats_title">Estadísticas</string>
+    <string name="stats_back">Atrás</string>
+    <string name="stats_streak_current">Racha diaria</string>
+    <string name="stats_streak_best">Mejor racha</string>
+    <string name="stats_daily_title">Retos diarios</string>
+    <string name="stats_prev_month">Mes anterior</string>
+    <string name="stats_next_month">Mes siguiente</string>
+    <string name="stats_day_won">%1$s, reto diario resuelto</string>
+    <string name="stats_by_level">Por dificultad</string>
+    <string name="stats_empty">Aún no has jugado ninguna partida.</string>
+    <string name="stats_played_won">Jugadas %1$d · Ganadas %2$d</string>
+    <string name="stats_best_time">Mejor tiempo %1$s</string>
+    <string name="stats_average_time">Tiempo medio %1$s</string>
+    <string name="stats_best_score">Mejor puntuación %1$d</string>
+</resources>

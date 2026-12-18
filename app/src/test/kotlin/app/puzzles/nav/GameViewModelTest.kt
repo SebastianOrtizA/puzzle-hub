@@ -7,6 +7,7 @@ import app.puzzles.data.SaveStore
 import app.puzzles.data.SaveWriter
 import app.puzzles.data.SessionStore
 import app.puzzles.data.stats.GameResult
+import app.puzzles.data.stats.DifficultyRow
 import app.puzzles.data.stats.GameResultDao
 import app.puzzles.data.stats.StatsRepository
 import app.puzzles.data.stats.SummaryRow
@@ -43,6 +44,8 @@ private class FakeResults : GameResultDao {
     override fun observeSummary(gameId: String, difficulty: String) = flowOf(SummaryRow(0, 0, null, null, null))
 
     override fun observeDailyWinDays(gameId: String) = flowOf(emptyList<Long>())
+
+    override fun observeByDifficulty(gameId: String) = flowOf(emptyList<DifficultyRow>())
 
     override suspend fun dailyWinsOn(gameId: String, epochDay: Long) = 0
 

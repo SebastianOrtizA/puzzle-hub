@@ -23,3 +23,4 @@ data class GameResult(
 
 /** Aggregates for one game and difficulty. [bestMs] and [averageMs] are over wins only; null if no wins. */
 data class StatsSummary(val played: Int, val won: Int, val bestMs: Long?, val averageMs: Long?, val bestScore: Long? = null)
+data class DifficultySummary(val difficulty: String, val summary: StatsSummary)

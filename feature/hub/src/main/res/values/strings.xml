@@ -15,4 +15,5 @@
     <string name="hub_daily_done">Daily: done</string>
     <string name="hub_daily">Daily</string>
     <string name="save_broken">A saved game could not be read, so a new one was started.</string>
+    <string name="hub_stats">Statistics</string>
 </resources>

@@ -30,4 +30,5 @@
     <string name="status_moves">Mosse</string>
     <string name="status_par">Par</string>
     <string name="status_filled">Compilate</string>
+    <string name="game_stats">Statistiche</string>
 </resources>

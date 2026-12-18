@@ -15,4 +15,5 @@
     <string name="hub_daily_done">Du jour : terminée</string>
     <string name="hub_daily">Du jour</string>
     <string name="save_broken">Une partie enregistrée était illisible, une nouvelle a été lancée.</string>
+    <string name="hub_stats">Statistiques</string>
 </resources>

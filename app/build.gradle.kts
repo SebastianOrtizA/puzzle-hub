@@ -61,6 +61,7 @@ dependencies {
     implementation(project(":core:engine"))
     implementation(project(":feature:hub"))
     implementation(project(":feature:settings"))
+    implementation(project(":feature:stats"))
     implementation(project(":games:switches:engine"))
     implementation(project(":games:switches:ui"))
     implementation(project(":games:sudoku:engine"))

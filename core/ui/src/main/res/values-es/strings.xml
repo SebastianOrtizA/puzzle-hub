@@ -30,4 +30,5 @@
     <string name="status_moves">Movimientos</string>
     <string name="status_par">Par</string>
     <string name="status_filled">Rellenas</string>
+    <string name="game_stats">Estadísticas</string>
 </resources>
