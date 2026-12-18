@@ -27,4 +27,8 @@
     <string name="sudoku_hint_x_wing">X-Wing : un chiffre forme un rectangle sur deux lignes.</string>
     <string name="sudoku_hint_swordfish">Espadon : un chiffre est confiné sur trois lignes.</string>
     <string name="sudoku_hint_xy_wing">XY-Wing : trois cases à deux chiffres éliminent un chiffre.</string>
+    <string name="sudoku_help_1">Remplissez la grille pour que chaque ligne, colonne et bloc de 3×3 contienne une seule fois les chiffres de 1 à 9.</string>
+    <string name="sudoku_help_2">Sélectionnez une case, puis touchez un chiffre. Touchez-le de nouveau pour l\'effacer.</string>
+    <string name="sudoku_help_3">Activez Notes pour inscrire au crayon les chiffres possibles d\'une case.</string>
+    <string name="sudoku_help_4">L\'indice agit par étapes : d\'abord où regarder, puis pourquoi, puis il joue le coup.</string>
 </resources>

@@ -11,6 +11,8 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.launch
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.puzzles.data.SettingsRepository
 import app.puzzles.data.ThemeMode
@@ -45,7 +47,13 @@ class MainActivity : ComponentActivity() {
                 enableEdgeToEdge(statusBarStyle = bars, navigationBarStyle = bars)
                 onDispose {}
             }
-            PuzzlesTheme(dark) { AppNavigation(haptics = current.haptics, flagWarnings = current.flagWarnings, showTimer = current.showTimer) }
+            PuzzlesTheme(dark) { AppNavigation(
+                    haptics = current.haptics,
+                    flagWarnings = current.flagWarnings,
+                    showTimer = current.showTimer,
+                    helpSeen = current.helpSeen,
+                    onHelpSeen = { id -> lifecycleScope.launch { settingsRepository.markHelpSeen(id) } },
+                ) }
         }
     }
 

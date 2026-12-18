@@ -74,6 +74,13 @@ fun GameScaffold(
     modifier: Modifier = Modifier,
     hint: GameAction? = null,
     over: Boolean = false,
+    /** With [over]: the game ended without being solved. */
+    lost: Boolean = false,
+    /** Points reached, for the results sheet of a game ranked by score. */
+    score: Long? = null,
+    /** Takes the end of the game back, offered first on the results sheet; null where that makes no sense. */
+    onUndoEnd: (() -> Unit)? = null,
+    howTo: HowToPlay? = null,
     scrolls: Boolean = true,
     status: @Composable ColumnScope.() -> Unit = {},
     message: @Composable ColumnScope.() -> Unit = {},
@@ -107,7 +114,36 @@ fun GameScaffold(
             if (chrome.busy) Busy()
         }
     }
-    if (menu) GameMenuSheet(chrome, newGame, onDismiss = { menu = false })
+    var help by rememberSaveable { mutableStateOf(false) }
+    // The first time a game is opened its rules come up by themselves.
+    LaunchedEffect(howTo != null, chrome.helpSeen) {
+        if (howTo != null && !chrome.helpSeen) help = true
+    }
+    if (menu) GameMenuSheet(chrome, newGame, onHowTo = howTo?.let { { help = true } }, onDismiss = { menu = false })
+    if (help && howTo != null) {
+        HowToPlaySheet(title, howTo, onDismiss = {
+            help = false
+            chrome.onHelpSeen()
+        })
+    }
+
+    // The sheet is for a game that ends while it is watched, not for one that was already over when it opened.
+    var watched by rememberSaveable { mutableStateOf(!over) }
+    var dismissed by rememberSaveable(over) { mutableStateOf(false) }
+    if (!over) watched = true
+    if (over && watched && !dismissed && !chrome.busy && !help) {
+        val next = newGame.firstOrNull { it.label == level } ?: newGame.singleOrNull()
+        ResultSheet(
+            won = !lost,
+            facts = chrome.facts.copy(score = score ?: chrome.facts.score),
+            actions = ResultActions(
+                onNext = { if (next != null) next.start() else menu = true },
+                onBack = chrome.onBack,
+                onUndo = onUndoEnd.takeIf { lost },
+            ),
+            onDismiss = { dismissed = true },
+        )
+    }
 }
 
 /** Covers the board and takes its touches. */

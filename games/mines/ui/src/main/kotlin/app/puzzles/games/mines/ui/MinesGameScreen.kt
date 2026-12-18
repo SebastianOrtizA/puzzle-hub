@@ -24,6 +24,7 @@ import app.puzzles.games.mines.MinesEngine
 import app.puzzles.games.mines.MinesState
 import app.puzzles.ui.GameChrome
 import app.puzzles.ui.GameScaffold
+import app.puzzles.ui.HowToPlay
 import app.puzzles.ui.NewGameOption
 import app.puzzles.ui.hintAction
 import app.puzzles.ui.redoAction
@@ -92,9 +93,20 @@ fun MinesGameScreen(
             redoAction(history.canRedo) { onHistoryChange(history.redo(MinesEngine)) },
         ),
         modifier = modifier,
+        howTo = HowToPlay(
+            listOf(
+                stringResource(R.string.mines_help_1),
+                stringResource(R.string.mines_help_2),
+                stringResource(R.string.mines_help_3),
+                stringResource(R.string.mines_help_4),
+                stringResource(R.string.mines_help_5),
+            ),
+        ),
         // The first press shows the cell and why, the second plays it.
         hint = hintAction(state.isStarted && !over) { if (hint == null) hintedState = state else play(hint.action) },
         over = over,
+        lost = state.isLost,
+        onUndoEnd = { onHistoryChange(history.undo(MinesEngine)) },
         scrolls = false,
         status = {
             Text(stringResource(R.string.mines_left, state.minesLeft))

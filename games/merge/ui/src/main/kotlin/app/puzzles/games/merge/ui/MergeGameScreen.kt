@@ -39,6 +39,7 @@ import app.puzzles.games.merge.MergeEngine
 import app.puzzles.games.merge.MergeState
 import app.puzzles.ui.GameChrome
 import app.puzzles.ui.GameScaffold
+import app.puzzles.ui.HowToPlay
 import app.puzzles.ui.NewGameOption
 import app.puzzles.ui.redoAction
 import app.puzzles.ui.undoAction
@@ -105,6 +106,14 @@ fun MergeGameScreen(
         title = stringResource(R.string.merge_name),
         level = "${state.size}×${state.size}",
         chrome = chrome,
+        howTo = HowToPlay(
+            listOf(
+                stringResource(R.string.merge_help_1),
+                stringResource(R.string.merge_help_2),
+                stringResource(R.string.merge_help_3),
+                stringResource(R.string.merge_help_4),
+            ),
+        ),
         newGame = MergeEngine.SIZES.map { NewGameOption("$it×$it") { onNewGame(it) } },
         actions = listOf(
             undoAction(history.canUndo) { onHistoryChange(history.undo(MergeEngine)) },
@@ -120,6 +129,8 @@ fun MergeGameScreen(
             .focusable()
             .pointerInput(Unit) { detectSwipes { latestPlay(it) } },
         over = MergeEngine.isOver(state),
+        lost = true,
+        score = state.score.toLong(),
         scrolls = false,
         status = {
             Text(stringResource(R.string.merge_score, state.score), style = MaterialTheme.typography.titleLarge)

@@ -10,4 +10,16 @@
     <string name="game_undo">Deshacer</string>
     <string name="game_redo">Rehacer</string>
     <string name="game_hint">Pista</string>
+    <string name="result_solved">¡Resuelto!</string>
+    <string name="result_game_over">Fin de la partida</string>
+    <string name="result_time">Tiempo</string>
+    <string name="result_best">Mejor</string>
+    <string name="result_score">Puntos</string>
+    <string name="result_streak">Racha diaria</string>
+    <string name="result_new_best">¡Nuevo récord!</string>
+    <string name="result_next">Siguiente puzzle</string>
+    <string name="result_back">Volver a los juegos</string>
+    <string name="game_how_to_play">Cómo se juega</string>
+    <string name="help_title">Cómo jugar a %1$s</string>
+    <string name="help_got_it">Entendido</string>
 </resources>

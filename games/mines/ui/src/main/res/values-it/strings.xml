@@ -28,4 +28,9 @@
     <string name="mines_action_reveal">Scopri</string>
     <string name="mines_action_chord">Scopri le vicine</string>
     <string name="mines_a11y_too_many_flags">Ha più bandiere intorno del suo numero</string>
+    <string name="mines_help_1">Tocca una casella per scoprirla. Se scopri una mina la partita finisce, ma puoi annullare.</string>
+    <string name="mines_help_2">Un numero indica quante mine toccano quella casella, diagonali comprese.</string>
+    <string name="mines_help_3">Segna una mina con una bandiera: tieni premuta una casella oppure passa a Bandiera.</string>
+    <string name="mines_help_4">Tocca un numero con intorno tante bandiere quante ne indica per scoprire le altre caselle vicine.</string>
+    <string name="mines_help_5">Scopri tutte le caselle senza mina per vincere. Nessuna griglia richiede di tirare a indovinare.</string>
 </resources>

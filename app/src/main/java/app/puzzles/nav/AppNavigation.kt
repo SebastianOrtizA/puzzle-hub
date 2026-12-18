@@ -41,6 +41,7 @@ import app.puzzles.games.mines.ui.MinesGameScreen
 import app.puzzles.games.sudoku.ui.SudokuGameScreen
 import app.puzzles.games.switches.ui.SwitchesGameScreen
 import app.puzzles.ui.GameChrome
+import app.puzzles.ui.ResultFacts
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 
@@ -54,10 +55,12 @@ data class GameKey(val gameId: String) : NavKey
 data object SettingsKey : NavKey
 
 @Composable
-fun AppNavigation(haptics: Boolean, flagWarnings: Boolean, showTimer: Boolean) {
+fun AppNavigation(haptics: Boolean, flagWarnings: Boolean, showTimer: Boolean, helpSeen: Set<String>, onHelpSeen: (String) -> Unit) {
     // Nav entries are remembered, so they must read the setting through state to see a change.
     val warnFlags by rememberUpdatedState(flagWarnings)
     val timer by rememberUpdatedState(showTimer)
+    val seen by rememberUpdatedState(helpSeen)
+    val markSeen by rememberUpdatedState(onHelpSeen)
     val backStack = rememberNavBackStack(HubKey)
     NavDisplay(
         backStack = backStack,
@@ -78,6 +81,8 @@ fun AppNavigation(haptics: Boolean, flagWarnings: Boolean, showTimer: Boolean) {
             entry<GameKey> { key ->
                 val frame = FrameOptions(
                     showTimer = timer,
+                    helpSeen = seen,
+                    onHelpSeen = { markSeen(it) },
                     onBack = { backStack.removeLastOrNull() },
                     onSettings = { backStack.add(SettingsKey) },
                 )
@@ -93,7 +98,13 @@ fun AppNavigation(haptics: Boolean, flagWarnings: Boolean, showTimer: Boolean) {
 }
 
 /** What the game screens take from the app around them. */
-private class FrameOptions(val showTimer: Boolean, val onBack: () -> Unit, val onSettings: () -> Unit)
+private class FrameOptions(
+    val showTimer: Boolean,
+    val helpSeen: Set<String>,
+    val onHelpSeen: (String) -> Unit,
+    val onBack: () -> Unit,
+    val onSettings: () -> Unit,
+)
 
 @Composable
 private fun SwitchesRoute(haptics: Boolean, frame: FrameOptions, viewModel: SwitchesViewModel = hiltViewModel()) {
@@ -203,6 +214,14 @@ private fun <S : Any, A : Any> GameFrame(
             canResume = viewModel.canResume,
             busy = viewModel.generating,
             elapsed = elapsed.takeIf { timed && frame.showTimer },
+            facts = ResultFacts(
+                timeMs = if (timed) viewModel.elapsedMs() else null,
+                bestMs = summary?.bestMs,
+                bestScore = summary?.bestScore,
+                streak = streaks?.current?.takeIf { viewModel.daily },
+            ),
+            helpSeen = viewModel.gameId in frame.helpSeen,
+            onHelpSeen = { frame.onHelpSeen(viewModel.gameId) },
             onBack = frame.onBack,
             onDaily = viewModel::onDaily,
             onSettings = frame.onSettings,

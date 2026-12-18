@@ -15,6 +15,7 @@ import app.puzzles.games.switches.SwitchesEngine
 import app.puzzles.games.switches.SwitchesState
 import app.puzzles.ui.GameChrome
 import app.puzzles.ui.GameScaffold
+import app.puzzles.ui.HowToPlay
 import app.puzzles.ui.NewGameOption
 import app.puzzles.ui.hintAction
 import app.puzzles.ui.redoAction
@@ -49,6 +50,14 @@ fun SwitchesGameScreen(
             redoAction(history.canRedo) { onHistoryChange(history.redo(SwitchesEngine)) },
         ),
         modifier = modifier,
+        howTo = HowToPlay(
+            listOf(
+                stringResource(R.string.switches_help_1),
+                stringResource(R.string.switches_help_2),
+                stringResource(R.string.switches_help_3),
+            ),
+            diagram = { SwitchesHowToDiagram() },
+        ),
         hint = hintAction(!solved) { hintedState = state },
         over = solved,
         status = {

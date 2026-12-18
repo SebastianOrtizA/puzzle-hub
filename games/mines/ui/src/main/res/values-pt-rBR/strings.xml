@@ -28,4 +28,9 @@
     <string name="mines_action_reveal">Revelar</string>
     <string name="mines_action_chord">Revelar vizinhas</string>
     <string name="mines_a11y_too_many_flags">Há mais bandeiras ao redor do que o número</string>
+    <string name="mines_help_1">Toque em uma célula para revelá-la. Se revelar uma mina, o jogo acaba, mas você pode desfazer.</string>
+    <string name="mines_help_2">Um número indica quantas minas encostam naquela célula, contando as diagonais.</string>
+    <string name="mines_help_3">Marque uma mina com uma bandeira: mantenha uma célula pressionada ou mude para Bandeira.</string>
+    <string name="mines_help_4">Toque em um número que tenha ao redor tantas bandeiras quanto ele indica para revelar as outras células vizinhas.</string>
+    <string name="mines_help_5">Revele todas as células sem mina para vencer. Nenhum tabuleiro exige palpite.</string>
 </resources>

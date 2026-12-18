@@ -28,4 +28,9 @@
     <string name="mines_action_reveal">Reveal</string>
     <string name="mines_action_chord">Reveal neighbours</string>
     <string name="mines_a11y_too_many_flags">More flags around it than its number</string>
+    <string name="mines_help_1">Tap a cell to reveal it. Reveal a mine and the game is over, but you can undo.</string>
+    <string name="mines_help_2">A number tells how many mines touch that cell, counting diagonals.</string>
+    <string name="mines_help_3">Mark a mine with a flag: press and hold a cell, or switch to Flag.</string>
+    <string name="mines_help_4">Tap a number that has as many flags around it as it counts to reveal the cells left around it.</string>
+    <string name="mines_help_5">Reveal every cell without a mine to win. No board needs a guess.</string>
 </resources>

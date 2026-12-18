@@ -28,4 +28,9 @@
     <string name="mines_action_reveal">Découvrir</string>
     <string name="mines_action_chord">Découvrir les voisines</string>
     <string name="mines_a11y_too_many_flags">Plus de drapeaux autour que son chiffre</string>
+    <string name="mines_help_1">Touchez une case pour la révéler. Révéler une mine termine la partie, mais vous pouvez annuler.</string>
+    <string name="mines_help_2">Un nombre indique combien de mines touchent cette case, diagonales comprises.</string>
+    <string name="mines_help_3">Marquez une mine avec un drapeau : appuyez longuement sur une case ou passez en mode Drapeau.</string>
+    <string name="mines_help_4">Touchez un nombre entouré d\'autant de drapeaux qu\'il en indique pour révéler les autres cases voisines.</string>
+    <string name="mines_help_5">Révélez toutes les cases sans mine pour gagner. Aucune grille n\'oblige à deviner.</string>
 </resources>

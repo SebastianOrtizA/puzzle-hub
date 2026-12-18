@@ -38,6 +38,14 @@ class SettingsRepositoryTest {
         assertEquals(Settings(ThemeMode.DARK, haptics = false, sounds = true, flagWarnings = true), r.settings.first())
     }
 
+    @Test fun helpSeenAccumulates() = runBlocking {
+        val r = SettingsRepository(MemoryStore())
+        r.markHelpSeen("mines")
+        r.markHelpSeen("merge")
+        r.markHelpSeen("mines")
+        assertEquals(setOf("mines", "merge"), r.settings.first().helpSeen)
+    }
+
     @Test fun unknownThemeNameFallsBackToSystem() = runBlocking {
         val store = MemoryStore()
         store.edit { it[stringPreferencesKey("theme")] = "SEPIA" }

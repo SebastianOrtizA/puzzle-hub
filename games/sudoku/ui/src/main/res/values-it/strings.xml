@@ -27,4 +27,8 @@
     <string name="sudoku_hint_x_wing">X-Wing: un numero forma un rettangolo su due linee.</string>
     <string name="sudoku_hint_swordfish">Pesce spada: un numero è confinato su tre linee.</string>
     <string name="sudoku_hint_xy_wing">XY-Wing: tre caselle con due numeri escludono un numero.</string>
+    <string name="sudoku_help_1">Riempi la griglia in modo che ogni riga, colonna e riquadro 3×3 contenga una sola volta le cifre da 1 a 9.</string>
+    <string name="sudoku_help_2">Seleziona una casella, poi tocca una cifra. Tocca di nuovo la stessa cifra per cancellarla.</string>
+    <string name="sudoku_help_3">Attiva Note per annotare a matita le cifre possibili di una casella.</string>
+    <string name="sudoku_help_4">Il suggerimento procede a passi: prima dove guardare, poi perché, infine fa la mossa.</string>
 </resources>

@@ -12,4 +12,8 @@
     <string name="merge_a11y_over">Aucun coup possible. Grille %1$d sur %2$d, score %3$d, plus grande tuile %4$d</string>
     <string name="merge_a11y_cell_empty">Ligne %1$d, colonne %2$d, vide</string>
     <string name="merge_a11y_cell_tile">Ligne %1$d, colonne %2$d, %3$d</string>
+    <string name="merge_help_1">Faites glisser le doigt n\'importe où pour déplacer toutes les tuiles aussi loin que possible.</string>
+    <string name="merge_help_2">Quand deux tuiles de même valeur se rencontrent, elles fusionnent en une seule, de valeur égale à leur somme.</string>
+    <string name="merge_help_3">Une nouvelle tuile apparaît à chaque coup. Formez la tuile 2048 pour gagner, puis continuez pour battre votre score.</string>
+    <string name="merge_help_4">La partie se termine quand plus aucun coup n\'est possible. Vous pouvez annuler.</string>
 </resources>

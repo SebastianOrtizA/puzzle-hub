@@ -12,4 +12,8 @@
     <string name="merge_a11y_over">No moves left. Board %1$d by %2$d, score %3$d, largest tile %4$d</string>
     <string name="merge_a11y_cell_empty">Row %1$d, column %2$d, empty</string>
     <string name="merge_a11y_cell_tile">Row %1$d, column %2$d, %3$d</string>
+    <string name="merge_help_1">Swipe anywhere to slide every tile as far as it will go.</string>
+    <string name="merge_help_2">When two tiles with the same number meet, they merge into one with their sum.</string>
+    <string name="merge_help_3">A new tile appears after every move. Make the 2048 tile to win, then keep going for a higher score.</string>
+    <string name="merge_help_4">The game ends when no move is left. You can undo.</string>
 </resources>

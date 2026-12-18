@@ -93,6 +93,7 @@ abstract class GameViewModel<S : Any, A : Any, C : Any>(
 ) : ViewModel() {
     private val engine = spec.engine
     private val id = engine.id.value
+    val gameId: String get() = id
     private var meta = SessionMeta()
     private var visibleSince: Long? = null
 

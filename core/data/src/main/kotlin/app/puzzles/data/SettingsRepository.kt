@@ -9,6 +9,7 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStoreFile
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -23,6 +24,8 @@ data class Settings(
     /** Mines: mark opened numbers that have more flags around them than they count. */
     val flagWarnings: Boolean = false,
     val showTimer: Boolean = true,
+    /** Ids of the games whose How to play sheet has been shown once. */
+    val helpSeen: Set<String> = emptySet(),
 )
 
 /** Settings over a Preferences [DataStore]. The store is created by the app (one instance per file). */
@@ -34,6 +37,7 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
             sounds = p[SOUNDS] ?: false,
             flagWarnings = p[FLAG_WARNINGS] ?: false,
             showTimer = p[SHOW_TIMER] ?: true,
+            helpSeen = p[HELP_SEEN] ?: emptySet(),
         )
     }
 
@@ -57,6 +61,10 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
         store.edit { it[SHOW_TIMER] = enabled }
     }
 
+    suspend fun markHelpSeen(gameId: String) {
+        store.edit { it[HELP_SEEN] = (it[HELP_SEEN] ?: emptySet()) + gameId }
+    }
+
     // Key names are part of the stored format: never rename.
     private companion object {
         val THEME = stringPreferencesKey("theme")
@@ -64,6 +72,7 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
         val SOUNDS = booleanPreferencesKey("sounds")
         val FLAG_WARNINGS = booleanPreferencesKey("flagWarnings")
         val SHOW_TIMER = booleanPreferencesKey("showTimer")
+        val HELP_SEEN = stringSetPreferencesKey("helpSeen")
     }
 }
 

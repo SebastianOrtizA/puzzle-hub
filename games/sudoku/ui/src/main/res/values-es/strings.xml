@@ -27,4 +27,8 @@
     <string name="sudoku_hint_x_wing">X-Wing: un número forma un rectángulo entre dos líneas.</string>
     <string name="sudoku_hint_swordfish">Pez espada: un número queda confinado en tres líneas.</string>
     <string name="sudoku_hint_xy_wing">XY-Wing: tres casillas de dos números descartan un número.</string>
+    <string name="sudoku_help_1">Rellena la cuadrícula de modo que cada fila, columna y cuadro de 3×3 tenga los dígitos del 1 al 9 una sola vez.</string>
+    <string name="sudoku_help_2">Selecciona una casilla y toca un dígito. Vuelve a tocar el mismo dígito para borrarlo.</string>
+    <string name="sudoku_help_3">Activa Notas para anotar a lápiz los dígitos posibles de una casilla.</string>
+    <string name="sudoku_help_4">La pista funciona por pasos: primero dónde mirar, luego por qué, y al final juega la jugada.</string>
 </resources>

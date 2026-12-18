@@ -8,4 +8,8 @@
     <string name="switches_solved_message">Résolu !</string>
     <string name="switches_name">Switches</string>
     <string name="switches_status">Coups %1$d · Par %2$d</string>
+    <string name="switches_help_1">Touchez un interrupteur pour inverser son état et celui des quatre voisins : au-dessus, en dessous, à gauche et à droite.</string>
+    <string name="switches_help_2">Éteignez tous les interrupteurs pour gagner.</string>
+    <string name="switches_help_3">Le par est le plus petit nombre de touchers qui résout la grille. Bloqué ? L\'indice montre quel interrupteur toucher.</string>
+    <string name="switches_help_diagram">Toucher l\'interrupteur du milieu d\'une grille éteinte l\'allume avec ses quatre voisins.</string>
 </resources>

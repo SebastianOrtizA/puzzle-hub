@@ -30,16 +30,16 @@ import app.puzzles.core.ui.R
 
 @Composable
 @OptIn(ExperimentalMaterial3Api::class)
-internal fun GameMenuSheet(chrome: GameChrome, newGame: List<NewGameOption>, onDismiss: () -> Unit) {
+internal fun GameMenuSheet(chrome: GameChrome, newGame: List<NewGameOption>, onHowTo: (() -> Unit)?, onDismiss: () -> Unit) {
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
-        GameMenu(chrome, newGame, onDone = onDismiss)
+        GameMenu(chrome, newGame, onHowTo, onDone = onDismiss)
     }
 }
 
 /** What the menu holds; [onDone] runs before a choice, to close the sheet. */
 @Composable
 @OptIn(ExperimentalLayoutApi::class)
-internal fun GameMenu(chrome: GameChrome, newGame: List<NewGameOption>, onDone: () -> Unit) {
+internal fun GameMenu(chrome: GameChrome, newGame: List<NewGameOption>, onHowTo: (() -> Unit)?, onDone: () -> Unit) {
     fun choose(choice: () -> Unit) {
         onDone()
         choice()
@@ -61,6 +61,12 @@ internal fun GameMenu(chrome: GameChrome, newGame: List<NewGameOption>, onDone: 
             Text(stringResource(if (chrome.canResume) R.string.game_my_game else R.string.game_daily))
         }
         chrome.stats()
+        if (onHowTo != null) {
+            TextButton(onClick = { choose(onHowTo) }) {
+                Icon(painterResource(DesignR.drawable.ic_help), contentDescription = null, Modifier.padding(end = 8.dp))
+                Text(stringResource(R.string.game_how_to_play))
+            }
+        }
         TextButton(onClick = { choose(chrome.onSettings) }) {
             Icon(painterResource(DesignR.drawable.ic_settings), contentDescription = null, Modifier.padding(end = 8.dp))
             Text(stringResource(R.string.game_settings))

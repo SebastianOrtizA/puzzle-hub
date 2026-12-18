@@ -34,6 +34,10 @@ class SwitchesScreenshotTest {
 
     @Test fun hintDark() = capture("switches_hint_dark", dark = true) { HintedBoard() }
 
+    @Test fun howToDiagramLight() = capture("switches_howto_light") { SwitchesHowToDiagram() }
+
+    @Test fun howToDiagramDark() = capture("switches_howto_dark", dark = true) { SwitchesHowToDiagram() }
+
     @Composable
     private fun HintedBoard() {
         val state = SwitchesEngine.newGame(SwitchesConfig(5), 42L)

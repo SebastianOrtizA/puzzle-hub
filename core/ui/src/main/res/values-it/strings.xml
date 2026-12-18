@@ -10,4 +10,16 @@
     <string name="game_undo">Annulla</string>
     <string name="game_redo">Ripristina</string>
     <string name="game_hint">Aiuto</string>
+    <string name="result_solved">Risolto!</string>
+    <string name="result_game_over">Partita finita</string>
+    <string name="result_time">Tempo</string>
+    <string name="result_best">Migliore</string>
+    <string name="result_score">Punteggio</string>
+    <string name="result_streak">Serie giornaliera</string>
+    <string name="result_new_best">Nuovo record!</string>
+    <string name="result_next">Prossimo puzzle</string>
+    <string name="result_back">Torna ai giochi</string>
+    <string name="game_how_to_play">Come si gioca</string>
+    <string name="help_title">Come si gioca a %1$s</string>
+    <string name="help_got_it">Capito</string>
 </resources>

@@ -27,4 +27,8 @@
     <string name="sudoku_hint_x_wing">X-Wing: um número forma um retângulo entre duas linhas.</string>
     <string name="sudoku_hint_swordfish">Peixe-espada: um número fica confinado em três linhas.</string>
     <string name="sudoku_hint_xy_wing">XY-Wing: três células de dois números eliminam um número.</string>
+    <string name="sudoku_help_1">Preencha a grade de modo que cada linha, coluna e bloco 3×3 tenha os dígitos de 1 a 9 uma única vez.</string>
+    <string name="sudoku_help_2">Selecione uma célula e toque em um dígito. Toque no mesmo dígito de novo para apagá-lo.</string>
+    <string name="sudoku_help_3">Ative Notas para anotar a lápis os dígitos possíveis de uma célula.</string>
+    <string name="sudoku_help_4">A dica funciona em etapas: primeiro onde olhar, depois o porquê e, por fim, ela faz a jogada.</string>
 </resources>

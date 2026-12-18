@@ -8,4 +8,8 @@
     <string name="switches_solved_message">Resolvido!</string>
     <string name="switches_name">Switches</string>
     <string name="switches_status">Jogadas %1$d · Par %2$d</string>
+    <string name="switches_help_1">Toque em um interruptor para invertê-lo e também os quatro ao lado: acima, abaixo, à esquerda e à direita.</string>
+    <string name="switches_help_2">Apague todos os interruptores para vencer.</string>
+    <string name="switches_help_3">O par é o menor número de toques que resolve o tabuleiro. Travou? A dica mostra qual interruptor tocar.</string>
+    <string name="switches_help_diagram">Tocar o interruptor do meio de um tabuleiro apagado acende ele e seus quatro vizinhos.</string>
 </resources>

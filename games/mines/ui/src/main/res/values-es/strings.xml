@@ -28,4 +28,9 @@
     <string name="mines_action_reveal">Descubrir</string>
     <string name="mines_action_chord">Descubrir vecinas</string>
     <string name="mines_a11y_too_many_flags">Tiene más banderas alrededor que su número</string>
+    <string name="mines_help_1">Toca una casilla para descubrirla. Si descubres una mina pierdes, pero puedes deshacer.</string>
+    <string name="mines_help_2">Un número indica cuántas minas tocan esa casilla, contando las diagonales.</string>
+    <string name="mines_help_3">Marca una mina con una bandera: mantén pulsada una casilla o cambia a Bandera.</string>
+    <string name="mines_help_4">Toca un número que tenga a su alrededor tantas banderas como indica para descubrir el resto de casillas vecinas.</string>
+    <string name="mines_help_5">Descubre todas las casillas sin mina para ganar. Ningún tablero exige adivinar.</string>
 </resources>

@@ -107,7 +107,7 @@ Check each licence and current version when adding, and the APK against the 8 MB
 | 2. Foundation (done 2026-12-13) | New tokens, full colour scheme, Inter, shapes, icons, launcher icon | M |
 | 3. Game frame (done 2026-12-13) | `:core:ui` scaffold, bottom bar, menu sheet, timer, status lines; migrate 4 games | L |
 | 4. Hub (done 2026-12-13) | Thumbnails, daily state, Continue card | M |
-| 5. Moments | Results sheet, how to play, motion | M |
+| 5. Moments (results sheet and how to play done 2026-12-17) | Results sheet (`ResultSheet`), how to play (`HowToPlay`, both in `:core:ui`), motion (left) | M |
 | 6. Per game | Mines numbers and Large cells; Sudoku counts and lock; Merge tile ramp | M |
 | 7. Rest | Stats page, About, High contrast, landscape/tablet | L |
 | 8. Verify | TalkBack walkthrough, frame benchmarks, store screenshots | M |

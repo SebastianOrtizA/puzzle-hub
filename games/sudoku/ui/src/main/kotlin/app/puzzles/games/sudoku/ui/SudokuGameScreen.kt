@@ -21,6 +21,7 @@ import app.puzzles.games.sudoku.SudokuState
 import app.puzzles.ui.GameAction
 import app.puzzles.ui.GameChrome
 import app.puzzles.ui.GameScaffold
+import app.puzzles.ui.HowToPlay
 import app.puzzles.ui.NewGameOption
 import app.puzzles.ui.hintAction
 import app.puzzles.ui.redoAction
@@ -87,6 +88,14 @@ fun SudokuGameScreen(
             GameAction(stringResource(R.string.sudoku_notes), DesignR.drawable.ic_edit, checked = notesMode) { notesMode = !notesMode },
         ),
         modifier = modifier,
+        howTo = HowToPlay(
+            listOf(
+                stringResource(R.string.sudoku_help_1),
+                stringResource(R.string.sudoku_help_2),
+                stringResource(R.string.sudoku_help_3),
+                stringResource(R.string.sudoku_help_4),
+            ),
+        ),
         hint = hintAction(!solved) { onHint() },
         over = solved,
         message = {

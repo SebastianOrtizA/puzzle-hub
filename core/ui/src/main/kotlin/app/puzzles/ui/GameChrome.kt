@@ -11,6 +11,11 @@ class GameChrome(
     val busy: Boolean = false,
     /** Time played, read again as it passes; null shows no timer. */
     val elapsed: (() -> Long)? = null,
+    /** What the results sheet shows when the game ends. */
+    val facts: ResultFacts = ResultFacts(),
+    /** The How to play sheet has been shown once; false opens it by itself. */
+    val helpSeen: Boolean = true,
+    val onHelpSeen: () -> Unit = {},
     val onBack: () -> Unit = {},
     val onDaily: () -> Unit = {},
     val onSettings: () -> Unit = {},
