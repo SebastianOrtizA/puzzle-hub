@@ -2,6 +2,9 @@
 <resources>
     <string name="settings_title">Paramètres</string>
     <string name="settings_back">Retour</string>
+    <string name="settings_group_appearance">Apparence</string>
+    <string name="settings_group_play">Jeu</string>
+    <string name="settings_group_accessibility">Accessibilité</string>
     <string name="settings_theme">Thème</string>
     <string name="settings_theme_system">Comme le système</string>
     <string name="settings_theme_light">Clair</string>

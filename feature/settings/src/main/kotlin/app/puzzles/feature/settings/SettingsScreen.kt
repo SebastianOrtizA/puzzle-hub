@@ -20,7 +20,10 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
@@ -57,6 +60,7 @@ fun SettingsRoute(onBack: () -> Unit, onAbout: () -> Unit, modifier: Modifier = 
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsScreen(
     settings: Settings,
@@ -70,48 +74,61 @@ fun SettingsScreen(
     modifier: Modifier = Modifier,
 ) {
     Surface(modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
-        Column(
-            Modifier.safeDrawingPadding().verticalScroll(rememberScrollState()).padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            IconButton(onClick = onBack) {
-                Icon(painterResource(DesignR.drawable.ic_arrow_back), stringResource(R.string.settings_back))
-            }
-            Text(
-                stringResource(R.string.settings_title),
-                Modifier.semantics { heading() },
-                style = MaterialTheme.typography.headlineMedium,
+        Column(Modifier.safeDrawingPadding()) {
+            TopAppBar(
+                title = { Text(stringResource(R.string.settings_title), Modifier.semantics { heading() }) },
+                navigationIcon = {
+                    IconButton(onClick = onBack) {
+                        Icon(painterResource(DesignR.drawable.ic_arrow_back), stringResource(R.string.settings_back))
+                    }
+                },
             )
-            Text(
-                stringResource(R.string.settings_theme),
-                Modifier.padding(top = 8.dp).semantics { heading() },
-                style = MaterialTheme.typography.titleMedium,
-            )
-            Column(Modifier.selectableGroup()) {
-                ThemeMode.entries.forEach { mode ->
-                    val selected = mode == settings.theme
-                    Row(
-                        Modifier.fillMaxWidth().heightIn(min = 48.dp)
-                            .selectable(selected = selected, role = Role.RadioButton) { onThemeChange(mode) },
-                        horizontalArrangement = Arrangement.spacedBy(12.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        RadioButton(selected = selected, onClick = null)
-                        Text(stringResource(mode.labelRes()))
+            Column(
+                Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                GroupHeading(R.string.settings_group_appearance)
+                Text(stringResource(R.string.settings_theme), style = MaterialTheme.typography.bodyLarge)
+                Column(Modifier.selectableGroup()) {
+                    ThemeMode.entries.forEach { mode ->
+                        val selected = mode == settings.theme
+                        Row(
+                            Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                                .selectable(selected = selected, role = Role.RadioButton) { onThemeChange(mode) },
+                            horizontalArrangement = Arrangement.spacedBy(12.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            RadioButton(selected = selected, onClick = null)
+                            Text(stringResource(mode.labelRes()))
+                        }
                     }
                 }
+                GroupHeading(R.string.settings_group_play)
+                SwitchRow(R.string.settings_timer, settings.showTimer, onShowTimerChange)
+                SwitchRow(R.string.settings_haptics, settings.haptics, onHapticsChange)
+                GroupHeading(R.string.settings_group_accessibility)
+                SwitchRow(R.string.settings_flag_warnings, settings.flagWarnings, onFlagWarningsChange)
+                SwitchRow(R.string.settings_large_cells, settings.largeCells, onLargeCellsChange)
+                HorizontalDivider(Modifier.padding(top = 8.dp))
+                Text(
+                    stringResource(R.string.settings_about),
+                    Modifier.fillMaxWidth().heightIn(min = 56.dp).clickable(role = Role.Button, onClick = onAbout)
+                        .wrapContentHeight(Alignment.CenterVertically),
+                    style = MaterialTheme.typography.bodyLarge,
+                )
             }
-            SwitchRow(R.string.settings_timer, settings.showTimer, onShowTimerChange)
-            SwitchRow(R.string.settings_haptics, settings.haptics, onHapticsChange)
-            SwitchRow(R.string.settings_flag_warnings, settings.flagWarnings, onFlagWarningsChange)
-            SwitchRow(R.string.settings_large_cells, settings.largeCells, onLargeCellsChange)
-            Text(
-                stringResource(R.string.settings_about),
-                Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(role = Role.Button, onClick = onAbout).wrapContentHeight(Alignment.CenterVertically),
-                style = MaterialTheme.typography.titleMedium,
-            )
         }
     }
+}
+
+@Composable
+private fun GroupHeading(@StringRes label: Int) {
+    Text(
+        stringResource(label),
+        Modifier.padding(top = 16.dp).semantics { heading() },
+        style = MaterialTheme.typography.titleSmall,
+        color = MaterialTheme.colorScheme.primary,
+    )
 }
 
 @Composable

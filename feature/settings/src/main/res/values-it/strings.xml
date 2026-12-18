@@ -2,6 +2,9 @@
 <resources>
     <string name="settings_title">Impostazioni</string>
     <string name="settings_back">Indietro</string>
+    <string name="settings_group_appearance">Aspetto</string>
+    <string name="settings_group_play">Gioco</string>
+    <string name="settings_group_accessibility">Accessibilità</string>
     <string name="settings_theme">Tema</string>
     <string name="settings_theme_system">Come il sistema</string>
     <string name="settings_theme_light">Chiaro</string>
