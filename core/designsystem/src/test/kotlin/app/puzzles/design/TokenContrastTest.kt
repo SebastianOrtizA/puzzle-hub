@@ -23,6 +23,10 @@ class TokenContrastTest {
             listOf(c.cellSelected, c.cellPeer).map { c.onSurfaceVariant to it }
     }
 
+    @Test fun mineNumbersAreReadableOnOpenCells() = check(TEXT) { c ->
+        listOf(c.numberN1, c.numberN2, c.numberN3, c.numberN4, c.numberN5, c.numberN6, c.numberN7, c.numberN8).map { it to c.boardBg }
+    }
+
     @Test fun majorBoardLinesStandOut() = check(MAJOR_LINE) { listOf(it.boardLineMajor to it.boardBg) }
 
     @Test fun minorBoardLinesStandOut() = check(MINOR_LINE) { listOf(it.boardLineMinor to it.boardBg) }

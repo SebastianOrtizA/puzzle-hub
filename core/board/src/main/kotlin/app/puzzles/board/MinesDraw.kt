@@ -64,10 +64,13 @@ private fun DrawScope.cover(topLeft: Offset, cell: Float, colors: PuzzleColors) 
     drawRoundRect(colors.cellHidden, topLeft + Offset(inset, inset), size, CornerRadius(cell * 0.12f))
 }
 
+/** One hue per count, so a number reads before it is parsed; the digit still carries the meaning. */
+private fun PuzzleColors.number(n: Int) = listOf(numberN1, numberN2, numberN3, numberN4, numberN5, numberN6, numberN7, numberN8)[(n - 1).coerceIn(0, 7)]
+
 /** A warned number is underlined as well as coloured; an empty cell that is warned shows its 0. */
 private fun DrawScope.number(number: Int, warned: Boolean, topLeft: Offset, cell: Float, colors: PuzzleColors, text: TextMeasurer) {
     if (number == 0 && !warned) return
-    val color = if (warned) colors.stateError else colors.cellGiven
+    val color = if (warned) colors.stateError else colors.number(number)
     // Sized from the cell, not the user's font scale: the digit has to fit its box.
     val style = TextStyle(fontFamily = PuzzleFontFamily, color = color, fontSize = (cell * 0.6f).toSp(), fontWeight = FontWeight.Bold)
     val layout = text.measure(number.toString(), style)

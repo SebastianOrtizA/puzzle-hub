@@ -55,9 +55,10 @@ data class GameKey(val gameId: String) : NavKey
 data object SettingsKey : NavKey
 
 @Composable
-fun AppNavigation(haptics: Boolean, flagWarnings: Boolean, showTimer: Boolean, helpSeen: Set<String>, onHelpSeen: (String) -> Unit) {
+fun AppNavigation(haptics: Boolean, flagWarnings: Boolean, largeCells: Boolean, showTimer: Boolean, helpSeen: Set<String>, onHelpSeen: (String) -> Unit) {
     // Nav entries are remembered, so they must read the setting through state to see a change.
     val warnFlags by rememberUpdatedState(flagWarnings)
+    val bigCells by rememberUpdatedState(largeCells)
     val timer by rememberUpdatedState(showTimer)
     val seen by rememberUpdatedState(helpSeen)
     val markSeen by rememberUpdatedState(onHelpSeen)
@@ -88,7 +89,7 @@ fun AppNavigation(haptics: Boolean, flagWarnings: Boolean, showTimer: Boolean, h
                 )
                 when (key.gameId) {
                     "sudoku" -> SudokuRoute(haptics, frame)
-                    "mines" -> MinesRoute(haptics, warnFlags, frame)
+                    "mines" -> MinesRoute(haptics, warnFlags, bigCells, frame)
                     "merge" -> MergeRoute(haptics, frame)
                     else -> SwitchesRoute(haptics, frame)
                 }
@@ -135,7 +136,7 @@ private fun SudokuRoute(haptics: Boolean, frame: FrameOptions, viewModel: Sudoku
 }
 
 @Composable
-private fun MinesRoute(haptics: Boolean, warnFlags: Boolean, frame: FrameOptions, viewModel: MinesViewModel = hiltViewModel()) {
+private fun MinesRoute(haptics: Boolean, warnFlags: Boolean, largeCells: Boolean, frame: FrameOptions, viewModel: MinesViewModel = hiltViewModel()) {
     val view = LocalView.current
     val onEvents = { events: List<GameEvent> -> if (haptics) view.performHaptic(events) }
     GameFrame(viewModel, frame) { history, chrome ->
@@ -147,6 +148,7 @@ private fun MinesRoute(haptics: Boolean, warnFlags: Boolean, frame: FrameOptions
             chrome = chrome,
             onEvents = onEvents,
             warnFlags = warnFlags,
+            largeCells = largeCells,
         )
     }
 }

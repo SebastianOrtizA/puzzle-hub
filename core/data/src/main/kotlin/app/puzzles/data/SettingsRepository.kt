@@ -23,6 +23,8 @@ data class Settings(
     val sounds: Boolean = false,
     /** Mines: mark opened numbers that have more flags around them than they count. */
     val flagWarnings: Boolean = false,
+    /** Mines: start zoomed in so that cells are at least 48 dp, and pan to reach the rest. */
+    val largeCells: Boolean = false,
     val showTimer: Boolean = true,
     /** Ids of the games whose How to play sheet has been shown once. */
     val helpSeen: Set<String> = emptySet(),
@@ -36,6 +38,7 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
             haptics = p[HAPTICS] ?: true,
             sounds = p[SOUNDS] ?: false,
             flagWarnings = p[FLAG_WARNINGS] ?: false,
+            largeCells = p[LARGE_CELLS] ?: false,
             showTimer = p[SHOW_TIMER] ?: true,
             helpSeen = p[HELP_SEEN] ?: emptySet(),
         )
@@ -57,6 +60,10 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
         store.edit { it[FLAG_WARNINGS] = enabled }
     }
 
+    suspend fun setLargeCells(enabled: Boolean) {
+        store.edit { it[LARGE_CELLS] = enabled }
+    }
+
     suspend fun setShowTimer(enabled: Boolean) {
         store.edit { it[SHOW_TIMER] = enabled }
     }
@@ -71,6 +78,7 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
         val HAPTICS = booleanPreferencesKey("haptics")
         val SOUNDS = booleanPreferencesKey("sounds")
         val FLAG_WARNINGS = booleanPreferencesKey("flagWarnings")
+        val LARGE_CELLS = booleanPreferencesKey("largeCells")
         val SHOW_TIMER = booleanPreferencesKey("showTimer")
         val HELP_SEEN = stringSetPreferencesKey("helpSeen")
     }

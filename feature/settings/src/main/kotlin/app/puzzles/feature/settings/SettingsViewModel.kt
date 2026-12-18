@@ -25,6 +25,10 @@ class SettingsViewModel @Inject constructor(private val repository: SettingsRepo
         viewModelScope.launch { repository.setShowTimer(enabled) }
     }
 
+    fun setLargeCells(enabled: Boolean) {
+        viewModelScope.launch { repository.setLargeCells(enabled) }
+    }
+
     fun setFlagWarnings(enabled: Boolean) {
         viewModelScope.launch { repository.setFlagWarnings(enabled) }
     }

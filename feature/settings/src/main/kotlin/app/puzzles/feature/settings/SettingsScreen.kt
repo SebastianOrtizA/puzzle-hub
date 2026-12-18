@@ -46,6 +46,7 @@ fun SettingsRoute(onBack: () -> Unit, modifier: Modifier = Modifier, viewModel: 
             viewModel::setTheme,
             viewModel::setHaptics,
             viewModel::setFlagWarnings,
+            viewModel::setLargeCells,
             viewModel::setShowTimer,
             onBack,
             modifier,
@@ -59,6 +60,7 @@ fun SettingsScreen(
     onThemeChange: (ThemeMode) -> Unit,
     onHapticsChange: (Boolean) -> Unit,
     onFlagWarningsChange: (Boolean) -> Unit,
+    onLargeCellsChange: (Boolean) -> Unit,
     onShowTimerChange: (Boolean) -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
@@ -98,6 +100,7 @@ fun SettingsScreen(
             SwitchRow(R.string.settings_timer, settings.showTimer, onShowTimerChange)
             SwitchRow(R.string.settings_haptics, settings.haptics, onHapticsChange)
             SwitchRow(R.string.settings_flag_warnings, settings.flagWarnings, onFlagWarningsChange)
+            SwitchRow(R.string.settings_large_cells, settings.largeCells, onLargeCellsChange)
         }
     }
 }

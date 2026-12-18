@@ -50,6 +50,7 @@ class MainActivity : ComponentActivity() {
             PuzzlesTheme(dark) { AppNavigation(
                     haptics = current.haptics,
                     flagWarnings = current.flagWarnings,
+                    largeCells = current.largeCells,
                     showTimer = current.showTimer,
                     helpSeen = current.helpSeen,
                     onHelpSeen = { id -> lifecycleScope.launch { settingsRepository.markHelpSeen(id) } },

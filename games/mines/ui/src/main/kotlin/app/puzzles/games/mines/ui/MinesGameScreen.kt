@@ -46,6 +46,7 @@ fun MinesGameScreen(
     chrome: GameChrome = GameChrome(),
     onEvents: (List<GameEvent>) -> Unit = {},
     warnFlags: Boolean = false,
+    largeCells: Boolean = false,
 ) {
     val state = history.current
     var flagMode by rememberSaveable { mutableStateOf(false) }
@@ -122,6 +123,7 @@ fun MinesGameScreen(
                 // Lambdas, not ::references: references to local functions compare equal across recompositions,
                 // so the board would go on calling the ones from its first composition.
                 warnFlags = warnFlags,
+                largeCells = largeCells,
                 callbacks = MinesBoardCallbacks({ onTap(it) }, { reveal(it) }, { flag(it) }),
                 modifier = Modifier.fillMaxSize().solvedWave(MinesEngine.isSolved(state)),
             )

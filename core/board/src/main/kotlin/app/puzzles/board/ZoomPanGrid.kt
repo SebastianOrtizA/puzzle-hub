@@ -36,7 +36,8 @@ fun rememberCellPx(cellSize: Dp): Float = with(LocalDensity.current) { cellSize.
  * A [cols] x [rows] board drawn on one Canvas with pinch-zoom, pan, tap and long-press.
  *
  * The transform is read only inside `graphicsLayer {}`, so pinch/pan never recomposes. The board starts
- * fitted to the viewport width and can zoom up to [maxZoom] times that. [draw] paints the cells in board
+ * fitted to the viewport width and can zoom up to [maxZoom] times that.
+ * A [startScale] above the fitted zoom (1 = [cellPx] per cell) opens the board zoomed in. [draw] paints the cells in board
  * space (cell `i` at `col * cellPx, row * cellPx`); [cellSemantics] emits one TalkBack node per cell
  * (see [CellSemanticsLayer] callers) laid out in row-major order over the canvas.
  */
@@ -48,6 +49,7 @@ fun ZoomPanGrid(
     description: String,
     modifier: Modifier = Modifier,
     maxZoom: Float = 4f,
+    startScale: Float = 0f,
     onTap: (Int) -> Unit = {},
     onLongPress: (Int) -> Unit = {},
     cellSemantics: @Composable (index: Int) -> Unit = {},
@@ -67,7 +69,7 @@ fun ZoomPanGrid(
             .clipToBounds()
             .onSizeChanged {
                 viewport = it
-                pz = if (pz.scale == 0f) PanZoom(it.width / boardW.toFloat(), 0f, 0f).fit() else pz.fit()
+                pz = if (pz.scale == 0f) PanZoom(maxOf(it.width / boardW.toFloat(), startScale), 0f, 0f).fit() else pz.fit()
             }
             .pointerInput(Unit) {
                 detectTransformGestures { centroid, pan, zoom, _ ->

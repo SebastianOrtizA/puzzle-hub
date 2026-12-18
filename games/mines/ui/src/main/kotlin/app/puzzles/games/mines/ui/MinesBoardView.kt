@@ -61,6 +61,7 @@ internal fun MinesBoardView(
     state: MinesState,
     hint: Set<Int>,
     warnFlags: Boolean,
+    largeCells: Boolean,
     callbacks: MinesBoardCallbacks,
     modifier: Modifier = Modifier,
 ) {
@@ -94,11 +95,12 @@ internal fun MinesBoardView(
     }
     CompositionLocalProvider(LocalViewConfiguration provides quickLongPress) {
         // A new size starts again from the fitted zoom.
-        key(state.width, state.height) {
+        key(state.width, state.height, largeCells) {
             ZoomPanGrid(
                 cols = state.width,
                 rows = state.height,
                 cellPx = rememberCellPx(DRAWN_CELL),
+                startScale = if (largeCells) 1f else 0f,
                 description = description,
                 modifier = modifier,
                 onTap = callbacks.onTap,

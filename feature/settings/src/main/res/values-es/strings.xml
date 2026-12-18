@@ -8,5 +8,6 @@
     <string name="settings_theme_dark">Oscuro</string>
     <string name="settings_haptics">Vibración</string>
     <string name="settings_flag_warnings">Minas: resaltar números con demasiadas banderas</string>
+    <string name="settings_large_cells">Minas: casillas grandes (con zoom, desplaza para moverte)</string>
     <string name="settings_timer">Mostrar cronómetro</string>
 </resources>
