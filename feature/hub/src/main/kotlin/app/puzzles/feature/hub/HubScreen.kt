@@ -29,6 +29,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -89,7 +91,7 @@ fun HubScreen(
                 item(span = { GridItemSpan(maxLineSpan) }) { ContinueCard(game, entry, showTimer, onOpenGame) }
             }
             item(span = { GridItemSpan(maxLineSpan) }) {
-                Text(stringResource(R.string.hub_all_games), style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.hub_all_games), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
             }
             items(state.games, key = { it.id }) { GameTile(it, state.dailies[it.id], onOpenGame, onOpenDaily) }
         }
@@ -100,7 +102,7 @@ fun HubScreen(
 private fun Header(state: HubUiState, onOpenStats: () -> Unit, onOpenSettings: () -> Unit) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
-            Text(stringResource(R.string.hub_title), style = MaterialTheme.typography.headlineMedium)
+            Text(stringResource(R.string.hub_title), Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineMedium)
             Text(
                 state.today.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG)),
                 style = MaterialTheme.typography.bodyMedium,
