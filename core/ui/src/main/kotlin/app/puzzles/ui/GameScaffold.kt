@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
@@ -63,7 +64,7 @@ private val SPACING = 12.dp
  * its input controls, a [message] under them and the bottom bar.
  *
  * With [scrolls] the whole middle scrolls; without it the board must take the height left (`weight(1f)`).
- * Once the game is [over] the hint's place in the bottom bar offers a new game.
+ * The bottom bar has four fixed slots: Undo, Redo, the game's own action and [hint].
  */
 @Composable
 @Suppress("LongParameterList")
@@ -89,12 +90,9 @@ fun GameScaffold(
     board: @Composable ColumnScope.() -> Unit,
 ) {
     var menu by rememberSaveable { mutableStateOf(false) }
-    val again = GameAction(stringResource(R.string.game_new), DesignR.drawable.ic_play_arrow) {
-        val only = newGame.singleOrNull()
-        if (only != null) only.start() else menu = true
-    }
-    val shown = actions + listOfNotNull(if (over) again else hint)
-    require(shown.size <= MAX_ACTIONS) { "The bottom bar holds $MAX_ACTIONS actions" }
+    require(actions.size < MAX_ACTIONS) { "The bottom bar holds Undo, Redo, one game action and Hint" }
+    // Fixed slots: Undo, Redo, the game's own action, Hint. An unused slot stays empty so nothing moves between games.
+    val shown = listOf(actions.getOrNull(0), actions.getOrNull(1), actions.getOrNull(2), hint)
     Scaffold(
         modifier = modifier.fillMaxSize(),
         topBar = { TopBar(title, level, chrome, onMenu = { menu = true }) },
@@ -216,11 +214,13 @@ private fun Timer(elapsed: () -> Long) {
 }
 
 @Composable
-private fun BottomBar(actions: List<GameAction>, enabled: Boolean) {
+private fun BottomBar(actions: List<GameAction?>, enabled: Boolean) {
     Surface(color = MaterialTheme.colorScheme.surfaceContainer) {
         val sides = WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom
         Row(Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.safeDrawing.only(sides))) {
-            for (action in actions) BarItem(action, enabled && action.enabled, Modifier.weight(1f))
+            for (action in actions) {
+                if (action == null) Spacer(Modifier.weight(1f)) else BarItem(action, enabled && action.enabled, Modifier.weight(1f))
+            }
         }
     }
 }
