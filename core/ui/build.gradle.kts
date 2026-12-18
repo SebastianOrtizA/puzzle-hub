@@ -26,6 +26,7 @@ dependencies {
     testImplementation(libs.roborazzi)
     testImplementation(libs.roborazzi.compose)
     testImplementation(libs.compose.ui.test)
+    testImplementation(libs.androidx.activity.compose)
     debugImplementation(platform(libs.compose.bom))
     debugImplementation(libs.compose.ui.test.manifest)
     implementation(platform(libs.compose.bom))
