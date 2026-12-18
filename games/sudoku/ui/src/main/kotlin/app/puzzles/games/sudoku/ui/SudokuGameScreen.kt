@@ -11,6 +11,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import app.puzzles.board.solvedWave
 import app.puzzles.core.designsystem.R as DesignR
 import app.puzzles.core.engine.game.GameEvent
 import app.puzzles.core.engine.game.History
@@ -108,6 +109,7 @@ fun SudokuGameScreen(
             selected = selected,
             hint = if (step >= HINT_SHOWN) hint?.cells.orEmpty().map { it.row * 9 + it.col }.toSet() else emptySet(),
             onTap = { selected = it },
+            modifier = Modifier.solvedWave(solved),
         )
         SudokuPad(enabled = selected != null && !solved, onDigit = ::onDigit)
     }

@@ -16,6 +16,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import app.puzzles.board.solvedWave
 import app.puzzles.core.engine.game.GameEvent
 import app.puzzles.core.engine.game.History
 import app.puzzles.games.mines.Difficulty
@@ -122,7 +123,7 @@ fun MinesGameScreen(
                 // so the board would go on calling the ones from its first composition.
                 warnFlags = warnFlags,
                 callbacks = MinesBoardCallbacks({ onTap(it) }, { reveal(it) }, { flag(it) }),
-                modifier = Modifier.fillMaxSize(),
+                modifier = Modifier.fillMaxSize().solvedWave(MinesEngine.isSolved(state)),
             )
         }
         TapMode(flagMode, onFlagMode = { flagMode = it })

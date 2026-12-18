@@ -8,6 +8,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import app.puzzles.board.solvedWave
 import app.puzzles.core.engine.game.GameEvent
 import app.puzzles.core.engine.game.History
 import app.puzzles.games.switches.SwitchesAction
@@ -71,6 +72,7 @@ fun SwitchesGameScreen(
         SwitchesBoardView(
             state = state,
             hintCell = hint?.cells?.firstOrNull()?.let { it.row * state.size + it.col },
+            modifier = Modifier.solvedWave(solved),
             onTap = { cell ->
                 val (next, reduction) = history.apply(SwitchesEngine, SwitchesAction.Tap(cell))
                 onHistoryChange(next)
