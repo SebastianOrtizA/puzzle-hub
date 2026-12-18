@@ -27,7 +27,9 @@ import app.puzzles.ui.GameChrome
 import app.puzzles.ui.GameScaffold
 import app.puzzles.ui.HowToPlay
 import app.puzzles.ui.NewGameOption
+import app.puzzles.ui.StatusStrip
 import app.puzzles.ui.hintAction
+import app.puzzles.ui.minesChip
 import app.puzzles.ui.redoAction
 import app.puzzles.ui.undoAction
 
@@ -111,7 +113,7 @@ fun MinesGameScreen(
         onUndoEnd = { onHistoryChange(history.undo(MinesEngine)) },
         scrolls = false,
         status = {
-            Text(stringResource(R.string.mines_left, state.minesLeft))
+            StatusStrip(listOf(minesChip(state.minesLeft)))
             // Always there, so that a message does not resize the board.
             Text(message?.let { stringResource(it) }.orEmpty())
         },

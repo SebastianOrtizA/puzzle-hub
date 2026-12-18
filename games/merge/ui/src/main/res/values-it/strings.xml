@@ -5,7 +5,6 @@
     <string name="merge_move_down">Sposta in basso</string>
     <string name="merge_move_left">Sposta a sinistra</string>
     <string name="merge_move_right">Sposta a destra</string>
-    <string name="merge_score">Punti: %1$d</string>
     <string name="merge_won_message">Hai raggiunto 2048! Continua.</string>
     <string name="merge_over_message">Nessuna mossa. Annulla o inizia una nuova partita.</string>
     <string name="merge_a11y_summary">Griglia %1$d per %2$d, %3$d punti, tessera più alta %4$d</string>

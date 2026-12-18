@@ -22,4 +22,8 @@
     <string name="game_how_to_play">How to play</string>
     <string name="help_title">How to play %1$s</string>
     <string name="help_got_it">Got it</string>
+    <string name="status_mines">Mines left</string>
+    <string name="status_moves">Moves</string>
+    <string name="status_par">Par</string>
+    <string name="status_filled">Filled</string>
 </resources>

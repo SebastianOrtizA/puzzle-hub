@@ -18,7 +18,10 @@ import app.puzzles.ui.GameChrome
 import app.puzzles.ui.GameScaffold
 import app.puzzles.ui.HowToPlay
 import app.puzzles.ui.NewGameOption
+import app.puzzles.ui.StatusStrip
 import app.puzzles.ui.hintAction
+import app.puzzles.ui.movesChip
+import app.puzzles.ui.parChip
 import app.puzzles.ui.redoAction
 import app.puzzles.ui.undoAction
 
@@ -62,7 +65,7 @@ fun SwitchesGameScreen(
         hint = hintAction(!solved) { hintedState = state },
         over = solved,
         status = {
-            if (par != null) Text(stringResource(R.string.switches_status, history.cursor, par))
+            StatusStrip(listOfNotNull(movesChip(history.cursor), par?.let { parChip(it) }))
         },
         message = {
             if (hint != null) Text(resolveKey(hint.reasonKey))

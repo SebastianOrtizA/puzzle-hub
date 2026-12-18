@@ -5,7 +5,6 @@
     <string name="merge_move_down">Mover abajo</string>
     <string name="merge_move_left">Mover a la izquierda</string>
     <string name="merge_move_right">Mover a la derecha</string>
-    <string name="merge_score">Puntos: %1$d</string>
     <string name="merge_won_message">¡Llegaste a 2048! Sigue jugando.</string>
     <string name="merge_over_message">No quedan movimientos. Deshaz o empieza otra partida.</string>
     <string name="merge_a11y_summary">Tablero de %1$d por %2$d, %3$d puntos, ficha mayor %4$d</string>

@@ -5,7 +5,6 @@
     <string name="mines_medium">Medio</string>
     <string name="mines_expert">Experto</string>
     <string name="mines_flag_mode">Bandera</string>
-    <string name="mines_left">Minas restantes: %1$d</string>
     <string name="mines_start">Toca una casilla para empezar.</string>
     <string name="mines_solved_message">¡Despejado!</string>
     <string name="mines_lost_message">Has pisado una mina. Deshaz para seguir jugando.</string>

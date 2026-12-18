@@ -22,4 +22,8 @@
     <string name="game_how_to_play">Come si gioca</string>
     <string name="help_title">Come si gioca a %1$s</string>
     <string name="help_got_it">Capito</string>
+    <string name="status_mines">Mine rimaste</string>
+    <string name="status_moves">Mosse</string>
+    <string name="status_par">Par</string>
+    <string name="status_filled">Compilate</string>
 </resources>

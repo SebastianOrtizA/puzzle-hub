@@ -22,4 +22,8 @@
     <string name="game_how_to_play">Como jogar</string>
     <string name="help_title">Como jogar %1$s</string>
     <string name="help_got_it">Entendi</string>
+    <string name="status_mines">Minas restantes</string>
+    <string name="status_moves">Jogadas</string>
+    <string name="status_par">Par</string>
+    <string name="status_filled">Preenchidas</string>
 </resources>

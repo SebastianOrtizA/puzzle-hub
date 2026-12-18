@@ -7,7 +7,6 @@
     <string name="switches_hint_tap">Tap the highlighted switch.</string>
     <string name="switches_solved_message">Solved!</string>
     <string name="switches_name">Switches</string>
-    <string name="switches_status">Moves %1$d · Par %2$d</string>
     <string name="switches_help_1">Tap a switch to flip it and the four switches next to it: above, below, left and right.</string>
     <string name="switches_help_2">Turn every switch off to win.</string>
     <string name="switches_help_3">Par is the fewest taps that can solve the board. Stuck? Hint shows which switch to tap.</string>

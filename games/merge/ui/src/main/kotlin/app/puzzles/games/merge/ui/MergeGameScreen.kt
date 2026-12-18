@@ -41,7 +41,10 @@ import app.puzzles.ui.GameChrome
 import app.puzzles.ui.GameScaffold
 import app.puzzles.ui.HowToPlay
 import app.puzzles.ui.NewGameOption
+import app.puzzles.ui.StatusStrip
+import app.puzzles.ui.bestChip
 import app.puzzles.ui.redoAction
+import app.puzzles.ui.scoreChip
 import app.puzzles.ui.undoAction
 import kotlin.math.abs
 
@@ -133,7 +136,8 @@ fun MergeGameScreen(
         score = state.score.toLong(),
         scrolls = false,
         status = {
-            Text(stringResource(R.string.merge_score, state.score), style = MaterialTheme.typography.titleLarge)
+            val score = state.score.toLong()
+            StatusStrip(listOf(scoreChip(score), bestChip(maxOf(chrome.facts.bestScore ?: 0L, score))))
             if (MergeEngine.isOver(state)) {
                 Text(stringResource(R.string.merge_over_message))
             } else if (MergeEngine.isSolved(state)) {

@@ -24,6 +24,8 @@ import app.puzzles.ui.GameChrome
 import app.puzzles.ui.GameScaffold
 import app.puzzles.ui.HowToPlay
 import app.puzzles.ui.NewGameOption
+import app.puzzles.ui.StatusStrip
+import app.puzzles.ui.filledChip
 import app.puzzles.ui.hintAction
 import app.puzzles.ui.redoAction
 import app.puzzles.ui.undoAction
@@ -114,6 +116,7 @@ fun SudokuGameScreen(
         ),
         hint = hintAction(!solved) { onHint() },
         over = solved,
+        status = { StatusStrip(listOf(filledChip(state.values.count { it != 0 }, state.values.size))) },
         message = {
             if (hint != null) Text(stringResource(hintRes(hint.reasonKey)))
             if (solved) Text(stringResource(R.string.sudoku_solved_message))

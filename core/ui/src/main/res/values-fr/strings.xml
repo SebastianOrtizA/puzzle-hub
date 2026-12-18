@@ -22,4 +22,8 @@
     <string name="game_how_to_play">Règles du jeu</string>
     <string name="help_title">Règles de %1$s</string>
     <string name="help_got_it">Compris</string>
+    <string name="status_mines">Mines restantes</string>
+    <string name="status_moves">Coups</string>
+    <string name="status_par">Par</string>
+    <string name="status_filled">Remplies</string>
 </resources>

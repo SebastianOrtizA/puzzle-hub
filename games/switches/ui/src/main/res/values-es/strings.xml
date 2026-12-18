@@ -7,7 +7,6 @@
     <string name="switches_hint_tap">Toca el interruptor resaltado.</string>
     <string name="switches_solved_message">¡Resuelto!</string>
     <string name="switches_name">Switches</string>
-    <string name="switches_status">Movimientos %1$d · Par %2$d</string>
     <string name="switches_help_1">Toca un interruptor para cambiarlo a él y a los cuatro que tiene al lado: arriba, abajo, izquierda y derecha.</string>
     <string name="switches_help_2">Apaga todos los interruptores para ganar.</string>
     <string name="switches_help_3">El par es el menor número de toques que resuelve el tablero. ¿Atascado? La pista te dice qué interruptor tocar.</string>
