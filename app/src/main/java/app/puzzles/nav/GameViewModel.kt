@@ -170,6 +170,11 @@ abstract class GameViewModel<S : Any, A : Any, C : Any>(
         }
     }
 
+    /** Opens today's daily, resuming it if it is already there; unlike [onDaily] it never goes back to the free game. */
+    fun showDaily() {
+        if (!daily || session(daily = true)?.meta?.epochDay != today()) onDaily()
+    }
+
     /** Puts back the free game that New game replaced, and the daily on screen if it was started from there. */
     fun undoNewGame() {
         val old = replaced ?: return

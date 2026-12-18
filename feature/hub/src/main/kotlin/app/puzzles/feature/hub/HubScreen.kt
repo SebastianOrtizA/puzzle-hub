@@ -7,9 +7,11 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -45,6 +47,7 @@ import app.puzzles.core.designsystem.R as DesignR
 fun HubRoute(
     showTimer: Boolean,
     onOpenGame: (String) -> Unit,
+    onOpenDaily: (String) -> Unit,
     onOpenSettings: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: HubViewModel = hiltViewModel(),
@@ -56,7 +59,7 @@ fun HubRoute(
         lifecycle.addObserver(observer)
         onDispose { lifecycle.removeObserver(observer) }
     }
-    HubScreen(state, showTimer, onOpenGame, onOpenSettings, modifier)
+    HubScreen(state, showTimer, onOpenGame, onOpenDaily, onOpenSettings, modifier)
 }
 
 @Composable
@@ -64,6 +67,7 @@ fun HubScreen(
     state: HubUiState,
     showTimer: Boolean,
     onOpenGame: (String) -> Unit,
+    onOpenDaily: (String) -> Unit,
     onOpenSettings: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -85,7 +89,7 @@ fun HubScreen(
             item(span = { GridItemSpan(maxLineSpan) }) {
                 Text(stringResource(R.string.hub_all_games), style = MaterialTheme.typography.titleMedium)
             }
-            items(state.games, key = { it.id }) { GameTile(it, state.dailies[it.id], onOpenGame) }
+            items(state.games, key = { it.id }) { GameTile(it, state.dailies[it.id], onOpenGame, onOpenDaily) }
         }
     }
 }
@@ -136,7 +140,7 @@ private fun ContinueCard(game: HubGame, entry: HubEntry, showTimer: Boolean, onO
 }
 
 @Composable
-private fun GameTile(game: HubGame, dailyDone: Boolean?, onOpenGame: (String) -> Unit) {
+private fun GameTile(game: HubGame, dailyDone: Boolean?, onOpenGame: (String) -> Unit, onOpenDaily: (String) -> Unit) {
     val accent = game.accent(LocalPuzzleColors.current)
     Card(onClick = { onOpenGame(game.id) }, modifier = Modifier.fillMaxWidth()) {
         Column(
@@ -152,12 +156,21 @@ private fun GameTile(game: HubGame, dailyDone: Boolean?, onOpenGame: (String) ->
                 true -> R.string.hub_daily_done
             }
             // The words carry the state; the accent only draws the eye to a finished one.
-            Text(
-                stringResource(status),
-                style = MaterialTheme.typography.bodySmall,
-                color = if (dailyDone == true) accent else MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Center,
-            )
+            // One tap starts or resumes the daily; the tile around it opens the game as it was left.
+            Surface(
+                onClick = { onOpenDaily(game.id) },
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                shape = MaterialTheme.shapes.small,
+                color = MaterialTheme.colorScheme.surface,
+            ) {
+                Text(
+                    stringResource(status),
+                    modifier = Modifier.wrapContentHeight(Alignment.CenterVertically).padding(horizontal = 8.dp, vertical = 6.dp),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = if (dailyDone == true) accent else MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center,
+                )
+            }
         }
     }
 }

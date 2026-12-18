@@ -41,6 +41,7 @@ class HubScreenshotTest {
             HubUiState(games, entry, games.first(), LocalDate.of(2026, 1, 15), mapOf("a" to false, "b" to true)),
             showTimer = true,
             onOpenGame = {},
+            onOpenDaily = {},
             onOpenSettings = {},
         )
     }

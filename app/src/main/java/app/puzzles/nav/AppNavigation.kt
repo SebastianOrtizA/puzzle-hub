@@ -14,8 +14,11 @@ import androidx.compose.material3.SnackbarDuration
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalView
@@ -49,7 +52,7 @@ import kotlinx.serialization.Serializable
 data object HubKey : NavKey
 
 @Serializable
-data class GameKey(val gameId: String) : NavKey
+data class GameKey(val gameId: String, val daily: Boolean = false) : NavKey
 
 @Serializable
 data object SettingsKey : NavKey
@@ -75,6 +78,7 @@ fun AppNavigation(haptics: Boolean, flagWarnings: Boolean, largeCells: Boolean, 
                 HubRoute(
                     showTimer = timer,
                     onOpenGame = { backStack.add(GameKey(it)) },
+                    onOpenDaily = { backStack.add(GameKey(it, daily = true)) },
                     onOpenSettings = { backStack.add(SettingsKey) },
                 )
             }
@@ -86,6 +90,7 @@ fun AppNavigation(haptics: Boolean, flagWarnings: Boolean, largeCells: Boolean, 
                     onHelpSeen = { markSeen(it) },
                     onBack = { backStack.removeLastOrNull() },
                     onSettings = { backStack.add(SettingsKey) },
+                    openDaily = key.daily,
                 )
                 when (key.gameId) {
                     "sudoku" -> SudokuRoute(haptics, frame)
@@ -105,6 +110,8 @@ private class FrameOptions(
     val onHelpSeen: (String) -> Unit,
     val onBack: () -> Unit,
     val onSettings: () -> Unit,
+    /** The Hub asked for today's daily rather than the game as it was left. */
+    val openDaily: Boolean = false,
 )
 
 @Composable
@@ -177,6 +184,12 @@ private fun <S : Any, A : Any> GameFrame(
     screen: @Composable (History<S, A>, GameChrome) -> Unit,
 ) {
     val scope = rememberCoroutineScope()
+    // Once per visit: saved, so that coming back after process death does not switch games again.
+    var dailyAsked by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(frame.openDaily) {
+        if (frame.openDaily && !dailyAsked) viewModel.showDaily()
+        dailyAsked = true
+    }
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     DisposableEffect(lifecycle) {
         fun hide() {

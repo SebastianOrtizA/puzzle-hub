@@ -120,6 +120,21 @@ class GameViewModelTest {
         assertEquals(listOf(false), results.rows.map { it.won })
     }
 
+    @Test fun showDailyOpensTheDailyAndNeverLeavesIt() {
+        val model = open()
+        assertEquals(false, model.daily)
+
+        model.showDaily()
+        assertEquals(true, model.daily)
+        model.tap()
+        val played = model.board
+
+        model.showDaily()
+
+        assertEquals(true, model.daily)
+        assertEquals(played, model.board)
+    }
+
     @Test fun theHubLearnsHowFarTodaysDailyHasGot() {
         val model = open()
         val hub = HubStore(folder.root)
