@@ -126,6 +126,7 @@ fun SudokuGameScreen(
             state = state,
             selected = selected,
             hint = if (step >= HINT_SHOWN) hint?.cells.orEmpty().map { it.row * 9 + it.col }.toSet() else emptySet(),
+            hintTarget = if (step >= HINT_SHOWN) hint?.cells?.lastOrNull()?.let { it.row * 9 + it.col } else null,
             onTap = { onCell(it) },
             modifier = Modifier.solvedWave(solved),
         )

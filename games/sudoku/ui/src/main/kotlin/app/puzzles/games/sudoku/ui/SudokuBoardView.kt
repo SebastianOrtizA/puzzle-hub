@@ -29,12 +29,20 @@ private const val TEXT_CACHE = 64
 
 /** Sudoku board: a pure function of its arguments to drawing, plus one TalkBack node per cell. */
 @Composable
-fun SudokuBoardView(state: SudokuState, selected: Int?, hint: Set<Int>, onTap: (Int) -> Unit, modifier: Modifier = Modifier) {
+fun SudokuBoardView(
+    state: SudokuState,
+    selected: Int?,
+    hint: Set<Int>,
+    onTap: (Int) -> Unit,
+    modifier: Modifier = Modifier,
+    hintTarget: Int? = null,
+) {
     val colors = LocalPuzzleColors.current
     val text = rememberTextMeasurer(TEXT_CACHE)
     val model = SudokuBoardModel(state.givens, state.values, state.notes, SudokuEngine.conflicts(state), selected, hint)
     val description = SudokuEngine.describe(state).summary.resolve()
     val hinted = stringResource(R.string.sudoku_a11y_hinted)
+    val target = stringResource(R.string.sudoku_a11y_hint_target)
     BoxWithConstraints(modifier.fillMaxWidth()) {
         ZoomPanGrid(
             cols = SIDE,
@@ -51,7 +59,7 @@ fun SudokuBoardView(state: SudokuState, selected: Int?, hint: Set<Int>, onTap: (
                         contentDescription = label
                         role = Role.Button
                         this.selected = i == selected
-                        if (i in hint) stateDescription = hinted
+                        if (i in hint) stateDescription = if (i == hintTarget) target else hinted
                         onClick { onTap(i); true }
                     },
                 )

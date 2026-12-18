@@ -16,6 +16,7 @@
     <string name="sudoku_a11y_cell_empty">Row %1$d, column %2$d, empty</string>
     <string name="sudoku_a11y_cell_notes">Row %1$d, column %2$d, notes %3$s</string>
     <string name="sudoku_a11y_hinted">Highlighted by the hint</string>
+    <string name="sudoku_a11y_hint_target">Hint: this is the target cell</string>
     <string name="sudoku_hint_wrong">This digit is wrong.</string>
     <string name="sudoku_hint_hidden_single">Hidden single: a digit fits only one cell in a row, column or box.</string>
     <string name="sudoku_hint_naked_single">Naked single: only one digit fits this cell.</string>

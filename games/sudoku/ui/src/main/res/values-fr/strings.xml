@@ -16,6 +16,7 @@
     <string name="sudoku_a11y_cell_empty">Ligne %1$d, colonne %2$d, vide</string>
     <string name="sudoku_a11y_cell_notes">Ligne %1$d, colonne %2$d, notes %3$s</string>
     <string name="sudoku_a11y_hinted">Mise en évidence par l\'indice</string>
+    <string name="sudoku_a11y_hint_target">Indice : c\'est la case visée</string>
     <string name="sudoku_hint_wrong">Ce chiffre est faux.</string>
     <string name="sudoku_hint_hidden_single">Single caché : un chiffre n\'a qu\'une case possible dans une ligne, colonne ou région.</string>
     <string name="sudoku_hint_naked_single">Single nu : un seul chiffre convient à cette case.</string>

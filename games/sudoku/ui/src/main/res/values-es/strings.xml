@@ -16,6 +16,7 @@
     <string name="sudoku_a11y_cell_empty">Fila %1$d, columna %2$d, vacía</string>
     <string name="sudoku_a11y_cell_notes">Fila %1$d, columna %2$d, notas %3$s</string>
     <string name="sudoku_a11y_hinted">Resaltada por la pista</string>
+    <string name="sudoku_a11y_hint_target">Pista: esta es la casilla objetivo</string>
     <string name="sudoku_hint_wrong">Este número es incorrecto.</string>
     <string name="sudoku_hint_hidden_single">Único oculto: un número solo cabe en una casilla de la fila, columna o caja.</string>
     <string name="sudoku_hint_naked_single">Único desnudo: en esta casilla solo cabe un número.</string>

@@ -16,6 +16,7 @@
     <string name="sudoku_a11y_cell_empty">Linha %1$d, coluna %2$d, vazia</string>
     <string name="sudoku_a11y_cell_notes">Linha %1$d, coluna %2$d, notas %3$s</string>
     <string name="sudoku_a11y_hinted">Destacada pela dica</string>
+    <string name="sudoku_a11y_hint_target">Dica: esta é a célula alvo</string>
     <string name="sudoku_hint_wrong">Este número está errado.</string>
     <string name="sudoku_hint_hidden_single">Único oculto: um número só cabe em uma célula da linha, coluna ou bloco.</string>
     <string name="sudoku_hint_naked_single">Único exposto: só um número cabe nesta célula.</string>

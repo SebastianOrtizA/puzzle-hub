@@ -16,6 +16,7 @@
     <string name="sudoku_a11y_cell_empty">Riga %1$d, colonna %2$d, vuota</string>
     <string name="sudoku_a11y_cell_notes">Riga %1$d, colonna %2$d, note %3$s</string>
     <string name="sudoku_a11y_hinted">Evidenziata dall\'aiuto</string>
+    <string name="sudoku_a11y_hint_target">Aiuto: questa è la cella di destinazione</string>
     <string name="sudoku_hint_wrong">Questo numero è sbagliato.</string>
     <string name="sudoku_hint_hidden_single">Singolo nascosto: un numero può stare in una sola casella di riga, colonna o riquadro.</string>
     <string name="sudoku_hint_naked_single">Singolo nudo: in questa casella può andare un solo numero.</string>
