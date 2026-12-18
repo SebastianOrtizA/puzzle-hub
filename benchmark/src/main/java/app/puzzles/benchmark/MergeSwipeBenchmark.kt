@@ -7,16 +7,19 @@ import androidx.benchmark.macro.junit4.MacrobenchmarkRule
 import org.junit.Rule
 import org.junit.Test
 
-/** Go/no-go criterion 4: 100 ms tile slide at 60 fps. Judge from FrameTimeline jank_type in the trace. */
-class SlideBenchmark {
+/**
+ * Frame time of Merge slide and merge animations on the real board. Judge from FrameTimeline jank_type in the trace.
+ * Run it at animation scales 0.5, 1 and 2 (`adb shell settings put global animator_duration_scale <n>`).
+ */
+class MergeSwipeBenchmark {
     @get:Rule val rule = MacrobenchmarkRule()
 
-    @Test fun slide() = rule.measureRepeated(
+    @Test fun swipes() = rule.measureRepeated(
         packageName = TARGET_PACKAGE,
         metrics = listOf(FrameTimingMetric()),
         compilationMode = CompilationMode.Partial(),
         startupMode = StartupMode.WARM,
-        iterations = 3,
-        setupBlock = { pressHome(); startActivityAndWait() },
-    ) { device.slideTiles() }
+        iterations = 5,
+        setupBlock = { pressHome(); startActivityAndWait(); device.openMerge() },
+    ) { device.mergeSwipes() }
 }

@@ -7,7 +7,7 @@ import androidx.benchmark.macro.junit4.MacrobenchmarkRule
 import org.junit.Rule
 import org.junit.Test
 
-/** Go/no-go criterion 2: pinch/pan on the 30x16 board, <= 1% janky frames (read frameOverrunMs / janky %). */
+/** Frame time of pinch and pan on the real Mines board. Judge from FrameTimeline jank_type in the trace. */
 class MinesGestureBenchmark {
     @get:Rule val rule = MacrobenchmarkRule()
 
@@ -17,6 +17,6 @@ class MinesGestureBenchmark {
         compilationMode = CompilationMode.Partial(),
         startupMode = StartupMode.WARM,
         iterations = 8,
-        setupBlock = { pressHome(); startActivityAndWait() },
+        setupBlock = { pressHome(); startActivityAndWait(); device.openMines() },
     ) { device.minesGestures() }
 }

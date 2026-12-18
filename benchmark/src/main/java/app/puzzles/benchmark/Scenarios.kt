@@ -1,41 +1,103 @@
 package app.puzzles.benchmark
 
+import android.graphics.Point
 import androidx.test.uiautomator.By
-import androidx.test.uiautomator.Direction
 import androidx.test.uiautomator.UiDevice
+import androidx.test.uiautomator.Until
 
 const val TARGET_PACKAGE = "app.puzzles"
 
-/** Pinch in/out and pan across the mock Mines board (the screen shown at launch). */
+private const val WAIT_MS = 5_000L
+private const val SWIPES = 40
+private const val SWIPE_STEPS = 10
+private const val MERGE_SIZE = 4
+
+/** Brings the Hub to the front from wherever the app was left, opens [game] and waits until its board is on screen. */
+fun UiDevice.openGame(game: String, boardMarker: androidx.test.uiautomator.BySelector) {
+    var backs = 0
+    while (!hasObject(By.text("All games")) && backs++ < 3) {
+        pressBack()
+        waitForIdle()
+    }
+    // The tile may be below the fold: scroll the Hub until it shows.
+    var scrolls = 0
+    while (!hasObject(By.text(game)) && scrolls++ < 4) {
+        swipe(displayWidth / 2, displayHeight * 3 / 4, displayWidth / 2, displayHeight / 4, SWIPE_STEPS * 2)
+        waitForIdle()
+    }
+    (findObject(By.text(game)) ?: error("$game tile not found on the Hub")).click()
+    // The first visit opens the how-to sheet over the board.
+    val deadline = System.currentTimeMillis() + WAIT_MS
+    while (!hasObject(boardMarker)) {
+        findObject(By.text("Got it"))?.click()
+        check(System.currentTimeMillis() < deadline) { "$game board did not appear" }
+        waitForIdle()
+    }
+}
+
+/** Starts a new game from the menu, so every iteration plays a fresh board (a lost or stuck one would hide the animation). */
+private fun UiDevice.startNewGame(label: String) {
+    (wait(Until.findObject(By.desc("More options")), WAIT_MS) ?: error("Menu button not found")).click()
+    wait(Until.hasObject(By.text("New game")), WAIT_MS)
+    // The level also shows in the top bar behind the sheet, so take the last match.
+    (findObjects(By.text(label)).lastOrNull() ?: error("New game entry $label not found")).click()
+    waitForIdle()
+}
+
+/** The biggest board: 16 by 30. */
+fun UiDevice.openMines() {
+    openGame("Mines", By.descStartsWith("Minefield"))
+    startNewGame("Expert")
+}
+
+fun UiDevice.openMerge() {
+    openGame("Merge", By.descStartsWith("Row 1, column 1,"))
+    startNewGame("4\u00d74")
+}
+
+/** Starts the game with a tap, then pinches in, pans and pinches out three times. Run after [openMines]. */
 fun UiDevice.minesGestures() {
-    val board = wait(androidx.test.uiautomator.Until.findObject(By.descStartsWith("Mines board")), 5_000)
-        ?: error("Mines board not found")
+    val board = wait(Until.findObject(By.descStartsWith("Minefield")), WAIT_MS) ?: error("Mines board not found")
+    // A real, started board: the first tap generates it and opens an area.
+    board.click()
+    waitForIdle()
+    // Zooming in leaves fewer cells on screen.
+    fun visibleCells() = findObjects(By.descStartsWith("Row ")).size
+    val before = visibleCells()
     repeat(3) {
         board.pinchOpen(0.6f, 800)
-        board.drag(android.graphics.Point(board.visibleCenter.x - 200, board.visibleCenter.y), 400)
+        if (it == 0) {
+            waitForIdle()
+            val after = visibleCells()
+            check(after < before) { "Pinch did not zoom the board ($before cells -> $after)" }
+        }
+        board.drag(Point(board.visibleCenter.x - 200, board.visibleCenter.y), 400)
         board.pinchClose(0.6f, 800)
     }
 }
 
-/** Open the Slide tab and slide bottom-row tiles left then right, 150 ms apart (slide itself is 100 ms). */
-fun UiDevice.slideTiles() {
-    wait(androidx.test.uiautomator.Until.findObject(By.text("Slide")), 5_000)?.click() ?: error("Slide tab not found")
-    val b = wait(androidx.test.uiautomator.Until.findObject(By.descStartsWith("Slide board")), 5_000)
-        ?.visibleBounds ?: error("Slide board not found")
-    fun moves() = findObject(By.descStartsWith("Slide board"))?.contentDescription
-        ?.substringAfter("by 4, ")?.substringBefore(" moves")?.toIntOrNull()
-    val before = moves() ?: 0
-    val cell = b.width() / 4
-    fun tap(col: Int) {
-        click(b.left + col * cell + cell / 2, b.top + 3 * cell + cell / 2)
+/** Swipes the Merge board left, up, right, down in turn, with a short pause so each 100 ms slide finishes. Run after [openMerge]. */
+fun UiDevice.mergeSwipes() {
+    val first = wait(Until.findObject(By.descStartsWith("Row 1, column 1,")), WAIT_MS) ?: error("Merge board not found")
+    val cell = first.visibleBounds
+    val size = cell.height()
+    val left = cell.left
+    val top = cell.top
+    val span = size * MERGE_SIZE
+    val centre = Point(left + span / 2, top + span / 2)
+    val reach = span / 3
+    fun board() = (1..MERGE_SIZE).joinToString { r -> (1..MERGE_SIZE).joinToString { c -> findObject(By.descStartsWith("Row $r, column $c,"))?.contentDescription.orEmpty() } }
+    val before = board()
+    repeat(SWIPES) {
+        val (dx, dy) = when (it % 4) {
+            0 -> -reach to 0
+            1 -> 0 to -reach
+            2 -> reach to 0
+            else -> 0 to reach
+        }
+        swipe(centre.x - dx, centre.y - dy, centre.x + dx, centre.y + dy, SWIPE_STEPS)
         Thread.sleep(150)
     }
-    // Blank starts at column 3 of the bottom row. Tapping the cell next to it slides that tile in.
-    repeat(4) {
-        for (c in 2 downTo 0) tap(c)   // blank walks left
-        for (c in 1..3) tap(c)         // blank walks back right
-    }
-    // Self-check: a silent mis-tap would otherwise produce a "passing" benchmark with no slides in it.
-    val done = (moves() ?: 0) - before
-    check(done >= 24) { "Expected >= 24 slides, board recorded $done" }
+    // A silent mis-swipe would otherwise produce a "passing" benchmark with no slides in it.
+    check(board() != before) { "No swipe changed the Merge board" }
 }

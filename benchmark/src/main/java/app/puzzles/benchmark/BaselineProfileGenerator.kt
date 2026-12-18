@@ -10,6 +10,9 @@ class BaselineProfileGenerator {
     @Test fun generate() = rule.collect(TARGET_PACKAGE) {
         pressHome()
         startActivityAndWait()
+        device.openMines()
         device.minesGestures()
+        device.openMerge()
+        device.mergeSwipes()
     }
 }
