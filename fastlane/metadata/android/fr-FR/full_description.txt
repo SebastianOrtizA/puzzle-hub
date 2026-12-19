@@ -1,0 +1,23 @@
+Des jeux de logique classiques dans une application calme et rapide. Sans publicité, sans traqueurs, sans compte, sans connexion internet.
+
+LES JEUX
+• Sudoku : quatre niveaux, notes au crayon, indices pas à pas
+• Mines : une grille qui n’oblige jamais à deviner, zoom et déplacement, ouverture en chaîne, drapeaux
+• Merge : glissez pour fusionner les tuiles, grilles de 4×4 à 6×6, meilleurs scores
+• Switches : changez un interrupteur et ses voisins suivent ; allumez-les tous
+
+DANS CHAQUE JEU
+• Un défi quotidien, le même pour tous, avec séries et calendrier mensuel
+• Annuler et rétablir sans limite, et annuler une nouvelle partie lancée par erreur
+• Des indices qui expliquent la prochaine étape
+• Votre partie est enregistrée automatiquement et vous attend là où vous l’avez laissée
+• Statistiques par niveau de difficulté
+• Thèmes clair et sombre, grand texte, chronomètre et vibration en option
+• Sauvegarde de vos résultats et réglages dans un fichier, à restaurer quand vous voulez
+• Disponible en français, anglais, espagnol, portugais (Brésil) et italien
+
+CONFIDENTIEL PAR CONCEPTION
+L’application ne se connecte jamais à internet. Aucune statistique d’usage, aucun compte. Vos parties et résultats restent sur votre appareil.
+
+LOGICIEL LIBRE
+Sous licence GNU AGPL 3.0. Code source : https://github.com/SebastianOrtizA/puzzle-hub

@@ -41,6 +41,8 @@ If (3) fails → `ExploreByTouchHelper` fallback; if (6) fails badly → Flutter
 
 **Merge UI** (`:games:merge:ui`) is in and wired into the app: swipe anywhere, arrow keys, TalkBack move actions, 100 ms slide and 120 ms merge pop, board sizes, daily (4x4), best score in the stats line (stats DB v2), screenshot and swipe tests. Verified on the emulator, including process kill. A game counts in the stats when it is lost or abandoned; a daily win is reaching the 2048 tile. Missing for the definition of done: TalkBack walkthrough, frame-time benchmark, store screenshots.
 
+**Store listings (2026-12-19):** drafts in `fastlane/metadata/android/<locale>/` for en-US, es-ES, pt-BR, fr-FR, it-IT (title is the placeholder "Puzzles" until the name is final; short descriptions are at or under 80 characters; no screenshots yet; no accessibility claim until the TalkBack walkthrough passes).
+
 **Backup (2026-12-19):** Settings has Save/Restore a backup (`:core:data` `Backup.kt`: zip with `backup.json`, format 1, holds stats results + settings, not saves; import merges results without duplicates and replaces settings; tests in `BackupTest`; not yet tried on a device).
 
 **Next (proposed):** Tier A of `docs/improvement-plan-2027.md` (A1–A12: bottom-anchored board, fixed bottom-bar slots, status strip, daily in one tap, Stats + About, settings groups, TalkBack walkthrough and frame benchmarks as hard gates), then M4 (release). Tier A may move v1.0 by 1–2 weeks. Post-v1.0 order: v1.1 Pixel Logic + Binary, v1.2 Solitaire + Stars, v1.3 Killer Sudoku + Code Breaker, v1.4 Calcudoku + Pipes.

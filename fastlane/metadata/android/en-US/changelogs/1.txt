@@ -1,0 +1,1 @@
+First release: Sudoku, Mines, Merge and Switches, with daily puzzles, statistics and backup.

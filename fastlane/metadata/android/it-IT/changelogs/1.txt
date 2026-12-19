@@ -1,0 +1,1 @@
+Prima versione: Sudoku, Mines, Merge e Switches, con sfide giornaliere, statistiche e backup.

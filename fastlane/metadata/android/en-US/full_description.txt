@@ -1,0 +1,23 @@
+Classic logic games in one calm, fast app. No ads, no trackers, no account, no internet needed.
+
+GAMES
+• Sudoku: four difficulties, pencil notes, step-by-step hints
+• Mines: a board that never needs a guess, zoom and pan, chording, flags
+• Merge: swipe to combine tiles, boards from 4×4 to 6×6, best scores
+• Switches: flip a switch and its neighbours follow; turn them all on
+
+EVERY GAME
+• A daily puzzle, the same for everyone, with streaks and a month calendar
+• Unlimited undo and redo, and undo for a new game started by mistake
+• Hints that explain the next step
+• Your game is saved automatically and waits where you left it
+• Statistics for every difficulty
+• Light and dark themes, large text, optional timer and vibration
+• Back up your results and settings to a file and restore them any time
+• Available in English, Spanish, Portuguese (Brazil), French and Italian
+
+PRIVATE BY DESIGN
+The app never connects to the internet. There is no analytics and no account. Your games and results stay on your device.
+
+FREE SOFTWARE
+Licensed under the GNU AGPL 3.0. Source code: https://github.com/SebastianOrtizA/puzzle-hub
