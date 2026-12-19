@@ -23,6 +23,12 @@ interface GameResultDao {
     @Insert
     suspend fun insert(result: GameResult)
 
+    @Insert
+    suspend fun insertAll(results: List<GameResult>)
+
+    @Query("SELECT * FROM game_result ORDER BY id")
+    suspend fun all(): List<GameResult>
+
     @Query(
         "SELECT COUNT(*) AS played, SUM(won) AS won, MIN(CASE WHEN won THEN durationMs END) AS bestMs, " +
             "AVG(CASE WHEN won THEN durationMs END) AS averageMs, MAX(score) AS bestScore FROM game_result WHERE gameId = :gameId AND difficulty = :difficulty",

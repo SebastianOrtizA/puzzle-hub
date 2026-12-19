@@ -5,6 +5,14 @@
     <string name="settings_group_appearance">Apariencia</string>
     <string name="settings_group_play">Juego</string>
     <string name="settings_group_accessibility">Accesibilidad</string>
+    <string name="settings_group_backup">Copia de seguridad</string>
+    <string name="settings_export">Guardar una copia</string>
+    <string name="settings_import">Restaurar una copia</string>
+    <string name="settings_backup_hint">Una copia guarda tus resultados y ajustes, no las partidas en curso. Al restaurar, sus resultados se suman a los tuyos y se reemplazan tus ajustes.</string>
+    <string name="backup_done_export">Copia guardada.</string>
+    <string name="backup_done_import">Copia restaurada.</string>
+    <string name="backup_failed_import">Este archivo no es una copia que la app pueda leer.</string>
+    <string name="backup_failed_export">No se pudo guardar la copia.</string>
     <string name="settings_theme">Tema</string>
     <string name="settings_theme_system">Igual que el sistema</string>
     <string name="settings_theme_light">Claro</string>

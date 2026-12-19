@@ -5,6 +5,8 @@ import app.puzzles.data.HubStore
 import app.puzzles.data.SaveStore
 import app.puzzles.data.SaveWriter
 import app.puzzles.data.SessionStore
+import app.puzzles.data.BackupService
+import app.puzzles.data.SettingsRepository
 import app.puzzles.data.createSettingsRepository
 import app.puzzles.data.stats.StatsDatabase
 import app.puzzles.data.stats.StatsRepository
@@ -39,4 +41,7 @@ object DataModule {
 
     @Provides @Singleton
     fun settingsRepository(@ApplicationContext context: Context) = createSettingsRepository(context)
+
+    @Provides @Singleton
+    fun backupService(stats: StatsRepository, settings: SettingsRepository) = BackupService(stats, settings)
 }

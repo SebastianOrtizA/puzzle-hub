@@ -5,6 +5,14 @@
     <string name="settings_group_appearance">Apparence</string>
     <string name="settings_group_play">Jeu</string>
     <string name="settings_group_accessibility">Accessibilité</string>
+    <string name="settings_group_backup">Sauvegarde</string>
+    <string name="settings_export">Enregistrer une sauvegarde</string>
+    <string name="settings_import">Restaurer une sauvegarde</string>
+    <string name="settings_backup_hint">Une sauvegarde contient vos résultats et réglages, pas les parties en cours. La restauration ajoute ses résultats aux vôtres et remplace vos réglages.</string>
+    <string name="backup_done_export">Sauvegarde enregistrée.</string>
+    <string name="backup_done_import">Sauvegarde restaurée.</string>
+    <string name="backup_failed_import">Ce fichier n’est pas une sauvegarde lisible par l’application.</string>
+    <string name="backup_failed_export">La sauvegarde n’a pas pu être enregistrée.</string>
     <string name="settings_theme">Thème</string>
     <string name="settings_theme_system">Comme le système</string>
     <string name="settings_theme_light">Clair</string>

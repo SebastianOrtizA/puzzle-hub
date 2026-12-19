@@ -6,6 +6,10 @@ import kotlinx.coroutines.flow.map
 class StatsRepository(private val dao: GameResultDao) {
     suspend fun record(result: GameResult) = dao.insert(result)
 
+    suspend fun allResults(): List<GameResult> = dao.all()
+
+    suspend fun insertAll(results: List<GameResult>) = dao.insertAll(results)
+
     suspend fun hasDailyWin(gameId: String, epochDay: Long): Boolean = dao.dailyWinsOn(gameId, epochDay) > 0
 
     fun summary(gameId: String, difficulty: String): Flow<StatsSummary> =

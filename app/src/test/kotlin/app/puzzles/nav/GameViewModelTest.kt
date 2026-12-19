@@ -41,6 +41,12 @@ private class FakeResults : GameResultDao {
         rows += result
     }
 
+    override suspend fun insertAll(results: List<GameResult>) {
+        rows += results
+    }
+
+    override suspend fun all(): List<GameResult> = rows.toList()
+
     override fun observeSummary(gameId: String, difficulty: String) = flowOf(SummaryRow(0, 0, null, null, null))
 
     override fun observeDailyWinDays(gameId: String) = flowOf(emptyList<Long>())

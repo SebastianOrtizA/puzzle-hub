@@ -5,6 +5,14 @@
     <string name="settings_group_appearance">Appearance</string>
     <string name="settings_group_play">Play</string>
     <string name="settings_group_accessibility">Accessibility</string>
+    <string name="settings_group_backup">Backup</string>
+    <string name="settings_export">Save a backup</string>
+    <string name="settings_import">Restore a backup</string>
+    <string name="settings_backup_hint">A backup holds your results and settings, not games in progress. Restoring adds its results to yours and replaces your settings.</string>
+    <string name="backup_done_export">Backup saved.</string>
+    <string name="backup_done_import">Backup restored.</string>
+    <string name="backup_failed_import">This file is not a backup the app can read.</string>
+    <string name="backup_failed_export">The backup could not be saved.</string>
     <string name="settings_theme">Theme</string>
     <string name="settings_theme_system">Same as system</string>
     <string name="settings_theme_light">Light</string>

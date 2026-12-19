@@ -13,10 +13,13 @@ import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStoreFile
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import kotlinx.serialization.Serializable
 
+@Serializable
 enum class ThemeMode { SYSTEM, LIGHT, DARK }
 
 /** User settings. Defaults apply until the user changes something: haptics on, sounds off (see docs/design.md). */
+@Serializable
 data class Settings(
     val theme: ThemeMode = ThemeMode.SYSTEM,
     val haptics: Boolean = true,
@@ -66,6 +69,19 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
 
     suspend fun setShowTimer(enabled: Boolean) {
         store.edit { it[SHOW_TIMER] = enabled }
+    }
+
+    /** Replaces every setting with [s] (restoring a backup). Games whose help was seen stay seen. */
+    suspend fun restore(s: Settings) {
+        store.edit {
+            it[THEME] = s.theme.name
+            it[HAPTICS] = s.haptics
+            it[SOUNDS] = s.sounds
+            it[FLAG_WARNINGS] = s.flagWarnings
+            it[LARGE_CELLS] = s.largeCells
+            it[SHOW_TIMER] = s.showTimer
+            it[HELP_SEEN] = (it[HELP_SEEN] ?: emptySet()) + s.helpSeen
+        }
     }
 
     suspend fun markHelpSeen(gameId: String) {

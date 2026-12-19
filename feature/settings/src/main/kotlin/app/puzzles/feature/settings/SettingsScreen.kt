@@ -19,6 +19,12 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import android.net.Uri
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -44,6 +50,14 @@ import app.puzzles.data.ThemeMode
 
 @Composable
 fun SettingsRoute(onBack: () -> Unit, onAbout: () -> Unit, modifier: Modifier = Modifier, viewModel: SettingsViewModel = hiltViewModel()) {
+    val resolver = LocalContext.current.contentResolver
+    val outcome by viewModel.backupResult.collectAsStateWithLifecycle()
+    val exportPicker = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/zip")) { uri: Uri? ->
+        if (uri != null) viewModel.export { resolver.openOutputStream(uri) }
+    }
+    val importPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
+        if (uri != null) viewModel.import { resolver.openInputStream(uri) }
+    }
     val settings by viewModel.settings.collectAsStateWithLifecycle()
     settings?.let {
         SettingsScreen(
@@ -53,6 +67,9 @@ fun SettingsRoute(onBack: () -> Unit, onAbout: () -> Unit, modifier: Modifier = 
             viewModel::setFlagWarnings,
             viewModel::setLargeCells,
             viewModel::setShowTimer,
+            outcome,
+            { viewModel.clearBackupResult(); exportPicker.launch("puzzles-backup.zip") },
+            { viewModel.clearBackupResult(); importPicker.launch(arrayOf("application/zip", "application/octet-stream")) },
             onAbout,
             onBack,
             modifier,
@@ -69,6 +86,9 @@ fun SettingsScreen(
     onFlagWarningsChange: (Boolean) -> Unit,
     onLargeCellsChange: (Boolean) -> Unit,
     onShowTimerChange: (Boolean) -> Unit,
+    backupOutcome: BackupOutcome?,
+    onExport: () -> Unit,
+    onImport: () -> Unit,
     onAbout: () -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
@@ -109,6 +129,22 @@ fun SettingsScreen(
                 GroupHeading(R.string.settings_group_accessibility)
                 SwitchRow(R.string.settings_flag_warnings, settings.flagWarnings, onFlagWarningsChange)
                 SwitchRow(R.string.settings_large_cells, settings.largeCells, onLargeCellsChange)
+                GroupHeading(R.string.settings_group_backup)
+                Text(stringResource(R.string.settings_backup_hint), style = MaterialTheme.typography.bodyMedium)
+                ActionRow(R.string.settings_export, onExport)
+                ActionRow(R.string.settings_import, onImport)
+                backupOutcome?.let {
+                    Text(
+                        stringResource(it.messageRes()),
+                        Modifier.padding(vertical = 8.dp).semantics { liveRegion = LiveRegionMode.Polite },
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = if (it == BackupOutcome.Exported || it == BackupOutcome.Imported) {
+                            MaterialTheme.colorScheme.onSurface
+                        } else {
+                            MaterialTheme.colorScheme.error
+                        },
+                    )
+                }
                 HorizontalDivider(Modifier.padding(top = 8.dp))
                 Text(
                     stringResource(R.string.settings_about),
@@ -147,4 +183,21 @@ private fun ThemeMode.labelRes() = when (this) {
     ThemeMode.SYSTEM -> R.string.settings_theme_system
     ThemeMode.LIGHT -> R.string.settings_theme_light
     ThemeMode.DARK -> R.string.settings_theme_dark
+}
+
+@Composable
+private fun ActionRow(@StringRes label: Int, onClick: () -> Unit) {
+    Text(
+        stringResource(label),
+        Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(role = Role.Button, onClick = onClick)
+            .wrapContentHeight(Alignment.CenterVertically),
+        style = MaterialTheme.typography.bodyLarge,
+    )
+}
+
+private fun BackupOutcome.messageRes() = when (this) {
+    BackupOutcome.Exported -> R.string.backup_done_export
+    BackupOutcome.ExportFailed -> R.string.backup_failed_export
+    BackupOutcome.Imported -> R.string.backup_done_import
+    BackupOutcome.ImportFailed -> R.string.backup_failed_import
 }

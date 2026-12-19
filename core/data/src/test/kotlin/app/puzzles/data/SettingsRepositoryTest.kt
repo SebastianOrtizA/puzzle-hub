@@ -13,7 +13,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 
 /** In-memory store: the real file-backed one cannot rename over an existing file on Windows in unit tests. */
-private class MemoryStore : DataStore<Preferences> {
+internal class MemoryStore : DataStore<Preferences> {
     private val state = MutableStateFlow(emptyPreferences())
     override val data: Flow<Preferences> = state
 

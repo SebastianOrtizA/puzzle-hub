@@ -50,7 +50,7 @@ Tier A deliberately leaves out new games, the widget and sounds, to protect the 
 | B5 | **Haptic vocabulary** (tick / segment tick / threshold / reject / confirm), documented in `design.md` | Needs new `GameEvent`s (Flagged, Merged). Check on the Xiaomi. |
 | B6 | **Results sheet for the daily**: "Daily · 17 Dec", time to the next daily, "Play free game" primary once done; count-up motion off with reduced motion | `core/ui/ResultSheet.kt` |
 | B7 | **App shortcuts**: Continue, Today's dailies, last game | `res/xml/shortcuts.xml`, `MainActivity` |
-| B8 | **Export/import backup** (already in M4 scope): zip through the system file picker | `:core:data` |
+| B8 | **Export/import backup** (done 2026-12-19; `Backup.kt`, Settings group "Backup"): zip through the system file picker | `:core:data` |
 | B9 | **Per-game accent in the chrome** (bar under the top bar, selection tint); give Sudoku its own accent, separate from `primary` | `tokens.json`, `TokenContrastTest` |
 | B10 | **Daily widget** with Glance (Apache-2.0); reads `hub.json` | v1.1. Check size against the 8 MB CI limit. |
 | B11 | **Sounds**: 5–6 CC0 Kenney clips (~60 KB) through `SoundPool`, off by default; the Settings toggle appears with them | v1.1 |
