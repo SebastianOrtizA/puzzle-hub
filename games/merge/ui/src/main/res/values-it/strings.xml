@@ -5,7 +5,7 @@
     <string name="merge_move_down">Sposta in basso</string>
     <string name="merge_move_left">Sposta a sinistra</string>
     <string name="merge_move_right">Sposta a destra</string>
-    <string name="merge_won_message">Hai raggiunto 2048! Continua.</string>
+    <string name="merge_won_message">Hai raggiunto la tessera obiettivo! Continua.</string>
     <string name="merge_over_message">Nessuna mossa. Annulla o inizia una nuova partita.</string>
     <string name="merge_a11y_summary">Griglia %1$d per %2$d, %3$d punti, tessera più alta %4$d</string>
     <string name="merge_a11y_over">Nessuna mossa. Griglia %1$d per %2$d, %3$d punti, tessera più alta %4$d</string>
@@ -13,6 +13,6 @@
     <string name="merge_a11y_cell_tile">Riga %1$d, colonna %2$d, %3$d</string>
     <string name="merge_help_1">Scorri in un punto qualsiasi per far scivolare tutte le tessere il più lontano possibile.</string>
     <string name="merge_help_2">Quando due tessere con lo stesso numero si incontrano, si fondono in una con la loro somma.</string>
-    <string name="merge_help_3">Dopo ogni mossa compare una nuova tessera. Forma la tessera 2048 per vincere, poi continua per un punteggio più alto.</string>
+    <string name="merge_help_3">Dopo ogni mossa compare una nuova tessera. Raggiungi la tessera obiettivo per vincere, poi continua per un punteggio più alto.</string>
     <string name="merge_help_4">La partita finisce quando non restano mosse. Puoi annullare.</string>
 </resources>

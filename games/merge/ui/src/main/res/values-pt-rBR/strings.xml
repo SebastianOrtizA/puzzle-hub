@@ -5,7 +5,7 @@
     <string name="merge_move_down">Mover para baixo</string>
     <string name="merge_move_left">Mover para a esquerda</string>
     <string name="merge_move_right">Mover para a direita</string>
-    <string name="merge_won_message">Você chegou a 2048! Continue.</string>
+    <string name="merge_won_message">Você chegou à peça objetivo! Continue.</string>
     <string name="merge_over_message">Sem movimentos. Desfaça ou comece um novo jogo.</string>
     <string name="merge_a11y_summary">Tabuleiro %1$d por %2$d, %3$d pontos, maior peça %4$d</string>
     <string name="merge_a11y_over">Sem movimentos. Tabuleiro %1$d por %2$d, %3$d pontos, maior peça %4$d</string>
@@ -13,6 +13,6 @@
     <string name="merge_a11y_cell_tile">Linha %1$d, coluna %2$d, %3$d</string>
     <string name="merge_help_1">Deslize em qualquer lugar para mover todas as peças até onde forem.</string>
     <string name="merge_help_2">Quando duas peças com o mesmo número se encontram, elas se juntam em uma com a soma.</string>
-    <string name="merge_help_3">Uma peça nova surge a cada jogada. Forme a peça 2048 para vencer e continue para fazer mais pontos.</string>
+    <string name="merge_help_3">Uma peça nova surge a cada jogada. Chegue à peça objetivo para vencer e continue para fazer mais pontos.</string>
     <string name="merge_help_4">O jogo termina quando não há mais jogadas. Você pode desfazer.</string>
 </resources>
