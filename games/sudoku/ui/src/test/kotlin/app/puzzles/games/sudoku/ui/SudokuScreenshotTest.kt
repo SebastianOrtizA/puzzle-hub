@@ -32,6 +32,9 @@ class SudokuScreenshotTest {
 
     @Test fun highContrastDark() = capture("sudoku_high_contrast_dark", dark = true, highContrast = true) { Screen() }
 
+    @Config(sdk = [36], qualifiers = "w891dp-h411dp-xhdpi")
+    @Test fun landscape() = capture("sudoku_landscape") { Screen() }
+
     @Test fun largeText() = capture("sudoku_large_text", fontScale = 2f) { Screen() }
 
     @Composable

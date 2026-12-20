@@ -27,6 +27,9 @@ class SwitchesScreenshotTest {
 
     @Test fun dark() = capture("switches_dark", dark = true) { Screen() }
 
+    @Config(sdk = [36], qualifiers = "w891dp-h411dp-xhdpi")
+    @Test fun landscape() = capture("switches_landscape") { Screen() }
+
     @Test fun largeText() = capture("switches_large_text", fontScale = 2f) { Screen() }
 
     /** The hinted cell is lit, the hardest ground for the ring. */

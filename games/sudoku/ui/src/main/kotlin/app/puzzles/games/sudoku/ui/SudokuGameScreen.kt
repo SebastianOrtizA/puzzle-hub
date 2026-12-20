@@ -126,6 +126,15 @@ fun SudokuGameScreen(
             if (hint != null) Text(stringResource(hintRes(hint.reasonKey)))
             if (solved) Text(stringResource(R.string.sudoku_solved_message))
         },
+        controls = {
+            SudokuPad(
+                enabled = !solved,
+                left = left,
+                locked = locked,
+                onDigit = { onDigit(it) },
+                onLock = { locked = if (locked == it) null else it },
+            )
+        },
     ) {
         SudokuBoardView(
             state = state,
@@ -134,13 +143,6 @@ fun SudokuGameScreen(
             hintTarget = if (step >= HINT_SHOWN) hint?.cells?.lastOrNull()?.let { it.row * 9 + it.col } else null,
             onTap = { onCell(it) },
             modifier = Modifier.solvedWave(solved),
-        )
-        SudokuPad(
-            enabled = !solved,
-            left = left,
-            locked = locked,
-            onDigit = { onDigit(it) },
-            onLock = { locked = if (locked == it) null else it },
         )
     }
 }

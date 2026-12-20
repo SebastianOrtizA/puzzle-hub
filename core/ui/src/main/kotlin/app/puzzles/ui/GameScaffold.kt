@@ -7,6 +7,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -42,6 +44,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
@@ -65,6 +68,7 @@ private val SPACING = 12.dp
 private val WIDE_AT = 600.dp
 private val CONTENT_MAX = 560.dp
 private val CONTENT_MAX_HEIGHT = 820.dp
+private const val LANDSCAPE_BELOW_DP = 500
 
 /**
  * The frame every game shares: title bar with timer and menu, [status] above the board, the [board] with
@@ -94,22 +98,32 @@ fun GameScaffold(
     scrolls: Boolean = true,
     status: @Composable ColumnScope.() -> Unit = {},
     message: @Composable ColumnScope.() -> Unit = {},
+    /** Input controls under the board; in phone landscape they sit beside it instead. */
+    controls: @Composable ColumnScope.() -> Unit = {},
     board: @Composable ColumnScope.() -> Unit,
 ) {
     var menu by rememberSaveable { mutableStateOf(false) }
     require(actions.size < MAX_ACTIONS) { "The bottom bar holds Undo, Redo, one game action and Hint" }
     // Fixed slots: Undo, Redo, the game's own action, Hint. An unused slot stays empty so nothing moves between games.
     val shown = listOf(actions.getOrNull(0), actions.getOrNull(1), actions.getOrNull(2), hint)
+    val config = LocalConfiguration.current
+    // A phone turned sideways is short: the board takes the height and everything else moves to a column beside it.
+    val landscape = config.screenWidthDp > config.screenHeightDp && config.screenHeightDp < LANDSCAPE_BELOW_DP
     Scaffold(
         modifier = modifier.fillMaxSize(),
         topBar = { TopBar(title, level, chrome, onMenu = { menu = true }) },
-        bottomBar = { BottomBar(shown, enabled = !chrome.busy) },
+        bottomBar = { if (!landscape) BottomBar(shown, enabled = !chrome.busy) },
         snackbarHost = chrome.snackbars,
         containerColor = MaterialTheme.colorScheme.surface,
         contentWindowInsets = WindowInsets.safeDrawing,
     ) { insets ->
         // A screen reader reads the top bar first, then the game, then the bottom bar (Scaffold places the content first).
         BoxWithConstraints(Modifier.padding(insets).fillMaxSize().semantics { isTraversalGroup = true }) {
+            if (landscape) {
+                LandscapeBody(shown, !chrome.busy, status, controls, message, board)
+                if (chrome.busy) Busy()
+                return@BoxWithConstraints
+            }
             // On a tablet the game keeps a phone-sized column in the middle; a stretched board only leaves empty bands.
             val wide = maxWidth >= WIDE_AT
             Column(
@@ -128,12 +142,14 @@ fun GameScaffold(
                         ) {
                             if (wide) Column(Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite }, content = status)
                             board()
+                            controls()
                             Column(Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite }, content = message)
                         }
                     }
                 } else {
                     if (wide) Column(Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite }, content = status)
                     board()
+                    controls()
                     Column(Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite }, content = message)
                 }
             }
@@ -231,11 +247,11 @@ private fun Timer(elapsed: () -> Long) {
 }
 
 @Composable
-private fun BottomBar(actions: List<GameAction?>, enabled: Boolean) {
+private fun BottomBar(actions: List<GameAction?>, enabled: Boolean, padInsets: Boolean = true) {
     Surface(color = MaterialTheme.colorScheme.surfaceContainer) {
         val sides = WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom
         Row(
-            Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.safeDrawing.only(sides))
+            Modifier.fillMaxWidth().then(if (padInsets) Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(sides)) else Modifier)
                 .semantics { isTraversalGroup = true; traversalIndex = 1f },
         ) {
             for (action in actions) {
@@ -266,5 +282,32 @@ private fun BarItem(action: GameAction, enabled: Boolean, modifier: Modifier = M
             Icon(painterResource(action.icon), contentDescription = null, tint = if (on) colors.onPrimary else colors.onSurface)
         }
         Text(action.label, style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center)
+    }
+}
+
+/** Phone landscape: the board is a square as tall as the screen, the rest stacks in a column to its right. */
+@Composable
+@Suppress("LongParameterList")
+private fun LandscapeBody(
+    actions: List<GameAction?>,
+    enabled: Boolean,
+    status: @Composable ColumnScope.() -> Unit,
+    controls: @Composable ColumnScope.() -> Unit,
+    message: @Composable ColumnScope.() -> Unit,
+    board: @Composable ColumnScope.() -> Unit,
+) {
+    Row(Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(SPACING)) {
+        Column(Modifier.fillMaxHeight().aspectRatio(1f, matchHeightConstraintsFirst = true), verticalArrangement = Arrangement.Bottom, content = board)
+        Column(Modifier.weight(1f).fillMaxHeight()) {
+            Column(
+                Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(SPACING),
+            ) {
+                Column(Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite }, content = status)
+                controls()
+                Column(Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite }, content = message)
+            }
+            BottomBar(actions, enabled, padInsets = false)
+        }
     }
 }

@@ -117,6 +117,7 @@ fun MinesGameScreen(
             // Always there, so that a message does not resize the board.
             Text(message?.let { stringResource(it) }.orEmpty())
         },
+        controls = { TapMode(flagMode, onFlagMode = { flagMode = it }) },
     ) {
         Box(Modifier.weight(1f).fillMaxWidth()) {
             MinesBoardView(
@@ -130,7 +131,6 @@ fun MinesGameScreen(
                 modifier = Modifier.fillMaxSize().solvedWave(MinesEngine.isSolved(state)),
             )
         }
-        TapMode(flagMode, onFlagMode = { flagMode = it })
     }
 }
 

@@ -29,6 +29,9 @@ class MinesScreenshotTest {
 
     @Test fun dark() = capture("mines_dark", dark = true) { Screen(Difficulty.EASY) }
 
+    @Config(sdk = [36], qualifiers = "w891dp-h411dp-xhdpi")
+    @Test fun landscape() = capture("mines_landscape") { Screen(Difficulty.EASY) }
+
     @Test fun largeText() = capture("mines_large_text", fontScale = 2f) { Screen(Difficulty.EASY) }
 
     @Test fun expert() = capture("mines_expert") { Screen(Difficulty.EXPERT) }

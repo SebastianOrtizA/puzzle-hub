@@ -25,6 +25,9 @@ class MergeScreenshotTest {
 
     @Test fun dark() = capture("merge_dark", dark = true) { Screen(4) }
 
+    @Config(sdk = [36], qualifiers = "w891dp-h411dp-xhdpi")
+    @Test fun landscape() = capture("merge_landscape") { Screen(4) }
+
     @Test fun largeText() = capture("merge_large_text", fontScale = 2f) { Screen(4) }
 
     @Test fun big() = capture("merge_6x6") { Screen(6) }
