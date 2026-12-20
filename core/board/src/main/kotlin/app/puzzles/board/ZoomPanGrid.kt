@@ -25,6 +25,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.PointerInputScope
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChanged
@@ -181,11 +182,12 @@ private suspend fun PointerInputScope.detectTwoFingerTransform(onGesture: (centr
         var pan = Offset.Zero
         var pastTouchSlop = false
         val touchSlop = viewConfiguration.touchSlop
-        awaitFirstDown(requireUnconsumed = false)
+        // Initial pass: the paint-drag detector below consumes one-finger movement in the main pass, which would
+        // otherwise make this detector give up before the second finger lands. Consuming here cancels that drag.
+        awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
         do {
-            val event = awaitPointerEvent()
-            val cancelled = event.changes.any { it.isConsumed }
-            if (!cancelled && event.changes.count { it.pressed } >= 2) {
+            val event = awaitPointerEvent(PointerEventPass.Initial)
+            if (event.changes.count { it.pressed } >= 2) {
                 val zoomChange = event.calculateZoom()
                 val panChange = event.calculatePan()
                 if (!pastTouchSlop) {
@@ -200,7 +202,7 @@ private suspend fun PointerInputScope.detectTwoFingerTransform(onGesture: (centr
                     event.changes.forEach { if (it.positionChanged()) it.consume() }
                 }
             }
-        } while (!cancelled && event.changes.any { it.pressed })
+        } while (event.changes.any { it.pressed })
     }
 }
 
