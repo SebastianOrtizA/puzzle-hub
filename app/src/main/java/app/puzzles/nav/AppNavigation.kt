@@ -42,6 +42,7 @@ import app.puzzles.feature.settings.AboutRoute
 import app.puzzles.feature.stats.StatsRoute
 import app.puzzles.feature.settings.SettingsRoute
 import app.puzzles.games.binary.ui.BinaryGameScreen
+import app.puzzles.games.pixel.ui.PixelGameScreen
 import app.puzzles.games.merge.ui.MergeGameScreen
 import app.puzzles.games.mines.ui.MinesGameScreen
 import app.puzzles.games.sudoku.ui.SudokuGameScreen
@@ -125,6 +126,7 @@ fun AppNavigation(launch: app.puzzles.LaunchRequest?, onLaunchHandled: () -> Uni
                     "mines" -> MinesRoute(feedback, warnFlags, bigCells, lefty, frame)
                     "merge" -> MergeRoute(feedback, frame)
                     "binary" -> BinaryRoute(feedback, frame)
+                    "pixel" -> PixelRoute(feedback, frame)
                     else -> SwitchesRoute(feedback, frame)
                 }
             }
@@ -340,6 +342,20 @@ private fun gameAccent(gameId: String): androidx.compose.ui.graphics.Color {
         "mines" -> c.gameMines
         "merge" -> c.gameMerge
         "binary" -> c.gameBinary
+        "pixel" -> c.gamePixel
         else -> c.gameSwitches
+    }
+}
+
+@Composable
+private fun PixelRoute(feedback: (List<GameEvent>) -> Unit, frame: FrameOptions, viewModel: PixelViewModel = hiltViewModel()) {
+    GameFrame(viewModel, frame) { history, chrome ->
+        PixelGameScreen(
+            history = history,
+            onHistoryChange = viewModel::onHistoryChange,
+            onNewGame = viewModel::onNewGame,
+            chrome = chrome,
+            onEvents = feedback,
+        )
     }
 }

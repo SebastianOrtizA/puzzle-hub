@@ -30,7 +30,7 @@ class TokenContrastTest {
 
     /** Game colours are text on the Hub (the daily label) as well as a bar and a thumbnail. */
     @Test fun gameColoursAreReadableOnSurfaces() = check(TEXT, TEXT_HC) { c ->
-        listOf(c.gameSudoku, c.gameMines, c.gameMerge, c.gameSwitches, c.gameBinary).flatMap { fg -> listOf(c.surface, c.surfaceContainer).map { fg to it } }
+        listOf(c.gameSudoku, c.gameMines, c.gameMerge, c.gameSwitches, c.gameBinary, c.gamePixel).flatMap { fg -> listOf(c.surface, c.surfaceContainer).map { fg to it } }
     }
 
     @Test fun majorBoardLinesStandOut() = check(MAJOR_LINE, MAJOR_LINE_HC) { listOf(it.boardLineMajor to it.boardBg) }

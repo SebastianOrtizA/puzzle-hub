@@ -66,6 +66,8 @@ dependencies {
     implementation(project(":games:switches:ui"))
     implementation(project(":games:binary:engine"))
     implementation(project(":games:binary:ui"))
+    implementation(project(":games:pixel:engine"))
+    implementation(project(":games:pixel:ui"))
     implementation(project(":games:sudoku:engine"))
     implementation(project(":games:sudoku:ui"))
     implementation(project(":games:mines:engine"))

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pixel_name">Pixel Logic</string>
+    <string name="pixel_easy">Facile 5×5</string>
+    <string name="pixel_medium">Medio 10×10</string>
+    <string name="pixel_hard">Difficile 15×15</string>
+    <string name="pixel_solved_message">Disegno completo!</string>
+    <string name="pixel_a11y_summary">Griglia di Pixel Logic, %1$d per %2$d, %3$d riempite</string>
+    <string name="pixel_a11y_solved">Griglia di Pixel Logic %1$d per %2$d, risolta</string>
+    <string name="pixel_a11y_cell_filled">Riga %1$d, colonna %2$d, riempita</string>
+    <string name="pixel_a11y_cell_crossed">Riga %1$d, colonna %2$d, barrata</string>
+    <string name="pixel_a11y_cell_empty">Riga %1$d, colonna %2$d, vuota</string>
+    <string name="pixel_a11y_hinted">Evidenziata dal suggerimento</string>
+    <string name="pixel_a11y_row_clues">Indizi delle righe, dall’alto in basso: %1$s</string>
+    <string name="pixel_a11y_col_clues">Indizi delle colonne, da sinistra a destra: %1$s</string>
+    <string name="pixel_hint_wrong">Questo segno è sbagliato.</string>
+    <string name="pixel_hint_row">L’indizio di questa riga decide questa cella.</string>
+    <string name="pixel_hint_col">L’indizio di questa colonna decide questa cella.</string>
+    <string name="pixel_hint_deduce">Nessuna linea decide da sola una cella. Prova una cella e guarda quale indizio infrange.</string>
+    <string name="pixel_help_1">I numeri accanto a una riga o colonna indicano la lunghezza delle sue sequenze di celle riempite, in ordine.</string>
+    <string name="pixel_help_2">Le sequenze sono separate da almeno una cella vuota.</string>
+    <string name="pixel_help_3">Tocca una cella per riempirla. Tieni premuto per barrare una cella che sai vuota.</string>
+    <string name="pixel_help_4">Un indizio si attenua quando la sua linea è giusta. Il suggerimento mostra dove guardare prima, poi fa la mossa.</string>
+</resources>

@@ -8,6 +8,9 @@ import app.puzzles.games.binary.ui.nameRes as binaryNameRes
 import app.puzzles.games.merge.ui.R as MergeR
 import app.puzzles.games.mines.Difficulty as MinesDifficulty
 import app.puzzles.games.mines.ui.nameRes
+import app.puzzles.games.pixel.Difficulty as PixelDifficulty
+import app.puzzles.games.pixel.ui.R as PixelR
+import app.puzzles.games.pixel.ui.nameRes as pixelNameRes
 import app.puzzles.games.mines.ui.R as MinesR
 import app.puzzles.games.sudoku.Difficulty
 import app.puzzles.games.sudoku.ui.nameRes
@@ -73,5 +76,15 @@ object GamesModule {
         thumbnail = Thumbnail(width = 6, cells = "o.x..." + ".o..xo" + "x.o..." + "..xo.x" + "o....o" + ".xo..."),
         accent = { it.gameBinary },
         difficultyNames = BinaryDifficulty.entries.associate { it.name.lowercase() to it.binaryNameRes },
+    )
+
+    @Provides @IntoSet
+    fun pixel() = HubGame(
+        id = "pixel",
+        nameRes = PixelR.string.pixel_name,
+        sortOrder = 60,
+        thumbnail = Thumbnail(width = 5, cells = ".o.o." + "ooooo" + "ooooo" + ".ooo." + "..o.."),
+        accent = { it.gamePixel },
+        difficultyNames = PixelDifficulty.entries.associate { it.name.lowercase() to it.pixelNameRes },
     )
 }

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pixel_name">Pixel Logic</string>
+    <string name="pixel_easy">Easy 5×5</string>
+    <string name="pixel_medium">Medium 10×10</string>
+    <string name="pixel_hard">Hard 15×15</string>
+    <string name="pixel_solved_message">Picture complete!</string>
+    <string name="pixel_a11y_summary">Pixel Logic board, %1$d by %2$d, %3$d filled</string>
+    <string name="pixel_a11y_solved">Pixel Logic board %1$d by %2$d, solved</string>
+    <string name="pixel_a11y_cell_filled">Row %1$d, column %2$d, filled</string>
+    <string name="pixel_a11y_cell_crossed">Row %1$d, column %2$d, crossed out</string>
+    <string name="pixel_a11y_cell_empty">Row %1$d, column %2$d, empty</string>
+    <string name="pixel_a11y_hinted">Highlighted by the hint</string>
+    <string name="pixel_a11y_row_clues">Row clues, top to bottom: %1$s</string>
+    <string name="pixel_a11y_col_clues">Column clues, left to right: %1$s</string>
+    <string name="pixel_hint_wrong">This mark is wrong.</string>
+    <string name="pixel_hint_row">The clue of this row settles this cell.</string>
+    <string name="pixel_hint_col">The clue of this column settles this cell.</string>
+    <string name="pixel_hint_deduce">No single line settles a cell. Try a cell and see which clue it breaks.</string>
+    <string name="pixel_help_1">The numbers beside a row or column give the lengths of its runs of filled cells, in order.</string>
+    <string name="pixel_help_2">Runs are separated by at least one empty cell.</string>
+    <string name="pixel_help_3">Tap a cell to fill it. Touch and hold to cross out a cell you know is empty.</string>
+    <string name="pixel_help_4">A clue dims when its line is right. Hint shows where to look first, then plays the move.</string>
+</resources>

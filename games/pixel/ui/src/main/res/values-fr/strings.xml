@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pixel_name">Pixel Logic</string>
+    <string name="pixel_easy">Facile 5×5</string>
+    <string name="pixel_medium">Moyen 10×10</string>
+    <string name="pixel_hard">Difficile 15×15</string>
+    <string name="pixel_solved_message">Dessin terminé !</string>
+    <string name="pixel_a11y_summary">Grille Pixel Logic, %1$d par %2$d, %3$d remplies</string>
+    <string name="pixel_a11y_solved">Grille Pixel Logic %1$d par %2$d, résolue</string>
+    <string name="pixel_a11y_cell_filled">Ligne %1$d, colonne %2$d, remplie</string>
+    <string name="pixel_a11y_cell_crossed">Ligne %1$d, colonne %2$d, barrée</string>
+    <string name="pixel_a11y_cell_empty">Ligne %1$d, colonne %2$d, vide</string>
+    <string name="pixel_a11y_hinted">Surlignée par l’indice</string>
+    <string name="pixel_a11y_row_clues">Indices des lignes, de haut en bas : %1$s</string>
+    <string name="pixel_a11y_col_clues">Indices des colonnes, de gauche à droite : %1$s</string>
+    <string name="pixel_hint_wrong">Cette marque est fausse.</string>
+    <string name="pixel_hint_row">L’indice de cette ligne décide cette case.</string>
+    <string name="pixel_hint_col">L’indice de cette colonne décide cette case.</string>
+    <string name="pixel_hint_deduce">Aucune ligne ne décide seule une case. Essayez une case et voyez quel indice elle brise.</string>
+    <string name="pixel_help_1">Les nombres à côté d’une ligne ou d’une colonne donnent la longueur de ses suites de cases remplies, dans l’ordre.</string>
+    <string name="pixel_help_2">Les suites sont séparées par au moins une case vide.</string>
+    <string name="pixel_help_3">Touchez une case pour la remplir. Appuyez longuement pour barrer une case que vous savez vide.</string>
+    <string name="pixel_help_4">Un indice s’estompe quand sa ligne est juste. L’aide montre où regarder d’abord, puis joue le coup.</string>
+</resources>

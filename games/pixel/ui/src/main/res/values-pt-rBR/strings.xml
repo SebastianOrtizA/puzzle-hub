@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pixel_name">Pixel Logic</string>
+    <string name="pixel_easy">Fácil 5×5</string>
+    <string name="pixel_medium">Médio 10×10</string>
+    <string name="pixel_hard">Difícil 15×15</string>
+    <string name="pixel_solved_message">Desenho completo!</string>
+    <string name="pixel_a11y_summary">Tabuleiro de Pixel Logic, %1$d por %2$d, %3$d preenchidas</string>
+    <string name="pixel_a11y_solved">Tabuleiro de Pixel Logic %1$d por %2$d, resolvido</string>
+    <string name="pixel_a11y_cell_filled">Linha %1$d, coluna %2$d, preenchida</string>
+    <string name="pixel_a11y_cell_crossed">Linha %1$d, coluna %2$d, riscada</string>
+    <string name="pixel_a11y_cell_empty">Linha %1$d, coluna %2$d, vazia</string>
+    <string name="pixel_a11y_hinted">Destacada pela dica</string>
+    <string name="pixel_a11y_row_clues">Dicas das linhas, de cima para baixo: %1$s</string>
+    <string name="pixel_a11y_col_clues">Dicas das colunas, da esquerda para a direita: %1$s</string>
+    <string name="pixel_hint_wrong">Esta marca está errada.</string>
+    <string name="pixel_hint_row">A dica desta linha decide esta casa.</string>
+    <string name="pixel_hint_col">A dica desta coluna decide esta casa.</string>
+    <string name="pixel_hint_deduce">Nenhuma linha decide uma casa sozinha. Teste uma casa e veja qual dica ela quebra.</string>
+    <string name="pixel_help_1">Os números ao lado de uma linha ou coluna dão o tamanho das suas sequências de casas preenchidas, em ordem.</string>
+    <string name="pixel_help_2">As sequências são separadas por pelo menos uma casa vazia.</string>
+    <string name="pixel_help_3">Toque numa casa para preenchê-la. Mantenha pressionado para riscar uma casa que você sabe que está vazia.</string>
+    <string name="pixel_help_4">Uma dica fica apagada quando sua linha está certa. A dica mostra onde olhar primeiro e depois faz a jogada.</string>
+</resources>

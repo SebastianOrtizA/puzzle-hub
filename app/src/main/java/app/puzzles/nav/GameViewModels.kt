@@ -11,6 +11,11 @@ import app.puzzles.games.binary.BinaryConfig
 import app.puzzles.games.binary.BinaryEngine
 import app.puzzles.games.binary.BinaryState
 import app.puzzles.games.binary.Difficulty as BinaryDifficulty
+import app.puzzles.games.pixel.Difficulty as PixelDifficulty
+import app.puzzles.games.pixel.PixelAction
+import app.puzzles.games.pixel.PixelConfig
+import app.puzzles.games.pixel.PixelEngine
+import app.puzzles.games.pixel.PixelState
 import app.puzzles.games.merge.MergeAction
 import app.puzzles.games.merge.MergeConfig
 import app.puzzles.games.merge.MergeEngine
@@ -39,6 +44,7 @@ object GameTags {
     const val MINES = "MIN"
     const val MERGE = "MRG"
     const val BINARY = "BIN"
+    const val PIXEL = "PXL"
 
     /** The game id a tag names, or null. */
     fun gameOf(tag: String): String? = when (tag) {
@@ -47,6 +53,7 @@ object GameTags {
         MINES -> "mines"
         MERGE -> "merge"
         BINARY -> "binary"
+        PIXEL -> "pixel"
         else -> null
     }
 }
@@ -181,4 +188,28 @@ class MergeViewModel @Inject constructor(
     stats: StatsRepository,
 ) : GameViewModel<MergeState, MergeAction, MergeConfig>(mergeSpec, store, writer, hubStore, sessions, stats) {
     fun onNewSize(size: Int) = onNewGame(size.mergeId)
+}
+
+private val PixelDifficulty.id get() = name.lowercase()
+
+private val pixelSpec = GameSpec(
+    engine = PixelEngine,
+    difficultyOf = { state: PixelState -> state.difficulty.id },
+    configFor = { id -> PixelConfig(PixelDifficulty.entries.first { it.id == id }) },
+    defaultDifficulty = PixelDifficulty.EASY.id,
+    dailyDifficulty = PixelDifficulty.MEDIUM.id,
+    codeTag = GameTags.PIXEL,
+    difficulties = PixelDifficulty.entries.map { it.id },
+    thumbnail = ::pixelThumbnail,
+)
+
+@HiltViewModel
+class PixelViewModel @Inject constructor(
+    store: SaveStore,
+    writer: SaveWriter,
+    hubStore: HubStore,
+    sessions: SessionStore,
+    stats: StatsRepository,
+) : GameViewModel<PixelState, PixelAction, PixelConfig>(pixelSpec, store, writer, hubStore, sessions, stats) {
+    fun onNewGame(difficulty: PixelDifficulty) = onNewGame(difficulty.id)
 }

@@ -4,6 +4,7 @@ import app.puzzles.data.Thumbnail
 import app.puzzles.games.binary.BinaryState
 import app.puzzles.games.merge.MergeState
 import app.puzzles.games.mines.MinesState
+import app.puzzles.games.pixel.PixelState
 import app.puzzles.games.sudoku.SudokuState
 import app.puzzles.games.switches.SwitchesState
 
@@ -51,3 +52,7 @@ internal fun binaryThumbnail(state: BinaryState) = Thumbnail(
     state.size,
     state.values.indices.joinToString("") { if (state.givens[it] != 0) "o" else if (state.values[it] != 0) "x" else "." },
 )
+
+/** Filled cells are marks; crosses and undecided cells are blank. */
+internal fun pixelThumbnail(state: PixelState) =
+    Thumbnail(state.size, state.values.joinToString("") { if (it == PixelState.FILLED) "o" else "." })
