@@ -60,6 +60,7 @@ class MainActivity : ComponentActivity() {
                     flagWarnings = current.flagWarnings,
                     largeCells = current.largeCells,
                     showTimer = current.showTimer,
+                    showTips = current.showTips,
                     zen = current.zen,
                     leftHanded = current.leftHanded,
                     helpSeen = current.helpSeen,

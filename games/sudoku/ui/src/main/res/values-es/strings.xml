@@ -36,4 +36,10 @@
     <string name="sudoku_a11y_digit">%1$d, faltan %2$d</string>
     <string name="sudoku_a11y_digit_locked">%1$d, fijado, faltan %2$d</string>
     <string name="sudoku_lock_digit">Fijar dígito</string>
+    <string name="sudoku_tip_1">Busca un dígito cada vez: localiza el cuadro, fila o columna donde solo le queda una casilla.</string>
+    <string name="sudoku_tip_2">Empieza por las filas, columnas y cuadros más llenos: tienen menos opciones.</string>
+    <string name="sudoku_tip_3">Usa las notas si te atascas. Un dígito que solo cabe en una casilla de una fila, columna o cuadro va ahí.</string>
+    <string name="sudoku_tip_4">Si dos casillas de una fila, columna o cuadro solo admiten los mismos dos dígitos, ninguna otra casilla de ese grupo puede usarlos.</string>
+    <string name="sudoku_tip_5">Un conflicto significa que dos dígitos iguales se ven entre sí. Deshaz hasta antes del error.</string>
+    <string name="sudoku_tip_6">Mantén pulsado un dígito del teclado para fijarlo y toca después cada casilla donde va.</string>
 </resources>

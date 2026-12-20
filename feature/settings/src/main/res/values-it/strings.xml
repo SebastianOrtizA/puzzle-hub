@@ -24,6 +24,7 @@
     <string name="settings_left_handed">Mancini: Bandiera a sinistra in Mine</string>
     <string name="settings_high_contrast">Contrasto elevato (testo e linee più marcati)</string>
     <string name="settings_timer">Mostra il timer</string>
+    <string name="settings_tips">Mostra i suggerimenti</string>
     <string name="settings_zen">Modalità zen</string>
     <string name="settings_zen_hint">Senza timer, e le partite non contano nelle statistiche.</string>
     <string name="settings_about">Informazioni</string>

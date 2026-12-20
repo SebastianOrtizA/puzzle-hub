@@ -26,6 +26,15 @@ import app.puzzles.ui.parChip
 import app.puzzles.ui.redoAction
 import app.puzzles.ui.undoAction
 
+private val TIPS = listOf(
+    R.string.switches_tip_1,
+    R.string.switches_tip_2,
+    R.string.switches_tip_3,
+    R.string.switches_tip_4,
+    R.string.switches_tip_5,
+    R.string.switches_tip_6,
+)
+
 /**
  * Stateless Switches screen. The caller owns the [History] (and persists it); every change goes out
  * through [onHistoryChange]. The hint highlight lasts until the board changes.
@@ -44,6 +53,9 @@ fun SwitchesGameScreen(
     val hint = if (hintedState == state) SwitchesEngine.hint(state) else null
     val solved = SwitchesEngine.isSolved(state)
     val par = remember(history.initial) { SwitchesEngine.par(history.initial) }
+    // Share of the switches that were lit at the start and are now off.
+    val litAtStart = remember(history.initial) { history.initial.lit.count { it } }
+    val progress = if (litAtStart > 0) 1f - state.lit.count { it }.toFloat() / litAtStart else 0f
 
     GameScaffold(
         title = stringResource(R.string.switches_name),
@@ -64,6 +76,9 @@ fun SwitchesGameScreen(
             diagram = { SwitchesHowToDiagram() },
         ),
         hint = hintAction(!solved) { hintedState = state },
+        progress = progress,
+        tips = TIPS.map { stringResource(it) },
+        tipSeed = history.initial.lit.hashCode(),
         over = solved,
         status = {
             StatusStrip(listOfNotNull(movesChip(history.cursor), par?.let { parChip(it) }))

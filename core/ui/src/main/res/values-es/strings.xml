@@ -52,5 +52,7 @@
     <string name="status_par">Par</string>
     <string name="status_filled">Rellenas</string>
     <string name="status_conflicts">Conflictos</string>
+    <string name="game_tip_label">Consejo</string>
+    <string name="game_pace_ahead">Vas a ritmo de batir tu mejor marca</string>
     <string name="game_stats">Estadísticas</string>
 </resources>

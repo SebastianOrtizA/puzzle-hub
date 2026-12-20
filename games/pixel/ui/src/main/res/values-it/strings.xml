@@ -21,5 +21,12 @@
     <string name="pixel_help_2">Le sequenze sono separate da almeno una cella vuota.</string>
     <string name="pixel_help_3">Tocca una cella per riempirla. Tieni premuto per barrare una cella che sai vuota.</string>
     <string name="pixel_help_4">Un indizio si attenua quando la sua linea è giusta. Il suggerimento mostra dove guardare prima, poi fa la mossa.</string>
+    <string name="pixel_help_5">Su un disegno grande, pizzica con due dita per ingrandire e spostarti. Un dito dipinge sempre.</string>
     <string name="pixel_help_diagram">Un disegno 4 per 4 con i suoi indizi: righe 2, 3, 1 e 1 1; colonne 1 1, 2, 2 e 1 1. I quadrati pieni mostrano la soluzione.</string>
+    <string name="pixel_tip_1">Se i numeri di una linea, con una cella vuota tra l’uno e l’altro, sommano alla sua lunghezza, tutta la linea è risolta.</string>
+    <string name="pixel_tip_2">Uno 0 significa che tutta la linea è vuota: barrala.</string>
+    <string name="pixel_tip_3">Una sequenza lunga si sovrappone a sé stessa: in una linea di 10, una sequenza di 7 riempie sempre le 4 celle centrali.</string>
+    <string name="pixel_tip_4">Barra le celle che sai vuote. I numeri rimasti si leggono meglio.</string>
+    <string name="pixel_tip_5">Una cella riempita sul bordo inizia la prima sequenza: riempi il resto della sequenza e barra la cella successiva.</string>
+    <string name="pixel_tip_6">Trascina il dito sulle celle per riempirne diverse insieme.</string>
 </resources>

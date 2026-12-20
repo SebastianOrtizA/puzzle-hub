@@ -36,4 +36,10 @@
     <string name="sudoku_a11y_digit">%1$d, %2$d left</string>
     <string name="sudoku_a11y_digit_locked">%1$d, locked, %2$d left</string>
     <string name="sudoku_lock_digit">Lock digit</string>
+    <string name="sudoku_tip_1">Look for one digit at a time: find the box, row or column where it has only one cell left.</string>
+    <string name="sudoku_tip_2">Start with the most crowded rows, columns and boxes: they have the fewest options.</string>
+    <string name="sudoku_tip_3">Use notes when you are stuck. A digit that fits only one cell of a row, column or box goes there.</string>
+    <string name="sudoku_tip_4">If two cells in a row, column or box can only hold the same two digits, no other cell of that group can use them.</string>
+    <string name="sudoku_tip_5">A conflict means two equal digits see each other. Undo back to before the mistake.</string>
+    <string name="sudoku_tip_6">Touch and hold a digit on the pad to lock it, then tap every cell where it belongs.</string>
 </resources>

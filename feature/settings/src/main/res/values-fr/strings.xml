@@ -24,6 +24,7 @@
     <string name="settings_left_handed">Gaucher : Drapeau à gauche dans Démineur</string>
     <string name="settings_high_contrast">Contraste élevé (texte et lignes plus marqués)</string>
     <string name="settings_timer">Afficher le chronomètre</string>
+    <string name="settings_tips">Afficher les astuces</string>
     <string name="settings_zen">Mode zen</string>
     <string name="settings_zen_hint">Sans chronomètre, et les parties ne comptent pas dans les statistiques.</string>
     <string name="settings_about">À propos</string>

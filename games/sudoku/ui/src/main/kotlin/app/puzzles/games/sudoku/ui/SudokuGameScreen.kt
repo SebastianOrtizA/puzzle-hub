@@ -36,6 +36,15 @@ import app.puzzles.ui.undoAction
 private const val HINT_NAMED = 1
 private const val HINT_SHOWN = 2
 
+private val TIPS = listOf(
+    R.string.sudoku_tip_1,
+    R.string.sudoku_tip_2,
+    R.string.sudoku_tip_3,
+    R.string.sudoku_tip_4,
+    R.string.sudoku_tip_5,
+    R.string.sudoku_tip_6,
+)
+
 /**
  * Stateless apart from the selection, notes mode and hint step. The caller owns the [History] (and
  * persists it); every change goes out through [onHistoryChange].
@@ -61,6 +70,9 @@ fun SudokuGameScreen(
     val hint = remember(state, step > 0) { if (step > 0) SudokuEngine.hint(state) else null }
     val solved = SudokuEngine.isSolved(state)
     val left = IntArray(10) { if (it == 0) 0 else (9 - state.values.count { v -> v == it }).coerceAtLeast(0) }
+    // Share of the empty cells that have been filled, not counting the givens.
+    val givens = remember(history.initial) { history.initial.values.count { it != 0 } }
+    val progress = (state.values.count { it != 0 } - givens).toFloat() / (state.values.size - givens).coerceAtLeast(1)
 
     fun play(action: SudokuAction) {
         val (next, reduction) = history.apply(SudokuEngine, action)
@@ -117,6 +129,9 @@ fun SudokuGameScreen(
             ),
         ),
         hint = hintAction(!solved) { onHint() },
+        progress = progress,
+        tips = TIPS.map { stringResource(it) },
+        tipSeed = history.initial.givens.hashCode(),
         over = solved,
         status = {
             val conflicts = SudokuEngine.conflicts(state).size

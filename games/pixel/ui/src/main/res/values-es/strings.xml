@@ -21,5 +21,12 @@
     <string name="pixel_help_2">Los tramos se separan por al menos una casilla vacía.</string>
     <string name="pixel_help_3">Toca una casilla para rellenarla. Mantén pulsado para tachar una casilla que sabes que está vacía.</string>
     <string name="pixel_help_4">Una pista se atenúa cuando su línea es correcta. La pista muestra dónde mirar primero y luego juega la jugada.</string>
+    <string name="pixel_help_5">En un dibujo grande, pellizca con dos dedos para acercar y moverte. Un dedo siempre pinta.</string>
     <string name="pixel_help_diagram">Un dibujo de 4 por 4 con sus pistas: filas 2, 3, 1 y 1 1; columnas 1 1, 2, 2 y 1 1. Los cuadrados rellenos muestran la solución.</string>
+    <string name="pixel_tip_1">Si los números de una línea, con un hueco entre cada uno, suman su longitud, toda la línea queda resuelta.</string>
+    <string name="pixel_tip_2">Un 0 significa que toda la línea está vacía: táchala.</string>
+    <string name="pixel_tip_3">Un tramo largo se solapa consigo mismo: en una línea de 10, un tramo de 7 siempre rellena las 4 casillas centrales.</string>
+    <string name="pixel_tip_4">Tacha las casillas que sabes que están vacías. Así se leen mejor los números que quedan.</string>
+    <string name="pixel_tip_5">Una casilla rellena en el borde empieza el primer tramo: rellena el resto del tramo y tacha la casilla siguiente.</string>
+    <string name="pixel_tip_6">Arrastra el dedo por las casillas para rellenar varias a la vez.</string>
 </resources>

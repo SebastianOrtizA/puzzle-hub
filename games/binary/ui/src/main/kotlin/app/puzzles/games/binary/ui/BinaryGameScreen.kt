@@ -30,6 +30,15 @@ import app.puzzles.ui.undoAction
 /** The values a tap steps through: empty, then "0", then "1", then empty again. */
 private const val VALUES = 3
 
+private val TIPS = listOf(
+    R.string.binary_tip_1,
+    R.string.binary_tip_2,
+    R.string.binary_tip_3,
+    R.string.binary_tip_4,
+    R.string.binary_tip_5,
+    R.string.binary_tip_6,
+)
+
 /**
  * Stateless apart from the hint highlight, which lasts until the board changes. The caller owns the [History]
  * (and persists it); every change goes out through [onHistoryChange].
@@ -47,6 +56,9 @@ fun BinaryGameScreen(
     var hintedState by remember { mutableStateOf<BinaryState?>(null) }
     val hint = if (hintedState == state) BinaryEngine.hint(state) else null
     val solved = BinaryEngine.isSolved(state)
+    // Share of the empty cells that have been filled, not counting the givens.
+    val givens = remember(history.initial) { history.initial.values.count { it != 0 } }
+    val progress = (state.values.count { it != 0 } - givens).toFloat() / (state.values.size - givens).coerceAtLeast(1)
 
     fun play(action: BinaryAction) {
         val (next, reduction) = history.apply(BinaryEngine, action)
@@ -81,6 +93,9 @@ fun BinaryGameScreen(
                 play(hint.action)
             }
         },
+        progress = progress,
+        tips = TIPS.map { stringResource(it) },
+        tipSeed = history.initial.givens.hashCode(),
         over = solved,
         status = {
             val conflicts = BinaryEngine.conflicts(state).size

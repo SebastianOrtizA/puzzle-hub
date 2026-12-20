@@ -24,4 +24,10 @@
     <string name="binary_help_3">Chaque ligne et chaque colonne contient autant de 0 que de 1.</string>
     <string name="binary_help_4">Deux lignes ne peuvent pas être identiques, ni deux colonnes.</string>
     <string name="binary_help_5">Touchez une case pour passer de vide à 0 puis 1. L’indice montre d’abord où regarder, puis joue le coup.</string>
+    <string name="binary_tip_1">Deux chiffres identiques côte à côte : les cases de part et d’autre doivent contenir l’autre chiffre.</string>
+    <string name="binary_tip_2">Deux chiffres identiques séparés par une case : celle du milieu doit contenir l’autre chiffre.</string>
+    <string name="binary_tip_3">Quand une ligne ou une colonne a déjà la moitié de ses 0 ou de ses 1, remplissez les cases vides avec l’autre chiffre.</string>
+    <string name="binary_tip_4">Comptez d’abord chaque ligne : elle finira avec autant de 0 que de 1.</string>
+    <string name="binary_tip_5">Une ligne presque pleine ne peut pas copier une autre ligne terminée. Comparez-les.</string>
+    <string name="binary_tip_6">Commencez par les lignes qui ont déjà le plus de chiffres.</string>
 </resources>

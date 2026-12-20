@@ -24,6 +24,7 @@
     <string name="settings_left_handed">Left-handed: Mines Flag on the left</string>
     <string name="settings_high_contrast">High contrast (stronger text and lines)</string>
     <string name="settings_timer">Show timer</string>
+    <string name="settings_tips">Show tips</string>
     <string name="settings_zen">Zen mode</string>
     <string name="settings_zen_hint">No timer, and games are not counted in statistics.</string>
     <string name="about_credit_libraries" translatable="false">Kotlin, Jetpack Compose, AndroidX, Hilt, Room, kotlinx: Apache-2.0</string>

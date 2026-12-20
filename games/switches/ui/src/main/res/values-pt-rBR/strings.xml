@@ -12,4 +12,10 @@
     <string name="switches_help_2">Apague todos os interruptores para vencer.</string>
     <string name="switches_help_3">O par é o menor número de toques que resolve o tabuleiro. Travou? A dica mostra qual interruptor tocar.</string>
     <string name="switches_help_diagram">Tocar o interruptor do meio de um tabuleiro apagado acende ele e seus quatro vizinhos.</string>
+    <string name="switches_tip_1">Tocar em um interruptor duas vezes anula os dois toques: a ordem dos toques não importa.</string>
+    <string name="switches_tip_2">Persiga as luzes: toque no interruptor abaixo de cada um aceso, linha por linha, até restar só a última linha.</string>
+    <string name="switches_tip_3">Par é o menor número de toques que resolve este tabuleiro. Igualá-lo é uma partida perfeita.</string>
+    <string name="switches_tip_4">Cada interruptor é tocado uma vez ou nenhuma. Nunca é preciso tocar em um duas vezes.</string>
+    <string name="switches_tip_5">Travou? Desfazer é de graça: tente um toque e veja o que muda.</string>
+    <string name="switches_tip_6">A dica destaca o próximo interruptor a tocar.</string>
 </resources>

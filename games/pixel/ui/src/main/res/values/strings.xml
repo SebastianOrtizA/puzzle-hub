@@ -21,5 +21,12 @@
     <string name="pixel_help_2">Runs are separated by at least one empty cell.</string>
     <string name="pixel_help_3">Tap a cell to fill it. Touch and hold to cross out a cell you know is empty.</string>
     <string name="pixel_help_4">A clue dims when its line is right. Hint shows where to look first, then plays the move.</string>
+    <string name="pixel_help_5">On a bigger picture, pinch with two fingers to zoom in and move around. One finger always paints.</string>
     <string name="pixel_help_diagram">A 4 by 4 picture with its clues: rows 2, 3, 1 and 1 1; columns 1 1, 2, 2 and 1 1. The filled squares show the solution.</string>
+    <string name="pixel_tip_1">If the numbers of a line, with one empty cell between each, add up to its length, the whole line is known.</string>
+    <string name="pixel_tip_2">A 0 means the whole line is empty: cross it out.</string>
+    <string name="pixel_tip_3">A long run overlaps itself: in a line of 10, a run of 7 always fills the middle 4 cells.</string>
+    <string name="pixel_tip_4">Cross out the cells you know are empty. It makes the remaining numbers easier to read.</string>
+    <string name="pixel_tip_5">A filled cell at the edge begins the first run: fill the rest of that run and cross out the cell after it.</string>
+    <string name="pixel_tip_6">Drag across cells to fill several at once.</string>
 </resources>

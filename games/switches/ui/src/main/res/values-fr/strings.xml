@@ -12,4 +12,10 @@
     <string name="switches_help_2">Éteignez tous les interrupteurs pour gagner.</string>
     <string name="switches_help_3">Le par est le plus petit nombre de touchers qui résout la grille. Bloqué ? L\'indice montre quel interrupteur toucher.</string>
     <string name="switches_help_diagram">Toucher l\'interrupteur du milieu d\'une grille éteinte l\'allume avec ses quatre voisins.</string>
+    <string name="switches_tip_1">Toucher un interrupteur deux fois annule les deux touchers : l’ordre de vos touchers n’a pas d’importance.</string>
+    <string name="switches_tip_2">Chassez les lumières : touchez l’interrupteur sous chaque interrupteur allumé, ligne par ligne, jusqu’à ce qu’il ne reste que la dernière ligne.</string>
+    <string name="switches_tip_3">Le par est le plus petit nombre de touchers qui résout cette grille. L’égaler, c’est une partie parfaite.</string>
+    <string name="switches_tip_4">Chaque interrupteur se touche une fois ou pas du tout. Inutile d’en toucher un deux fois.</string>
+    <string name="switches_tip_5">Bloqué ? Annuler ne coûte rien : essayez un toucher et regardez ce qui change.</string>
+    <string name="switches_tip_6">L’indice met en évidence le prochain interrupteur à toucher.</string>
 </resources>

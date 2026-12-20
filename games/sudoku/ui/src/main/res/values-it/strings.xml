@@ -36,4 +36,10 @@
     <string name="sudoku_a11y_digit">%1$d, ne mancano %2$d</string>
     <string name="sudoku_a11y_digit_locked">%1$d, bloccata, ne mancano %2$d</string>
     <string name="sudoku_lock_digit">Blocca cifra</string>
+    <string name="sudoku_tip_1">Cerca una cifra alla volta: trova il riquadro, la riga o la colonna dove le resta una sola casella.</string>
+    <string name="sudoku_tip_2">Parti dalle righe, colonne e riquadri più pieni: hanno meno possibilità.</string>
+    <string name="sudoku_tip_3">Usa le note quando sei bloccato. Una cifra che entra in una sola casella di una riga, colonna o riquadro va lì.</string>
+    <string name="sudoku_tip_4">Se due caselle di una riga, colonna o riquadro possono contenere solo le stesse due cifre, nessun’altra casella di quel gruppo può usarle.</string>
+    <string name="sudoku_tip_5">Un conflitto significa che due cifre uguali si vedono. Annulla fino a prima dell’errore.</string>
+    <string name="sudoku_tip_6">Tieni premuta una cifra della tastiera per bloccarla, poi tocca ogni casella dove va.</string>
 </resources>

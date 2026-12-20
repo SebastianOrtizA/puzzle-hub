@@ -24,4 +24,10 @@
     <string name="binary_help_3">Cada fila y columna tiene la misma cantidad de 0 y de 1.</string>
     <string name="binary_help_4">No puede haber dos filas iguales ni dos columnas iguales.</string>
     <string name="binary_help_5">Toca una casilla para pasar por vacía, 0 y 1. La pista indica primero dónde mirar y después hace la jugada.</string>
+    <string name="binary_tip_1">Dos dígitos iguales juntos: las casillas a ambos lados deben llevar el otro dígito.</string>
+    <string name="binary_tip_2">Dos dígitos iguales con un hueco entre ellos: el hueco lleva el otro dígito.</string>
+    <string name="binary_tip_3">Cuando una fila o columna ya tiene la mitad de sus 0 o de sus 1, rellena el resto de casillas con el otro dígito.</string>
+    <string name="binary_tip_4">Cuenta primero cada línea: al final tendrá tantos 0 como 1.</string>
+    <string name="binary_tip_5">Una línea casi completa no puede copiar otra línea ya terminada. Compáralas.</string>
+    <string name="binary_tip_6">Empieza por las líneas que ya tienen más dígitos puestos.</string>
 </resources>

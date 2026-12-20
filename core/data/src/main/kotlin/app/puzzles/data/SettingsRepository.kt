@@ -31,6 +31,8 @@ data class Settings(
     /** Mines: start zoomed in so that cells are at least 48 dp, and pan to reach the rest. */
     val largeCells: Boolean = false,
     val showTimer: Boolean = true,
+    /** A technique tip above the board where the screen has room for it. */
+    val showTips: Boolean = true,
     /** Zen mode: no timer and nothing recorded in the statistics. */
     val zen: Boolean = false,
     /** Mirrors one-handed controls (Mines: Flag on the left, Reveal on the right). */
@@ -50,6 +52,7 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
             flagWarnings = p[FLAG_WARNINGS] ?: false,
             largeCells = p[LARGE_CELLS] ?: false,
             showTimer = p[SHOW_TIMER] ?: true,
+            showTips = p[SHOW_TIPS] ?: true,
             zen = p[ZEN] ?: false,
             leftHanded = p[LEFT_HANDED] ?: false,
             helpSeen = p[HELP_SEEN] ?: emptySet(),
@@ -88,6 +91,10 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
         store.edit { it[SHOW_TIMER] = enabled }
     }
 
+    suspend fun setShowTips(enabled: Boolean) {
+        store.edit { it[SHOW_TIPS] = enabled }
+    }
+
     suspend fun setZen(enabled: Boolean) {
         store.edit { it[ZEN] = enabled }
     }
@@ -102,6 +109,7 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
             it[FLAG_WARNINGS] = s.flagWarnings
             it[LARGE_CELLS] = s.largeCells
             it[SHOW_TIMER] = s.showTimer
+            it[SHOW_TIPS] = s.showTips
             it[ZEN] = s.zen
             it[LEFT_HANDED] = s.leftHanded
             it[HELP_SEEN] = (it[HELP_SEEN] ?: emptySet()) + s.helpSeen
@@ -121,6 +129,7 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
         val FLAG_WARNINGS = booleanPreferencesKey("flagWarnings")
         val LARGE_CELLS = booleanPreferencesKey("largeCells")
         val SHOW_TIMER = booleanPreferencesKey("showTimer")
+        val SHOW_TIPS = booleanPreferencesKey("showTips")
         val ZEN = booleanPreferencesKey("zen")
         val LEFT_HANDED = booleanPreferencesKey("leftHanded")
         val HELP_SEEN = stringSetPreferencesKey("helpSeen")

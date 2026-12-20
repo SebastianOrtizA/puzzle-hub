@@ -1,12 +1,19 @@
 package app.puzzles.board
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.calculateCentroid
+import androidx.compose.foundation.gestures.calculateCentroidSize
+import androidx.compose.foundation.gestures.calculatePan
+import androidx.compose.foundation.gestures.calculateZoom
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -14,10 +21,13 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.PointerInputScope
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.input.pointer.positionChanged
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onSizeChanged
@@ -36,7 +46,8 @@ import kotlin.math.roundToInt
 fun rememberCellPx(cellSize: Dp): Float = with(LocalDensity.current) { cellSize.toPx() }
 
 /**
- * A [cols] x [rows] board drawn on one Canvas with pinch-zoom, pan, tap and long-press, and (when [onDragCell] is set, which then replaces pan) one-finger painting across cells.
+ * A [cols] x [rows] board drawn on one Canvas with pinch-zoom, pan, tap and long-press, and (when [onDragCell] is set) one-finger painting across cells,
+ * in which case pan and zoom need two fingers.
  *
  * The transform is read only inside `graphicsLayer {}`, so pinch/pan never recomposes. The board starts
  * fitted to the viewport width and can zoom up to [maxZoom] times that.
@@ -53,6 +64,8 @@ fun ZoomPanGrid(
     modifier: Modifier = Modifier,
     maxZoom: Float = 4f,
     startScale: Float = 0f,
+    /** The current pan/zoom. Pass your own to draw something that follows the board (read it only while drawing, so a pinch does not recompose). */
+    transform: MutableState<PanZoom> = remember { mutableStateOf(PanZoom(0f, 0f, 0f)) },
     onTap: (Int) -> Unit = {},
     onLongPress: (Int) -> Unit = {},
     onDragStart: (Int) -> Unit = {},
@@ -63,7 +76,7 @@ fun ZoomPanGrid(
 ) {
     val boardW = (cols * cellPx).toInt()
     val boardH = (rows * cellPx).toInt()
-    var pz by remember { mutableStateOf(PanZoom(0f, 0f, 0f)) }
+    var pz by transform
     var viewport by remember { mutableStateOf(IntSize.Zero) }
     val currentOnTap by rememberUpdatedState(onTap)
     val currentOnLongPress by rememberUpdatedState(onLongPress)
@@ -81,11 +94,17 @@ fun ZoomPanGrid(
                 viewport = it
                 pz = if (pz.scale == 0f) PanZoom(maxOf(it.width / boardW.toFloat(), startScale), 0f, 0f).fit() else pz.fit()
             }
-            .pointerInput(Unit) {
-                detectTransformGestures { centroid, pan, zoom, _ ->
+            .pointerInput(paints) {
+                fun applyGesture(centroid: Offset, pan: Offset, zoom: Float) {
                     // Read here, not captured: the viewport is unknown when this handler is first created.
                     val fitScale = PanZoom.fitScale(boardW.toFloat(), viewport.width.toFloat())
                     pz = pz.transformed(centroid, pan, zoom, fitScale, maxZoom * fitScale).fit()
+                }
+                // One finger paints on a painting board, so only two fingers move or zoom it.
+                if (paints) {
+                    detectTwoFingerTransform { centroid, pan, zoom -> applyGesture(centroid, pan, zoom) }
+                } else {
+                    detectTransformGestures { centroid, pan, zoom, _ -> applyGesture(centroid, pan, zoom) }
                 }
             }
             .pointerInput(cols, rows, cellPx) {
@@ -152,6 +171,36 @@ private fun CellSemanticsLayer(cols: Int, rows: Int, cell: Int, cellContent: @Co
         layout(cell * cols, cell * rows) {
             placeables.forEachIndexed { i, p -> p.place(i % cols * cell, i / cols * cell) }
         }
+    }
+}
+
+/** Like `detectTransformGestures`, but a gesture only counts while at least two fingers are down. */
+private suspend fun PointerInputScope.detectTwoFingerTransform(onGesture: (centroid: Offset, pan: Offset, zoom: Float) -> Unit) {
+    awaitEachGesture {
+        var zoom = 1f
+        var pan = Offset.Zero
+        var pastTouchSlop = false
+        val touchSlop = viewConfiguration.touchSlop
+        awaitFirstDown(requireUnconsumed = false)
+        do {
+            val event = awaitPointerEvent()
+            val cancelled = event.changes.any { it.isConsumed }
+            if (!cancelled && event.changes.count { it.pressed } >= 2) {
+                val zoomChange = event.calculateZoom()
+                val panChange = event.calculatePan()
+                if (!pastTouchSlop) {
+                    zoom *= zoomChange
+                    pan += panChange
+                    val zoomMotion = abs(1 - zoom) * event.calculateCentroidSize(useCurrent = false)
+                    if (zoomMotion > touchSlop || pan.getDistance() > touchSlop) pastTouchSlop = true
+                }
+                if (pastTouchSlop) {
+                    val centroid = event.calculateCentroid(useCurrent = false)
+                    if (zoomChange != 1f || panChange != Offset.Zero) onGesture(centroid, panChange, zoomChange)
+                    event.changes.forEach { if (it.positionChanged()) it.consume() }
+                }
+            }
+        } while (!cancelled && event.changes.any { it.pressed })
     }
 }
 

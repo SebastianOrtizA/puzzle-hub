@@ -53,4 +53,6 @@
     <string name="status_filled">Filled</string>
     <string name="status_conflicts">Conflicts</string>
     <string name="game_stats">Statistics</string>
+    <string name="game_tip_label">Tip</string>
+    <string name="game_pace_ahead">On pace to beat your best</string>
 </resources>

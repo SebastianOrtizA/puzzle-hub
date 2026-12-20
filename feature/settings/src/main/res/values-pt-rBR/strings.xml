@@ -24,6 +24,7 @@
     <string name="settings_left_handed">Canhoto: Bandeira à esquerda em Minas</string>
     <string name="settings_high_contrast">Alto contraste (texto e linhas mais marcados)</string>
     <string name="settings_timer">Mostrar cronômetro</string>
+    <string name="settings_tips">Mostrar dicas</string>
     <string name="settings_zen">Modo zen</string>
     <string name="settings_zen_hint">Sem cronômetro, e as partidas não contam nas estatísticas.</string>
     <string name="settings_about">Sobre</string>

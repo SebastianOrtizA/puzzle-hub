@@ -21,5 +21,12 @@
     <string name="pixel_help_2">Les suites sont séparées par au moins une case vide.</string>
     <string name="pixel_help_3">Touchez une case pour la remplir. Appuyez longuement pour barrer une case que vous savez vide.</string>
     <string name="pixel_help_4">Un indice s’estompe quand sa ligne est juste. L’aide montre où regarder d’abord, puis joue le coup.</string>
+    <string name="pixel_help_5">Sur un grand dessin, pincez à deux doigts pour zoomer et vous déplacer. Un doigt peint toujours.</string>
     <string name="pixel_help_diagram">Un dessin de 4 par 4 avec ses indices : lignes 2, 3, 1 et 1 1 ; colonnes 1 1, 2, 2 et 1 1. Les carrés remplis montrent la solution.</string>
+    <string name="pixel_tip_1">Si les nombres d’une ligne, avec une case vide entre chacun, totalisent sa longueur, toute la ligne est connue.</string>
+    <string name="pixel_tip_2">Un 0 signifie que toute la ligne est vide : barrez-la.</string>
+    <string name="pixel_tip_3">Une longue suite se chevauche elle-même : dans une ligne de 10, une suite de 7 remplit toujours les 4 cases du milieu.</string>
+    <string name="pixel_tip_4">Barrez les cases que vous savez vides. Les nombres restants se lisent mieux.</string>
+    <string name="pixel_tip_5">Une case remplie au bord commence la première suite : remplissez le reste de la suite et barrez la case suivante.</string>
+    <string name="pixel_tip_6">Faites glisser le doigt sur les cases pour en remplir plusieurs d’un coup.</string>
 </resources>

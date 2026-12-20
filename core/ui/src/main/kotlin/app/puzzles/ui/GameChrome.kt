@@ -30,6 +30,8 @@ class GameChrome(
     val puzzleCode: (() -> String?)? = null,
     /** Starts the puzzle of a code typed in; null where the game takes no codes. */
     val onPlayCode: ((String) -> PlayCodeResult)? = null,
+    /** Show a technique tip above the board where there is room (Settings > Show tips). */
+    val showTips: Boolean = true,
     val onSettings: () -> Unit = {},
     val onStats: () -> Unit = {},
     /** Shown in the menu. */

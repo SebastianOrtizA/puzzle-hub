@@ -36,4 +36,10 @@
     <string name="sudoku_a11y_digit">%1$d, %2$d restants</string>
     <string name="sudoku_a11y_digit_locked">%1$d, verrouillé, %2$d restants</string>
     <string name="sudoku_lock_digit">Verrouiller le chiffre</string>
+    <string name="sudoku_tip_1">Cherchez un chiffre à la fois : repérez le bloc, la ligne ou la colonne où il ne lui reste qu’une case.</string>
+    <string name="sudoku_tip_2">Commencez par les lignes, colonnes et blocs les plus remplis : ils offrent le moins de choix.</string>
+    <string name="sudoku_tip_3">Servez-vous des notes quand vous êtes bloqué. Un chiffre qui ne tient que dans une case d’une ligne, colonne ou bloc y va.</string>
+    <string name="sudoku_tip_4">Si deux cases d’une ligne, colonne ou bloc ne peuvent contenir que les deux mêmes chiffres, aucune autre case de ce groupe ne peut les utiliser.</string>
+    <string name="sudoku_tip_5">Un conflit signifie que deux chiffres identiques se voient. Annulez jusqu’avant l’erreur.</string>
+    <string name="sudoku_tip_6">Maintenez un chiffre du pavé pour le verrouiller, puis touchez chaque case où il va.</string>
 </resources>

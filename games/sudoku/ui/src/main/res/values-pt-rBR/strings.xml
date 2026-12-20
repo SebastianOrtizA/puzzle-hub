@@ -36,4 +36,10 @@
     <string name="sudoku_a11y_digit">%1$d, faltam %2$d</string>
     <string name="sudoku_a11y_digit_locked">%1$d, travado, faltam %2$d</string>
     <string name="sudoku_lock_digit">Travar dígito</string>
+    <string name="sudoku_tip_1">Procure um dígito de cada vez: ache o bloco, a linha ou a coluna onde ele só tem uma célula sobrando.</string>
+    <string name="sudoku_tip_2">Comece pelas linhas, colunas e blocos mais cheios: eles têm menos opções.</string>
+    <string name="sudoku_tip_3">Use as anotações quando travar. Um dígito que só cabe em uma célula de uma linha, coluna ou bloco vai ali.</string>
+    <string name="sudoku_tip_4">Se duas células de uma linha, coluna ou bloco só aceitam os mesmos dois dígitos, nenhuma outra célula desse grupo pode usá-los.</string>
+    <string name="sudoku_tip_5">Um conflito significa que dois dígitos iguais se enxergam. Desfaça até antes do erro.</string>
+    <string name="sudoku_tip_6">Mantenha um dígito do teclado pressionado para travá-lo e depois toque em cada célula onde ele vai.</string>
 </resources>

@@ -24,4 +24,10 @@
     <string name="binary_help_3">Ogni riga e colonna ha lo stesso numero di 0 e di 1.</string>
     <string name="binary_help_4">Non possono esserci due righe uguali né due colonne uguali.</string>
     <string name="binary_help_5">Tocca una cella per passare da vuota a 0 e a 1. Il suggerimento mostra prima dove guardare, poi fa la mossa.</string>
+    <string name="binary_tip_1">Due cifre uguali affiancate: le celle ai due lati devono contenere l’altra cifra.</string>
+    <string name="binary_tip_2">Due cifre uguali con una cella in mezzo: quella cella deve contenere l’altra cifra.</string>
+    <string name="binary_tip_3">Quando una riga o colonna ha già metà dei suoi 0 o dei suoi 1, riempi le celle vuote con l’altra cifra.</string>
+    <string name="binary_tip_4">Conta prima ogni linea: alla fine avrà tanti 0 quanti 1.</string>
+    <string name="binary_tip_5">Una linea quasi piena non può copiare un’altra linea già completa. Confrontale.</string>
+    <string name="binary_tip_6">Parti dalle linee che hanno già più cifre inserite.</string>
 </resources>

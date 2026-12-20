@@ -70,12 +70,13 @@ data object AboutKey : NavKey
 data class StatsKey(val gameId: String? = null) : NavKey
 
 @Composable
-fun AppNavigation(launch: app.puzzles.LaunchRequest?, onLaunchHandled: () -> Unit, haptics: Boolean, sounds: Boolean, flagWarnings: Boolean, largeCells: Boolean, showTimer: Boolean, zen: Boolean, leftHanded: Boolean, helpSeen: Set<String>, onHelpSeen: (String) -> Unit) {
+fun AppNavigation(launch: app.puzzles.LaunchRequest?, onLaunchHandled: () -> Unit, haptics: Boolean, sounds: Boolean, flagWarnings: Boolean, largeCells: Boolean, showTimer: Boolean, showTips: Boolean, zen: Boolean, leftHanded: Boolean, helpSeen: Set<String>, onHelpSeen: (String) -> Unit) {
     // Nav entries are remembered, so they must read the setting through state to see a change.
     val warnFlags by rememberUpdatedState(flagWarnings)
     val bigCells by rememberUpdatedState(largeCells)
     val lefty by rememberUpdatedState(leftHanded)
     val timer by rememberUpdatedState(showTimer)
+    val tips by rememberUpdatedState(showTips)
     val zenMode by rememberUpdatedState(zen)
     val seen by rememberUpdatedState(helpSeen)
     val markSeen by rememberUpdatedState(onHelpSeen)
@@ -112,6 +113,7 @@ fun AppNavigation(launch: app.puzzles.LaunchRequest?, onLaunchHandled: () -> Uni
             entry<GameKey> { key ->
                 val frame = FrameOptions(
                     showTimer = timer,
+                    showTips = tips,
                     zen = zenMode,
                     helpSeen = seen,
                     onHelpSeen = { markSeen(it) },
@@ -137,6 +139,7 @@ fun AppNavigation(launch: app.puzzles.LaunchRequest?, onLaunchHandled: () -> Uni
 /** What the game screens take from the app around them. */
 private class FrameOptions(
     val showTimer: Boolean,
+    val showTips: Boolean,
     val zen: Boolean,
     val helpSeen: Set<String>,
     val onHelpSeen: (String) -> Unit,
@@ -291,6 +294,7 @@ private fun <S : Any, A : Any> GameFrame(
                 archived = viewModel.archiveDay != null,
             ),
             accent = gameAccent(viewModel.gameId),
+            showTips = frame.showTips,
             helpSeen = viewModel.gameId in frame.helpSeen,
             onHelpSeen = { frame.onHelpSeen(viewModel.gameId) },
             onBack = frame.onBack,

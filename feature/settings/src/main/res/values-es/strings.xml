@@ -24,6 +24,7 @@
     <string name="settings_left_handed">Zurdos: Marcar a la izquierda en Minas</string>
     <string name="settings_high_contrast">Alto contraste (texto y líneas más marcados)</string>
     <string name="settings_timer">Mostrar cronómetro</string>
+    <string name="settings_tips">Mostrar consejos</string>
     <string name="settings_zen">Modo zen</string>
     <string name="settings_zen_hint">Sin cronómetro, y las partidas no cuentan en las estadísticas.</string>
     <string name="settings_about">Acerca de</string>

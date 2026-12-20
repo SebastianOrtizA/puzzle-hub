@@ -98,6 +98,12 @@ fun GameScaffold(
     /** Takes the end of the game back, offered first on the results sheet; null where that makes no sense. */
     onUndoEnd: (() -> Unit)? = null,
     howTo: HowToPlay? = null,
+    /** How far the puzzle is solved, 0 to 1, for the bar above the board; null shows no bar. */
+    progress: Float? = null,
+    /** Short technique tips; one is shown above the board when there is room and the player has not turned tips off. */
+    tips: List<String> = emptyList(),
+    /** Picks the tip: give a number that comes from the puzzle (such as the hash of its start state), so that a new game shows another tip. */
+    tipSeed: Int = 0,
     scrolls: Boolean = true,
     status: @Composable ColumnScope.() -> Unit = {},
     message: @Composable ColumnScope.() -> Unit = {},
@@ -144,14 +150,31 @@ fun GameScaffold(
                 if (scrolls) {
                     // Short content sits at the bottom, within thumb reach; tall content scrolls.
                     BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
-                        Column(
-                            Modifier.heightIn(min = maxHeight).verticalScroll(rememberScrollState()),
-                            verticalArrangement = Arrangement.spacedBy(SPACING, if (wide) Alignment.CenterVertically else Alignment.Bottom),
-                        ) {
-                            if (wide) Column(Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite }, content = status)
-                            board()
-                            controls()
-                            Column(Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite }, content = message)
+                        if (wide) {
+                            Column(
+                                Modifier.heightIn(min = maxHeight).verticalScroll(rememberScrollState()),
+                                verticalArrangement = Arrangement.spacedBy(SPACING, Alignment.CenterVertically),
+                            ) {
+                                Column(Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite }, content = status)
+                                board()
+                                controls()
+                                Column(Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite }, content = message)
+                            }
+                        } else {
+                            val tip = pickTip(tips, tipSeed)?.takeIf { chrome.showTips }
+                            val viewportHeight = maxHeight
+                            Column(Modifier.verticalScroll(rememberScrollState())) {
+                                // The height the board leaves is filled with the message, the records and a tip (see BoardWithBand).
+                                BoardWithBand(
+                                    viewportHeight = viewportHeight,
+                                    spacing = SPACING,
+                                    message = message,
+                                    records = { RecordsPanel(progress, chrome) },
+                                    tip = { tip?.let { TipCard(it) } },
+                                    controls = controls,
+                                    board = board,
+                                )
+                            }
                         }
                     }
                 } else {

@@ -12,4 +12,10 @@
     <string name="switches_help_2">Spegni tutti gli interruttori per vincere.</string>
     <string name="switches_help_3">Il par è il minor numero di tocchi che risolve la griglia. Bloccato? Il suggerimento indica quale interruttore toccare.</string>
     <string name="switches_help_diagram">Toccando l\'interruttore centrale di una griglia spenta si accendono lui e i suoi quattro vicini.</string>
+    <string name="switches_tip_1">Toccare un interruttore due volte annulla i due tocchi: l’ordine dei tocchi non conta.</string>
+    <string name="switches_tip_2">Insegui le luci: tocca l’interruttore sotto ogni interruttore acceso, riga per riga, finché resta solo l’ultima riga.</string>
+    <string name="switches_tip_3">Il par è il minor numero di tocchi che risolve questa griglia. Eguagliarlo è una partita perfetta.</string>
+    <string name="switches_tip_4">Ogni interruttore va toccato una volta o mai. Non serve mai toccarne uno due volte.</string>
+    <string name="switches_tip_5">Bloccato? Annullare non costa nulla: prova un tocco e guarda cosa cambia.</string>
+    <string name="switches_tip_6">Il suggerimento evidenzia il prossimo interruttore da toccare.</string>
 </resources>

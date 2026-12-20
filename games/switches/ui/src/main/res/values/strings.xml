@@ -12,4 +12,10 @@
     <string name="switches_help_2">Turn every switch off to win.</string>
     <string name="switches_help_3">Par is the fewest taps that can solve the board. Stuck? Hint shows which switch to tap.</string>
     <string name="switches_help_diagram">Tapping the middle switch of an empty board lights it and its four neighbours.</string>
+    <string name="switches_tip_1">Tap a switch twice and the two taps cancel out, so the order of your taps never matters.</string>
+    <string name="switches_tip_2">Chase the lights: tap the switch below each lit one, row by row, until only the last row is left.</string>
+    <string name="switches_tip_3">Par is the fewest taps that solve this board. Matching it is a perfect game.</string>
+    <string name="switches_tip_4">Each switch is tapped either once or not at all. You never need to tap one twice.</string>
+    <string name="switches_tip_5">Stuck? Undo is free: try a tap and look at what it changes.</string>
+    <string name="switches_tip_6">Hint highlights the next switch to tap.</string>
 </resources>

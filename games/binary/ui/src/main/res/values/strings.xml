@@ -24,4 +24,10 @@
     <string name="binary_help_3">Every row and column has the same number of 0s and 1s.</string>
     <string name="binary_help_4">No two rows are the same, and no two columns are the same.</string>
     <string name="binary_help_5">Tap a cell to step through empty, 0 and 1. Hint shows where to look first, then plays the move.</string>
+    <string name="binary_tip_1">Two equal digits side by side: the cells on both sides of them must be the other digit.</string>
+    <string name="binary_tip_2">Two equal digits with a gap between them: the gap must be the other digit.</string>
+    <string name="binary_tip_3">When a row or column already has half of its 0s or 1s, fill its empty cells with the other digit.</string>
+    <string name="binary_tip_4">Count each line first: in the end it holds as many 0s as 1s.</string>
+    <string name="binary_tip_5">A nearly full line may not copy another complete line. Compare them.</string>
+    <string name="binary_tip_6">Start with the lines that already have the most digits filled in.</string>
 </resources>

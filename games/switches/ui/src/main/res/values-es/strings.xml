@@ -12,4 +12,10 @@
     <string name="switches_help_2">Apaga todos los interruptores para ganar.</string>
     <string name="switches_help_3">El par es el menor número de toques que resuelve el tablero. ¿Atascado? La pista te dice qué interruptor tocar.</string>
     <string name="switches_help_diagram">Al tocar el interruptor central de un tablero apagado, se encienden él y sus cuatro vecinos.</string>
+    <string name="switches_tip_1">Si tocas un interruptor dos veces, los toques se anulan: el orden de tus toques no importa.</string>
+    <string name="switches_tip_2">Persigue las luces: toca el interruptor de debajo de cada uno encendido, fila a fila, hasta que solo quede la última fila.</string>
+    <string name="switches_tip_3">Par es el mínimo de toques que resuelve este tablero. Igualarlo es una partida perfecta.</string>
+    <string name="switches_tip_4">Cada interruptor se toca una vez o ninguna. Nunca hace falta tocar uno dos veces.</string>
+    <string name="switches_tip_5">¿Atascado? Deshacer es gratis: prueba un toque y mira qué cambia.</string>
+    <string name="switches_tip_6">La pista resalta el siguiente interruptor que tocar.</string>
 </resources>

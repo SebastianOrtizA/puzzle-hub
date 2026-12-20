@@ -21,5 +21,12 @@
     <string name="pixel_help_2">As sequências são separadas por pelo menos uma casa vazia.</string>
     <string name="pixel_help_3">Toque numa casa para preenchê-la. Mantenha pressionado para riscar uma casa que você sabe que está vazia.</string>
     <string name="pixel_help_4">Uma dica fica apagada quando sua linha está certa. A dica mostra onde olhar primeiro e depois faz a jogada.</string>
+    <string name="pixel_help_5">Em um desenho grande, faça o gesto de pinça com dois dedos para ampliar e se mover. Um dedo sempre pinta.</string>
     <string name="pixel_help_diagram">Um desenho de 4 por 4 com suas dicas: linhas 2, 3, 1 e 1 1; colunas 1 1, 2, 2 e 1 1. Os quadrados preenchidos mostram a solução.</string>
+    <string name="pixel_tip_1">Se os números de uma linha, com uma casa vazia entre cada um, somam o tamanho dela, a linha inteira está resolvida.</string>
+    <string name="pixel_tip_2">Um 0 significa que a linha toda está vazia: risque-a.</string>
+    <string name="pixel_tip_3">Uma sequência longa se sobrepõe a si mesma: numa linha de 10, uma sequência de 7 sempre preenche as 4 casas do meio.</string>
+    <string name="pixel_tip_4">Risque as casas que você sabe que estão vazias. Os números restantes ficam mais fáceis de ler.</string>
+    <string name="pixel_tip_5">Uma casa preenchida na borda começa a primeira sequência: preencha o resto dela e risque a casa seguinte.</string>
+    <string name="pixel_tip_6">Arraste o dedo pelas casas para preencher várias de uma vez.</string>
 </resources>

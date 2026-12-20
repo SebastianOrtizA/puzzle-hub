@@ -26,6 +26,15 @@ import app.puzzles.ui.hintAction
 import app.puzzles.ui.redoAction
 import app.puzzles.ui.undoAction
 
+private val TIPS = listOf(
+    R.string.pixel_tip_1,
+    R.string.pixel_tip_2,
+    R.string.pixel_tip_3,
+    R.string.pixel_tip_4,
+    R.string.pixel_tip_5,
+    R.string.pixel_tip_6,
+)
+
 /**
  * Stateless apart from the hint highlight, which lasts until the board changes. The caller owns the [History]
  * (and persists it); every change goes out through [onHistoryChange]. Tap fills (or clears), long press crosses.
@@ -80,6 +89,7 @@ fun PixelGameScreen(
                 stringResource(R.string.pixel_help_2),
                 stringResource(R.string.pixel_help_3),
                 stringResource(R.string.pixel_help_4),
+                stringResource(R.string.pixel_help_5),
             ),
             diagram = { PixelHowToDiagram() },
         ),
@@ -91,6 +101,9 @@ fun PixelGameScreen(
                 play(hint.action)
             }
         },
+        progress = state.values.count { it == PixelState.FILLED }.toFloat() / state.rowClues.sumOf { it.sum() }.coerceAtLeast(1),
+        tips = TIPS.map { stringResource(it) },
+        tipSeed = history.initial.rowClues.hashCode(),
         over = solved,
         status = {
             val filled = state.values.count { it == PixelState.FILLED }

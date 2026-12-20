@@ -39,6 +39,16 @@ class PixelScreenshotTest {
 
     @Test fun largeText() = capture("pixel_large_text", fontScale = 2f) { Screen() }
 
+    /** The biggest picture: its clues are the widest, so this is where the cells are smallest. */
+    @Test fun hard() = capture("pixel_hard") {
+        PixelGameScreen(
+            History.start(PixelEngine.newGame(PixelConfig(Difficulty.HARD), 7L)),
+            onHistoryChange = {},
+            onNewGame = {},
+            chrome = GameChrome(elapsed = { 95_000 }),
+        )
+    }
+
     @Composable
     private fun Screen() {
         val game = PixelEngine.newGame(PixelConfig(Difficulty.MEDIUM), 42L)

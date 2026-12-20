@@ -24,4 +24,10 @@
     <string name="binary_help_3">Cada linha e coluna tem a mesma quantidade de 0 e de 1.</string>
     <string name="binary_help_4">Não pode haver duas linhas iguais nem duas colunas iguais.</string>
     <string name="binary_help_5">Toque em uma célula para alternar entre vazia, 0 e 1. A dica mostra primeiro onde olhar e depois faz a jogada.</string>
+    <string name="binary_tip_1">Dois dígitos iguais lado a lado: as células dos dois lados devem ter o outro dígito.</string>
+    <string name="binary_tip_2">Dois dígitos iguais com um espaço entre eles: o espaço deve ter o outro dígito.</string>
+    <string name="binary_tip_3">Quando uma linha ou coluna já tem metade dos seus 0 ou dos seus 1, preencha as células vazias com o outro dígito.</string>
+    <string name="binary_tip_4">Conte cada linha primeiro: no final ela terá tantos 0 quanto 1.</string>
+    <string name="binary_tip_5">Uma linha quase completa não pode copiar outra linha já pronta. Compare-as.</string>
+    <string name="binary_tip_6">Comece pelas linhas que já têm mais dígitos preenchidos.</string>
 </resources>
