@@ -37,17 +37,18 @@ object PixelEngine : GameEngine<PixelState, PixelAction, PixelConfig> {
     }
 
     override fun reduce(state: PixelState, action: PixelAction): Reduction<PixelState> = when (action) {
-        is PixelAction.Set -> set(state, action.cell, action.value)
+        is PixelAction.Set -> paint(state, listOf(action.cell), action.value)
+        is PixelAction.Paint -> paint(state, action.cells, action.value)
     }
 
-    private fun set(state: PixelState, cell: Int, value: Int): Reduction<PixelState> {
-        val error = when {
-            cell !in state.values.indices || value !in 0..2 -> "pixel_error_out_of_range"
-            state.values[cell] == value -> "pixel_error_no_change"
-            else -> null
+    private fun paint(state: PixelState, cells: List<Int>, value: Int): Reduction<PixelState> {
+        if (value !in 0..2 || cells.any { it !in state.values.indices }) {
+            return Reduction(state, listOf(GameEvent.Rejected("pixel_error_out_of_range")))
         }
-        if (error != null) return Reduction(state, listOf(GameEvent.Rejected(error)))
-        val next = state.copy(values = state.values.toMutableList().also { it[cell] = value })
+        val values = state.values.toMutableList()
+        for (cell in cells) values[cell] = value
+        if (values == state.values) return Reduction(state, listOf(GameEvent.Rejected("pixel_error_no_change")))
+        val next = state.copy(values = values)
         return Reduction(next, if (isSolved(next)) listOf(GameEvent.Moved, GameEvent.Won) else listOf(GameEvent.Moved))
     }
 

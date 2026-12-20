@@ -57,6 +57,7 @@ fun ZoomPanGrid(
     onLongPress: (Int) -> Unit = {},
     onDragStart: (Int) -> Unit = {},
     onDragCell: ((Int) -> Unit)? = null,
+    onDragEnd: () -> Unit = {},
     cellSemantics: @Composable (index: Int) -> Unit = {},
     draw: DrawScope.() -> Unit,
 ) {
@@ -68,6 +69,7 @@ fun ZoomPanGrid(
     val currentOnLongPress by rememberUpdatedState(onLongPress)
     val currentOnDragStart by rememberUpdatedState(onDragStart)
     val currentOnDragCell by rememberUpdatedState(onDragCell)
+    val currentOnDragEnd by rememberUpdatedState(onDragEnd)
     val paints = onDragCell != null
 
     fun PanZoom.fit() = clamped(boardW.toFloat(), boardH.toFloat(), viewport.width.toFloat(), viewport.height.toFloat())
@@ -100,6 +102,8 @@ fun ZoomPanGrid(
                         last = pz.hitCell(p, cellPx, cols, rows) ?: -1
                         if (last >= 0) currentOnDragStart(last)
                     },
+                    onDragEnd = { currentOnDragEnd() },
+                    onDragCancel = { currentOnDragEnd() },
                     onDrag = { change, _ ->
                         val cell = pz.hitCell(change.position, cellPx, cols, rows)
                         if (cell != null && cell != last) {

@@ -90,3 +90,19 @@ class PixelEngineTest {
         assertFalse((0 until 5).all { PixelEngine.rowDone(state, it) })
     }
 }
+
+class PixelPaintTest {
+    @Test fun aStrokeIsOneUndoStep() {
+        val start = PixelEngine.newGame(PixelConfig(Difficulty.EASY), 1)
+        var history = app.puzzles.core.engine.game.History.start<PixelState, PixelAction>(start)
+        history = history.apply(PixelEngine, PixelAction.Paint(listOf(0, 1, 2), PixelState.FILLED)).first
+        assertEquals(3, history.current.values.count { it == PixelState.FILLED })
+        assertEquals(start, history.undo(PixelEngine).current)
+    }
+
+    @Test fun paintingNothingNewIsRejected() {
+        val state = PixelEngine.newGame(PixelConfig(Difficulty.EASY), 1)
+        assertTrue(PixelEngine.reduce(state, PixelAction.Paint(listOf(0, 1), PixelState.EMPTY)).isRejected)
+        assertTrue(PixelEngine.reduce(state, PixelAction.Paint(listOf(99), PixelState.FILLED)).isRejected)
+    }
+}

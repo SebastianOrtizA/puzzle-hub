@@ -54,6 +54,7 @@ fun PixelBoardView(
     onLongPress: (Int) -> Unit,
     onDragStart: (Int) -> Unit,
     onDragCell: (Int) -> Unit,
+    onDragEnd: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val colors = LocalPuzzleColors.current
@@ -91,6 +92,7 @@ fun PixelBoardView(
                     onLongPress = onLongPress,
                     onDragStart = onDragStart,
                     onDragCell = onDragCell,
+                    onDragEnd = onDragEnd,
                     cellSemantics = { i ->
                         val label = PixelEngine.describe(state, CellRef(i / n, i % n)).focus?.resolve().orEmpty()
                         Box(

@@ -48,4 +48,9 @@ sealed interface PixelAction {
     @Serializable
     @SerialName("set")
     data class Set(@SerialName("cell") val cell: Int, @SerialName("value") val value: Int) : PixelAction
+
+    /** Puts [value] in every one of [cells]: one drag across the board, undone in one step. */
+    @Serializable
+    @SerialName("paint")
+    data class Paint(@SerialName("cells") val cells: List<Int>, @SerialName("value") val value: Int) : PixelAction
 }
