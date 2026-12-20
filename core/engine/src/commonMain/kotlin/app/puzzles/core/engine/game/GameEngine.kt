@@ -18,6 +18,9 @@ sealed interface GameEvent {
     data class Rejected(val reason: String) : GameEvent
 
     data class Merged(val count: Int) : GameEvent
+
+    /** A flag was put on a cell ([on]) or taken off it. */
+    data class Flagged(val on: Boolean) : GameEvent
     data object Won : GameEvent
     data object Lost : GameEvent
     data class Stat(val key: String, val value: Long) : GameEvent

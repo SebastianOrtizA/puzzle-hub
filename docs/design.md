@@ -35,7 +35,7 @@ HUB                                  GAME (same frame for every game)
 - Type: Inter (OFL), Latin subset, tabular figures. Icons: Material Symbols Rounded.
 - 4dp spacing grid. Radius: cells 4, keys 8, cards 12, sheets 28.
 - Motion: 100 / 200 / 300 / 600 ms. Reduced motion = short fade, nothing loops.
-- Haptics: Android constants (tap, long-press, reject, confirm), at most one per input. Sounds off by default.
+- Haptics: at most one per input, highest first: confirm (win) > reject (loss, illegal move) > merge (Merge tiles joined; threshold-activate, API 34) > flag on (context click) > flag off (segment tick, API 34) > tick (any other move). Older Android falls back (`Haptics.kt`, tested in `HapticsTest`). Sounds off by default.
 
 ## Games
 - **Sudoku:** tap cell then number; long-press a digit to lock it. 2×5 pad. Notes toggle. 3-step hints (name technique, highlight cells, fill). Easy / Medium / Hard / Expert.

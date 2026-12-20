@@ -18,7 +18,7 @@ private fun rejected(state: MinesState, reason: String) = Reduction(state, listO
 private fun flag(state: MinesState, cell: Int): Reduction<MinesState> {
     if (cell in state.revealed) return rejected(state, "mines_error_already_revealed")
     val flags = if (cell in state.flags) state.flags - cell else state.flags + cell
-    return Reduction(state.copy(flags = flags), listOf(GameEvent.Moved))
+    return Reduction(state.copy(flags = flags), listOf(GameEvent.Moved, GameEvent.Flagged(cell in flags)))
 }
 
 /**

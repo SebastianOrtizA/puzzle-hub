@@ -87,6 +87,13 @@ class MinesEngineTest {
     }
 
     @Test
+    fun flaggingAndUnflaggingSayWhichWay() {
+        val on = MinesEngine.reduce(topRow, MinesAction.Flag(40))
+        assertEquals(listOf(GameEvent.Moved, GameEvent.Flagged(true)), on.events)
+        assertEquals(listOf(GameEvent.Moved, GameEvent.Flagged(false)), MinesEngine.reduce(on.state, MinesAction.Flag(40)).events)
+    }
+
+    @Test
     fun revealingAMineLosesAndEndsTheGame() {
         val result = MinesEngine.reduce(topRow, MinesAction.Reveal(3))
         assertEquals(listOf(GameEvent.Moved, GameEvent.Lost), result.events)
