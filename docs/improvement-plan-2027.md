@@ -52,7 +52,7 @@ Tier A deliberately leaves out new games, the widget and sounds, to protect the 
 | B7 | **App shortcuts**: Continue, Today's dailies, last game | `res/xml/shortcuts.xml`, `MainActivity` |
 | B8 | **Export/import backup** (done 2026-12-19; `Backup.kt`, Settings group "Backup"): zip through the system file picker | `:core:data` |
 | B9 | **Per-game accent in the chrome** (bar under the top bar, selection tint); give Sudoku its own accent, separate from `primary` | `tokens.json`, `TokenContrastTest` |
-| B10 | **Daily widget** with Glance (Apache-2.0); reads `hub.json` | v1.1. Check size against the 8 MB CI limit. |
+| B10 | **Daily widget** (done 2026-12-19: plain `RemoteViews` in `DailyWidget.kt` instead of Glance, so no new dependency or licence check; reads `hub.json`; not yet seen on a device) | v1.1. Check size against the 8 MB CI limit. |
 | B11 | **Sounds** (done 2026-12-19: original generated clips instead of Kenney; Settings "Sounds" switch, off by default): 5–6 CC0 Kenney clips (~60 KB) through `SoundPool`, off by default; the Settings toggle appears with them | v1.1 |
 | B12 | **Left-handed controls** option (done 2026-12-19: Settings switch `leftHanded`, Mines puts Flag on the left; the landscape rail is not mirrored yet) (mirrors Mines Reveal/Flag and, later, the landscape rail) | Pairs with phase 7 adaptive layouts |
 | B13 | **Zen mode** (timer and stats recording off) | Extends "Show timer" |
