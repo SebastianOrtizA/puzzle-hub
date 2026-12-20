@@ -8,6 +8,11 @@ import androidx.test.uiautomator.Until
 const val TARGET_PACKAGE = "com.sebastianortiz.puzzlehub"
 
 private const val WAIT_MS = 5_000L
+private const val BOARD_WAIT_MS = 20_000L
+private const val SETTLE_MS = 700L
+private const val DEAL_WAIT_MS = 60_000L
+/** A tile counts as reachable when its centre is above this share of the screen height, clear of the gesture bar. */
+private const val TILE_REACH = 0.8f
 private const val SWIPES = 40
 private const val SWIPE_STEPS = 10
 private const val MERGE_SIZE = 4
@@ -24,16 +29,20 @@ fun UiDevice.openGame(game: String, boardMarker: androidx.test.uiautomator.BySel
     }
     // The tile may be below the fold: scroll the Hub until it shows.
     var scrolls = 0
-    while (!hasObject(By.text(game)) && scrolls++ < 4) {
+    while ((findObject(By.text(game))?.visibleCenter?.y ?: Int.MAX_VALUE) > displayHeight * TILE_REACH && scrolls++ < 4) {
         swipe(displayWidth / 2, displayHeight * 3 / 4, displayWidth / 2, displayHeight / 4, SWIPE_STEPS * 2)
         waitForIdle()
     }
+    // Let a fling settle: a tap during it can miss the tile.
+    Thread.sleep(SETTLE_MS)
     (findObject(By.text(game)) ?: error("$game tile not found on the Hub")).click()
     // The first visit opens the how-to sheet over the board.
-    val deadline = System.currentTimeMillis() + WAIT_MS
+    val deadline = System.currentTimeMillis() + BOARD_WAIT_MS
     while (!hasObject(boardMarker)) {
         findObject(By.text("Got it"))?.click()
-        check(System.currentTimeMillis() < deadline) { "$game board did not appear" }
+        check(System.currentTimeMillis() < deadline) {
+            "$game board did not appear; on screen: " + findObjects(By.pkg(TARGET_PACKAGE)).take(25).joinToString { it.text ?: it.contentDescription.orEmpty() }
+        }
         waitForIdle()
     }
 }
@@ -149,4 +158,48 @@ fun UiDevice.switchesTaps() {
         waitForIdle()
     }
     check(board() != before) { "No tap changed the Switches board" }
+}
+
+/** Not 25: drawing through 24 cards and the recycle brings the stock back to where it started, which would hide whether anything happened. */
+private const val SOLITAIRE_ROUNDS = 30
+private const val PILES = 7
+private const val DRAG_SPEED = 600
+
+fun UiDevice.openSolitaire() {
+    openGame("Solitaire", By.descStartsWith("Stock"))
+    startNewGame("Draw 1")
+    // Dealing takes seconds and taps are ignored meanwhile: draw once and wait until that has an effect.
+    val deadline = System.currentTimeMillis() + DEAL_WAIT_MS
+    fun stock() = findObject(By.descStartsWith("Stock"))?.contentDescription.orEmpty()
+    while (true) {
+        val before = stock()
+        findObject(By.descStartsWith("Stock"))?.let { click(it.visibleCenter.x, it.visibleCenter.y) }
+        waitForIdle()
+        if (stock() != before) break
+        check(System.currentTimeMillis() < deadline) { "The Solitaire deal did not finish" }
+        Thread.sleep(SETTLE_MS)
+    }
+}
+
+/**
+ * Draws from the stock and drags the top card of one pile over the next one, round after round, so the board redraws for
+ * taps, for a card following the finger and for drops (a drop onto a pile that does not take the card just snaps back,
+ * which is the same drawing work). Run after [openSolitaire].
+ */
+fun UiDevice.solitaireMoves() {
+    wait(Until.hasObject(By.descStartsWith("Stock")), WAIT_MS) ?: error("Solitaire board not found")
+    fun board() = findObjects(By.descStartsWith("Pile ")).joinToString { it.contentDescription.orEmpty() } +
+        findObjects(By.descStartsWith("Waste")).joinToString { it.contentDescription.orEmpty() }
+    val before = board()
+    repeat(SOLITAIRE_ROUNDS) {
+        findObject(By.descStartsWith("Stock"))?.let { stock ->
+            click(stock.visibleCenter.x, stock.visibleCenter.y)
+        }
+        waitForIdle()
+        val from = findObjects(By.descStartsWith("Pile ${it % PILES + 1},")).lastOrNull()
+        val to = findObjects(By.descStartsWith("Pile ${(it + 1) % PILES + 1},")).lastOrNull() ?: findObject(By.descStartsWith("Pile ${(it + 1) % PILES + 1}"))
+        if (from != null && to != null) runCatching { from.drag(to.visibleCenter, DRAG_SPEED) }
+        waitForIdle()
+    }
+    check(board() != before) { "No move changed the Solitaire board: " + findObjects(By.pkg(TARGET_PACKAGE)).take(30).joinToString { it.text ?: it.contentDescription.orEmpty() } }
 }
