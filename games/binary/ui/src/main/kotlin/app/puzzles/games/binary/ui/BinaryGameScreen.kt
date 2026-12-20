@@ -84,6 +84,7 @@ fun BinaryGameScreen(
                 stringResource(R.string.binary_help_4),
                 stringResource(R.string.binary_help_5),
             ),
+            diagram = { BinaryHowToDiagram() },
         ),
         hint = hintAction(!solved) {
             if (hint == null) {

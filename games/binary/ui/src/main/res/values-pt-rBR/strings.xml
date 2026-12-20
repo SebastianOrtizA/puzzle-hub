@@ -24,6 +24,7 @@
     <string name="binary_help_3">Cada linha e coluna tem a mesma quantidade de 0 e de 1.</string>
     <string name="binary_help_4">Não pode haver duas linhas iguais nem duas colunas iguais.</string>
     <string name="binary_help_5">Toque em uma célula para alternar entre vazia, 0 e 1. A dica mostra primeiro onde olhar e depois faz a jogada.</string>
+    <string name="binary_help_diagram">Um tabuleiro 4 por 4 resolvido. Linhas: 0 1 1 0, 1 0 0 1, 0 0 1 1, 1 1 0 0. Nenhuma linha ou coluna tem três dígitos iguais seguidos, cada uma tem dois 0 e dois 1, e não há duas linhas nem duas colunas iguais.</string>
     <string name="binary_tip_1">Dois dígitos iguais lado a lado: as células dos dois lados devem ter o outro dígito.</string>
     <string name="binary_tip_2">Dois dígitos iguais com um espaço entre eles: o espaço deve ter o outro dígito.</string>
     <string name="binary_tip_3">Quando uma linha ou coluna já tem metade dos seus 0 ou dos seus 1, preencha as células vazias com o outro dígito.</string>

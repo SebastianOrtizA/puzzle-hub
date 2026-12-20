@@ -37,6 +37,8 @@ class BinaryScreenshotTest {
 
     @Test fun largeText() = capture("binary_large_text", fontScale = 2f) { Screen() }
 
+    @Test fun howToDiagram() = capture("binary_how_to") { BinaryHowToDiagram() }
+
     @Composable
     private fun Screen() {
         val game = BinaryEngine.newGame(BinaryConfig(Difficulty.MEDIUM), 42L)

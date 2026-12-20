@@ -24,6 +24,7 @@
     <string name="binary_help_3">Chaque ligne et chaque colonne contient autant de 0 que de 1.</string>
     <string name="binary_help_4">Deux lignes ne peuvent pas être identiques, ni deux colonnes.</string>
     <string name="binary_help_5">Touchez une case pour passer de vide à 0 puis 1. L’indice montre d’abord où regarder, puis joue le coup.</string>
+    <string name="binary_help_diagram">Une grille 4 par 4 résolue. Lignes : 0 1 1 0, 1 0 0 1, 0 0 1 1, 1 1 0 0. Aucune ligne ni colonne n’a trois chiffres identiques de suite, chacune a deux 0 et deux 1, et aucune ligne ni colonne n’est identique à une autre.</string>
     <string name="binary_tip_1">Deux chiffres identiques côte à côte : les cases de part et d’autre doivent contenir l’autre chiffre.</string>
     <string name="binary_tip_2">Deux chiffres identiques séparés par une case : celle du milieu doit contenir l’autre chiffre.</string>
     <string name="binary_tip_3">Quand une ligne ou une colonne a déjà la moitié de ses 0 ou de ses 1, remplissez les cases vides avec l’autre chiffre.</string>
