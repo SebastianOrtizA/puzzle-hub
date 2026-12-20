@@ -59,6 +59,7 @@ class MainActivity : ComponentActivity() {
                     flagWarnings = current.flagWarnings,
                     largeCells = current.largeCells,
                     showTimer = current.showTimer,
+                    zen = current.zen,
                     helpSeen = current.helpSeen,
                     onHelpSeen = { id -> lifecycleScope.launch { settingsRepository.markHelpSeen(id) } },
                 ) }

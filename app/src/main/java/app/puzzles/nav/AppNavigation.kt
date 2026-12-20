@@ -7,6 +7,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarHost
@@ -68,11 +69,12 @@ data object AboutKey : NavKey
 data class StatsKey(val gameId: String? = null) : NavKey
 
 @Composable
-fun AppNavigation(launch: app.puzzles.LaunchRequest?, onLaunchHandled: () -> Unit, haptics: Boolean, flagWarnings: Boolean, largeCells: Boolean, showTimer: Boolean, helpSeen: Set<String>, onHelpSeen: (String) -> Unit) {
+fun AppNavigation(launch: app.puzzles.LaunchRequest?, onLaunchHandled: () -> Unit, haptics: Boolean, flagWarnings: Boolean, largeCells: Boolean, showTimer: Boolean, zen: Boolean, helpSeen: Set<String>, onHelpSeen: (String) -> Unit) {
     // Nav entries are remembered, so they must read the setting through state to see a change.
     val warnFlags by rememberUpdatedState(flagWarnings)
     val bigCells by rememberUpdatedState(largeCells)
     val timer by rememberUpdatedState(showTimer)
+    val zenMode by rememberUpdatedState(zen)
     val seen by rememberUpdatedState(helpSeen)
     val markSeen by rememberUpdatedState(onHelpSeen)
     val backStack = rememberNavBackStack(HubKey)
@@ -107,6 +109,7 @@ fun AppNavigation(launch: app.puzzles.LaunchRequest?, onLaunchHandled: () -> Uni
             entry<GameKey> { key ->
                 val frame = FrameOptions(
                     showTimer = timer,
+                    zen = zenMode,
                     helpSeen = seen,
                     onHelpSeen = { markSeen(it) },
                     onBack = { backStack.removeLastOrNull() },
@@ -129,6 +132,7 @@ fun AppNavigation(launch: app.puzzles.LaunchRequest?, onLaunchHandled: () -> Uni
 /** What the game screens take from the app around them. */
 private class FrameOptions(
     val showTimer: Boolean,
+    val zen: Boolean,
     val helpSeen: Set<String>,
     val onHelpSeen: (String) -> Unit,
     val onBack: () -> Unit,
@@ -209,6 +213,8 @@ private fun <S : Any, A : Any> GameFrame(
     screen: @Composable (History<S, A>, GameChrome) -> Unit,
 ) {
     val scope = rememberCoroutineScope()
+    // Zen games are not counted; the flag is read when a game ends.
+    SideEffect { viewModel.recordStats = !frame.zen }
     // Once per visit: saved, so that coming back after process death does not switch games again.
     var dailyAsked by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(frame.openDaily) {
@@ -260,9 +266,9 @@ private fun <S : Any, A : Any> GameFrame(
             canResume = viewModel.canResume,
             dailyStatus = viewModel.dailyStatus?.let { if (timed) it else DailyStatus(it.done) },
             busy = viewModel.generating,
-            elapsed = elapsed.takeIf { timed && frame.showTimer },
+            elapsed = elapsed.takeIf { timed && frame.showTimer && !frame.zen },
             facts = ResultFacts(
-                timeMs = if (timed) viewModel.elapsedMs() else null,
+                timeMs = if (timed && !frame.zen) viewModel.elapsedMs() else null,
                 bestMs = summary?.bestMs,
                 bestScore = summary?.bestScore,
                 streak = streaks?.current?.takeIf { viewModel.daily },

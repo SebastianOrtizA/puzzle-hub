@@ -123,6 +123,9 @@ abstract class GameViewModel<S : Any, A : Any, C : Any>(
         private set
     var daily by mutableStateOf(false)
         private set
+    /** False in zen mode: a finished game writes nothing to the statistics. */
+    var recordStats = true
+
     var generating by mutableStateOf(false)
         private set
 
@@ -509,6 +512,7 @@ abstract class GameViewModel<S : Any, A : Any, C : Any>(
 
     /** Not cancellable: the last offer to undo ends when the screen is closed, after this scope. */
     private fun record(write: suspend () -> Unit) {
+        if (!recordStats) return
         viewModelScope.launch(NonCancellable + io) { write() }
     }
 

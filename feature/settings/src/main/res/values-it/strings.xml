@@ -22,6 +22,8 @@
     <string name="settings_large_cells">Mine: caselle grandi (ingrandite, trascina per spostarti)</string>
     <string name="settings_high_contrast">Contrasto elevato (testo e linee più marcati)</string>
     <string name="settings_timer">Mostra il timer</string>
+    <string name="settings_zen">Modalità zen</string>
+    <string name="settings_zen_hint">Senza timer, e le partite non contano nelle statistiche.</string>
     <string name="settings_about">Informazioni</string>
     <string name="about_title">Informazioni</string>
     <string name="about_version">Versione %1$s</string>

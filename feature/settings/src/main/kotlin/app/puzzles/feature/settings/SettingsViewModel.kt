@@ -80,6 +80,10 @@ class SettingsViewModel @Inject constructor(
         viewModelScope.launch { repository.setShowTimer(enabled) }
     }
 
+    fun setZen(enabled: Boolean) {
+        viewModelScope.launch { repository.setZen(enabled) }
+    }
+
     fun setLargeCells(enabled: Boolean) {
         viewModelScope.launch { repository.setLargeCells(enabled) }
     }

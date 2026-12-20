@@ -29,7 +29,7 @@ class SettingsScreenshotTest {
     @Test fun largeText() = capture("settings_large_text", fontScale = 2f) { Screen() }
 
     @Composable
-    private fun Screen() = SettingsScreen(Settings(), onThemeChange = {}, onHighContrastChange = {}, onHapticsChange = {}, onFlagWarningsChange = {}, onLargeCellsChange = {}, onShowTimerChange = {}, backupOutcome = null, onExport = {}, onImport = {}, onAbout = {}, onBack = {})
+    private fun Screen() = SettingsScreen(Settings(), onThemeChange = {}, onHighContrastChange = {}, onHapticsChange = {}, onFlagWarningsChange = {}, onLargeCellsChange = {}, onShowTimerChange = {}, onZenChange = {}, backupOutcome = null, onExport = {}, onImport = {}, onAbout = {}, onBack = {})
 
     private fun capture(name: String, dark: Boolean = false, highContrast: Boolean = false, fontScale: Float = 1f, content: @Composable () -> Unit) {
         RuntimeEnvironment.setFontScale(fontScale)

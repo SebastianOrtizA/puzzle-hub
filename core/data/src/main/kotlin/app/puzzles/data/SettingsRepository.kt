@@ -31,6 +31,8 @@ data class Settings(
     /** Mines: start zoomed in so that cells are at least 48 dp, and pan to reach the rest. */
     val largeCells: Boolean = false,
     val showTimer: Boolean = true,
+    /** Zen mode: no timer and nothing recorded in the statistics. */
+    val zen: Boolean = false,
     /** Ids of the games whose How to play sheet has been shown once. */
     val helpSeen: Set<String> = emptySet(),
 )
@@ -46,6 +48,7 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
             flagWarnings = p[FLAG_WARNINGS] ?: false,
             largeCells = p[LARGE_CELLS] ?: false,
             showTimer = p[SHOW_TIMER] ?: true,
+            zen = p[ZEN] ?: false,
             helpSeen = p[HELP_SEEN] ?: emptySet(),
         )
     }
@@ -78,6 +81,10 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
         store.edit { it[SHOW_TIMER] = enabled }
     }
 
+    suspend fun setZen(enabled: Boolean) {
+        store.edit { it[ZEN] = enabled }
+    }
+
     /** Replaces every setting with [s] (restoring a backup). Games whose help was seen stay seen. */
     suspend fun restore(s: Settings) {
         store.edit {
@@ -88,6 +95,7 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
             it[FLAG_WARNINGS] = s.flagWarnings
             it[LARGE_CELLS] = s.largeCells
             it[SHOW_TIMER] = s.showTimer
+            it[ZEN] = s.zen
             it[HELP_SEEN] = (it[HELP_SEEN] ?: emptySet()) + s.helpSeen
         }
     }
@@ -105,6 +113,7 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
         val FLAG_WARNINGS = booleanPreferencesKey("flagWarnings")
         val LARGE_CELLS = booleanPreferencesKey("largeCells")
         val SHOW_TIMER = booleanPreferencesKey("showTimer")
+        val ZEN = booleanPreferencesKey("zen")
         val HELP_SEEN = stringSetPreferencesKey("helpSeen")
     }
 }

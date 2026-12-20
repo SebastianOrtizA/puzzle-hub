@@ -22,6 +22,8 @@
     <string name="settings_large_cells">Minas: células grandes (com zoom, arraste para se mover)</string>
     <string name="settings_high_contrast">Alto contraste (texto e linhas mais marcados)</string>
     <string name="settings_timer">Mostrar cronômetro</string>
+    <string name="settings_zen">Modo zen</string>
+    <string name="settings_zen_hint">Sem cronômetro, e as partidas não contam nas estatísticas.</string>
     <string name="settings_about">Sobre</string>
     <string name="about_title">Sobre</string>
     <string name="about_version">Versão %1$s</string>

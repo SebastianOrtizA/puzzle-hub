@@ -131,6 +131,16 @@ class GameViewModelTest {
         assertEquals(listOf(false), results.rows.map { it.won })
     }
 
+    @Test fun zenModeRecordsNothing() {
+        val model = open()
+        model.recordStats = false
+        model.tap()
+        model.newGame()
+        model.commitNewGame()
+
+        assertEquals(emptyList<GameResult>(), results.rows)
+    }
+
     @Test fun anUnreadableSaveIsSetAsideAndReported() {
         val saves = java.io.File(folder.root, "saves").apply { mkdirs() }
         java.io.File(saves, "switches.json").writeText("not a save")

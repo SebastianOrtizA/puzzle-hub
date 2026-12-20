@@ -22,6 +22,8 @@
     <string name="settings_large_cells">Démineur : grandes cases (zoom avant, faites glisser pour vous déplacer)</string>
     <string name="settings_high_contrast">Contraste élevé (texte et lignes plus marqués)</string>
     <string name="settings_timer">Afficher le chronomètre</string>
+    <string name="settings_zen">Mode zen</string>
+    <string name="settings_zen_hint">Sans chronomètre, et les parties ne comptent pas dans les statistiques.</string>
     <string name="settings_about">À propos</string>
     <string name="about_title">À propos</string>
     <string name="about_version">Version %1$s</string>
