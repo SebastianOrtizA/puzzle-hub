@@ -12,6 +12,8 @@ private const val SWIPES = 40
 private const val SWIPE_STEPS = 10
 private const val MERGE_SIZE = 4
 private const val SUDOKU_TAPS = 40
+private const val SWITCHES_SIZE = 5
+private const val SWITCHES_TAPS = 60
 
 /** Brings the Hub to the front from wherever the app was left, opens [game] and waits until its board is on screen. */
 fun UiDevice.openGame(game: String, boardMarker: androidx.test.uiautomator.BySelector) {
@@ -125,4 +127,26 @@ fun UiDevice.sudokuTaps() {
         waitForIdle()
     }
     check(placed > 0 && summary() != before) { "No digit was placed on the Sudoku board" }
+}
+
+fun UiDevice.openSwitches() {
+    openGame("Switches", By.descStartsWith("Row 1, column 1,"))
+    // One difficulty only, so the menu holds a single "New game" button.
+    startNewGame("New game")
+}
+
+/** Taps the cells of the 5 by 5 board in turn, so every tap flips a switch and its neighbours. Run after [openSwitches]. */
+fun UiDevice.switchesTaps() {
+    wait(Until.hasObject(By.descStartsWith("Row 1, column 1,")), WAIT_MS) ?: error("Switches board not found")
+    fun board() = (1..SWITCHES_SIZE).joinToString { r ->
+        (1..SWITCHES_SIZE).joinToString { c -> findObject(By.descStartsWith("Row $r, column $c,"))?.contentDescription.orEmpty() }
+    }
+    val before = board()
+    repeat(SWITCHES_TAPS) {
+        val r = it / SWITCHES_SIZE % SWITCHES_SIZE + 1
+        val c = it % SWITCHES_SIZE + 1
+        runCatching { findObject(By.descStartsWith("Row $r, column $c,"))?.click() }
+        waitForIdle()
+    }
+    check(board() != before) { "No tap changed the Switches board" }
 }
