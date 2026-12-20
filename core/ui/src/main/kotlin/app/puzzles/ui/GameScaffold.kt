@@ -298,7 +298,7 @@ private fun LandscapeBody(
 ) {
     Row(Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(SPACING)) {
         Column(Modifier.fillMaxHeight().aspectRatio(1f, matchHeightConstraintsFirst = true), verticalArrangement = Arrangement.Bottom, content = board)
-        Column(Modifier.weight(1f).fillMaxHeight()) {
+        Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(SPACING)) {
             Column(
                 Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(SPACING),
