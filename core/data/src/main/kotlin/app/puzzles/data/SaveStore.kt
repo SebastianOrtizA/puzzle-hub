@@ -47,6 +47,11 @@ class SaveStore(root: File) {
 
     fun exists(slot: String) = fileFor(slot).isFile
 
+    /** Slots whose name starts with [prefix]. */
+    fun slots(prefix: String): List<String> =
+        dir.listFiles { f -> f.isFile && f.name.startsWith(prefix) && f.name.endsWith(".json") && !f.name.endsWith(".meta.json") }
+            .orEmpty().map { it.name.removeSuffix(".json") }
+
     /** Renames a save over another one. Does nothing if there is none to move. */
     fun move(from: String, to: String) {
         val source = fileFor(from)

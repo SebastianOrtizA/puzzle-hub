@@ -6,6 +6,7 @@
     <string name="game_new">Nuova partita</string>
     <string name="game_daily">Del giorno</string>
     <string name="game_my_game">La mia partita</string>
+    <string name="game_archive">Sfide passate</string>
     <string name="game_daily_not_played">Non giocata</string>
     <string name="game_daily_in_progress">In corso</string>
     <string name="game_daily_done">Completata</string>

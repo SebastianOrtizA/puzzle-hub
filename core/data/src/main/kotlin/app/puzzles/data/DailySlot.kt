@@ -15,3 +15,20 @@ fun moveDailyToItsSlot(store: SaveStore, sessions: SessionStore, gameId: String)
     sessions.setDailyActive(gameId, true)
     sessions.delete(gameId)
 }
+
+/** How many past days the archive offers, not counting today. Older archive saves are deleted. */
+const val ARCHIVE_DAYS = 30
+
+/** Save slot of the daily of a past day. */
+fun archiveSlot(gameId: String, epochDay: Long) = "$gameId.archive.$epochDay"
+
+/** Deletes the archive saves that are no longer on offer (and any of a future day, as when the clock was set back). */
+fun pruneArchive(store: SaveStore, sessions: SessionStore, gameId: String, today: Long) {
+    for (day in store.slots("$gameId.archive.")) {
+        val epochDay = day.substringAfterLast('.').toLongOrNull()
+        if (epochDay == null || epochDay >= today || epochDay < today - ARCHIVE_DAYS) {
+            store.delete(day)
+            sessions.delete(day)
+        }
+    }
+}

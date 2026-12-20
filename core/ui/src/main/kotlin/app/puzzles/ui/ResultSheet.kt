@@ -42,6 +42,8 @@ data class ResultFacts(
     val streak: Int? = null,
     /** Set for the daily: the day it is for (days since 1970-01-01). */
     val dailyEpochDay: Long? = null,
+    /** With [dailyEpochDay]: it is a past day played from the archive, so no next daily is announced. */
+    val archived: Boolean = false,
 )
 
 /** What the results sheet offers. [onUndo] is only given where the end can be taken back (a Mines loss). */
@@ -54,7 +56,7 @@ internal class ShareContext(val game: String, val level: String)
 @OptIn(ExperimentalMaterial3Api::class)
 internal fun ResultSheet(won: Boolean, facts: ResultFacts, share: ShareContext, actions: ResultActions, onDismiss: () -> Unit) {
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
-        ResultContent(won, facts, share, actions, nextDailyIn = facts.dailyEpochDay?.let { untilNextDay() }, onDone = onDismiss)
+        ResultContent(won, facts, share, actions, nextDailyIn = facts.dailyEpochDay?.takeIf { !facts.archived }?.let { untilNextDay() }, onDone = onDismiss)
     }
 }
 

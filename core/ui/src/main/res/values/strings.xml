@@ -6,6 +6,7 @@
     <string name="game_new">New game</string>
     <string name="game_daily">Daily</string>
     <string name="game_my_game">My game</string>
+    <string name="game_archive">Past dailies</string>
     <string name="game_daily_not_played">Not played</string>
     <string name="game_daily_in_progress">In progress</string>
     <string name="game_daily_done">Done</string>

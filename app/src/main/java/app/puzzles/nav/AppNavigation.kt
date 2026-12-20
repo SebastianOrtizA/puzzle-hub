@@ -45,6 +45,7 @@ import app.puzzles.games.merge.ui.MergeGameScreen
 import app.puzzles.games.mines.ui.MinesGameScreen
 import app.puzzles.games.sudoku.ui.SudokuGameScreen
 import app.puzzles.games.switches.ui.SwitchesGameScreen
+import app.puzzles.ui.ArchiveDay
 import app.puzzles.ui.DailyStatus
 import app.puzzles.ui.GameChrome
 import app.puzzles.ui.ResultFacts
@@ -258,12 +259,16 @@ private fun <S : Any, A : Any> GameFrame(
                 bestMs = summary?.bestMs,
                 bestScore = summary?.bestScore,
                 streak = streaks?.current?.takeIf { viewModel.daily },
-                dailyEpochDay = java.time.LocalDate.now().toEpochDay().takeIf { viewModel.daily },
+                dailyEpochDay = viewModel.archiveDay ?: java.time.LocalDate.now().toEpochDay().takeIf { viewModel.daily },
+                archived = viewModel.archiveDay != null,
             ),
             helpSeen = viewModel.gameId in frame.helpSeen,
             onHelpSeen = { frame.onHelpSeen(viewModel.gameId) },
             onBack = frame.onBack,
             onDaily = viewModel::onDaily,
+            archive = { viewModel.archiveDays().map { day -> if (timed) day else ArchiveDay(day.epochDay, day.status?.let { DailyStatus(it.done) }) } },
+            onArchive = { day -> viewModel.onArchive(day) },
+            archiveDay = viewModel.archiveDay,
             onSettings = frame.onSettings,
             onStats = frame.onStats,
             stats = { GameStatsLine(summary, streaks) },

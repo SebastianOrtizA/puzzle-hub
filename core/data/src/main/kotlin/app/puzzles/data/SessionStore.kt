@@ -16,6 +16,8 @@ data class SessionMeta(
     @SerialName("epochDay") val epochDay: Long = 0,
     @SerialName("elapsedMs") val elapsedMs: Long = 0,
     @SerialName("recorded") val recorded: Boolean = false,
+    /** Days since 1970-01-01 of a past daily played from the archive; 0 for any other game. */
+    @SerialName("archiveDay") val archiveDay: Long = 0,
 )
 
 /**

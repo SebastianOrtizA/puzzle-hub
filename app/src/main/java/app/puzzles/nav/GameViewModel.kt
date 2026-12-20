@@ -23,8 +23,12 @@ import app.puzzles.data.stats.GameResult
 import app.puzzles.data.stats.StatsRepository
 import app.puzzles.data.stats.StatsSummary
 import app.puzzles.data.stats.Streaks
+import app.puzzles.data.ARCHIVE_DAYS
+import app.puzzles.data.archiveSlot
 import app.puzzles.data.dailySlot
 import app.puzzles.data.moveDailyToItsSlot
+import app.puzzles.data.pruneArchive
+import app.puzzles.ui.ArchiveDay
 import app.puzzles.ui.DailyStatus
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -116,6 +120,10 @@ abstract class GameViewModel<S : Any, A : Any, C : Any>(
     var generating by mutableStateOf(false)
         private set
 
+    /** The day of the past daily on screen (days since 1970-01-01), or null. It has its own save and counts nowhere. */
+    var archiveDay by mutableStateOf<Long?>(null)
+        private set
+
     /** How today's daily stands, whichever board is shown; null while it has not been played. */
     var dailyStatus by mutableStateOf<DailyStatus?>(null)
         private set
@@ -143,6 +151,8 @@ abstract class GameViewModel<S : Any, A : Any, C : Any>(
         // Not cancellable: what is queued when the screen closes still has to reach the disk.
         viewModelScope.launch(NonCancellable + io) { for (write in diskWrites) write() }
         moveDailyToItsSlot(store, sessions, id)
+        val todayAtStart = today()
+        diskWrites.trySend { pruneArchive(store, sessions, id, todayAtStart) }
         val wasDaily = sessions.isDailyActive(id)
         val saved = load(wasDaily) ?: if (wasDaily) load(false) else null
         if (saved != null) {
@@ -183,6 +193,29 @@ abstract class GameViewModel<S : Any, A : Any, C : Any>(
     /** Opens today's daily, resuming it if it is already there; unlike [onDaily] it never goes back to the free game. */
     fun showDaily() {
         if (!daily || session(daily = true)?.meta?.epochDay != today()) onDaily()
+    }
+
+    /** Opens the daily of a past day, resuming it if it was started. Nothing played there counts in the stats. */
+    fun onArchive(epochDay: Long) {
+        if (epochDay >= today() || epochDay < today() - ARCHIVE_DAYS || epochDay == archiveDay) return
+        cancelGeneration()
+        val slot = archiveSlot(id, epochDay)
+        val loaded = if (store.exists(slot)) store.load(engine, slot) else null
+        if (loaded == null) {
+            start(daily = false, difficulty = spec.dailyDifficulty, archiveDay = epochDay)
+        } else {
+            show(Session(loaded.history, sessions.read(slot).copy(daily = false, archiveDay = epochDay)))
+        }
+    }
+
+    /** The past days on offer, newest first, with how each stands. Reads the disk. */
+    fun archiveDays(): List<ArchiveDay> = (1..ARCHIVE_DAYS).map { back ->
+        val day = today() - back
+        val slot = archiveSlot(id, day)
+        // A day that was only opened, with no move made, still reads as not played.
+        val started = store.exists(slot) && store.load(engine, slot)?.history?.let { it.canUndo || spec.isStarted(it.current) } == true
+        val status = if (!started) null else sessions.read(slot).let { DailyStatus(it.recorded, it.elapsedMs) }
+        ArchiveDay(day, status)
     }
 
     /** Puts back the free game that New game replaced, and the daily on screen if it was started from there. */
@@ -242,12 +275,12 @@ abstract class GameViewModel<S : Any, A : Any, C : Any>(
 
     private fun publish(next: History<S, A>, wasSolved: Boolean) {
         history = next
-        writer.submit(engine, next, slot(daily))
+        writer.submit(engine, next, currentSlot())
         val solved = engine.isSolved(next.current)
         val lost = spec.isLost(next.current)
         val won = solved && !wasSolved && spec.winEndsGame
-        if (won && !meta.recorded) recordWin(next.current, takeResult())
-        if (lost && !meta.recorded) recordEnd(next.current, takeResult())
+        if (won && !meta.recorded) takeResult().let { if (archiveDay == null) recordWin(next.current, it) }
+        if (lost && !meta.recorded) takeResult().let { if (archiveDay == null) recordEnd(next.current, it) }
         stopClock(isClockStopped(next.current))
         persistMeta()
         updateHub()
@@ -255,6 +288,7 @@ abstract class GameViewModel<S : Any, A : Any, C : Any>(
 
     /** Keeps the Hub's Continue card and daily state in step with the game on screen. */
     private fun updateHub() {
+        if (archiveDay != null) return
         val current = history ?: return
         val board = current.current
         val solved = engine.isSolved(board)
@@ -303,6 +337,8 @@ abstract class GameViewModel<S : Any, A : Any, C : Any>(
 
     private fun slot(daily: Boolean) = if (daily) dailySlot(id) else id
 
+    private fun currentSlot() = archiveDay?.let { archiveSlot(id, it) } ?: slot(daily)
+
     private fun load(daily: Boolean): Session<S, A>? {
         val existed = store.exists(slot(daily))
         val loaded = store.load(engine, slot(daily))
@@ -318,22 +354,25 @@ abstract class GameViewModel<S : Any, A : Any, C : Any>(
 
     private fun current(): Session<S, A>? = history?.let { Session(it, meta.copy(elapsedMs = elapsedMs())) }
 
-    private fun session(daily: Boolean): Session<S, A>? = if (daily == this.daily) current() else parked[daily] ?: load(daily)
+    private fun session(daily: Boolean): Session<S, A>? = if (daily == this.daily && archiveDay == null) current() else parked[daily] ?: load(daily)
 
     /** Puts [session] on screen, keeping the other save for later. */
     private fun show(session: Session<S, A>) {
         val to = session.meta.daily
-        if (to != daily) {
+        val toArchive = session.meta.archiveDay.takeIf { it != 0L }
+        if (to != daily || toArchive != archiveDay) {
             // Leaving the board the offer was made on ends it.
             commitNewGame()
-            if (daily) dailyStatus?.let { dailyStatus = DailyStatus(it.done, elapsedMs()) }
+            if (daily && archiveDay == null) dailyStatus?.let { dailyStatus = DailyStatus(it.done, elapsedMs()) }
             current()?.let {
                 persistMeta()
-                parked[daily] = it
+                // A past daily is saved on its own; it is read again when it is opened.
+                if (archiveDay == null) parked[daily] = it
             }
         }
-        parked.remove(to)
+        if (toArchive == null) parked.remove(to)
         daily = to
+        archiveDay = toArchive
         diskWrites.trySend { sessions.setDailyActive(id, to) }
         meta = session.meta
         visibleSince = visibleSince?.let { SystemClock.elapsedRealtime() }
@@ -351,15 +390,24 @@ abstract class GameViewModel<S : Any, A : Any, C : Any>(
         generating = false
     }
 
-    private fun start(daily: Boolean, difficulty: String) {
+    private fun start(daily: Boolean, difficulty: String, archiveDay: Long? = null) {
         cancelGeneration()
         generating = true
-        val seed = if (daily) dailySeed(id, engine.generatorVersion, LocalDate.now().toString()) else System.nanoTime()
+        val seed = when {
+            archiveDay != null -> dailySeed(id, engine.generatorVersion, LocalDate.ofEpochDay(archiveDay).toString())
+            daily -> dailySeed(id, engine.generatorVersion, LocalDate.now().toString())
+            else -> System.nanoTime()
+        }
         generation = viewModelScope.launch {
             val board = withContext(compute) {
-                spec.prepare(engine.newGame(spec.configFor(difficulty), seed) { isActive }, daily) { isActive }
+                spec.prepare(engine.newGame(spec.configFor(difficulty), seed) { isActive }, daily || archiveDay != null) { isActive }
             }
             ensureActive()
+            if (archiveDay != null) {
+                generating = false
+                show(Session(History.start(board), SessionMeta(epochDay = archiveDay, archiveDay = archiveDay)))
+                return@launch
+            }
             val fromDaily = this@GameViewModel.daily
             val old = session(daily)
             generating = false
@@ -445,7 +493,7 @@ abstract class GameViewModel<S : Any, A : Any, C : Any>(
 
     private fun persistMeta() {
         val m = meta.copy(elapsedMs = elapsedMs())
-        val slot = slot(daily)
+        val slot = currentSlot()
         diskWrites.trySend { sessions.write(slot, m) }
     }
 

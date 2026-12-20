@@ -30,6 +30,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import app.puzzles.core.designsystem.R as DesignR
 import app.puzzles.core.ui.R
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+import java.util.Locale
 
 @Composable
 @OptIn(ExperimentalMaterial3Api::class)
@@ -38,17 +41,25 @@ internal fun GameMenuSheet(
     newGame: List<NewGameOption>,
     level: String,
     onHowTo: (() -> Unit)?,
+    onArchive: (() -> Unit)?,
     onDismiss: () -> Unit,
 ) {
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
-        GameMenu(chrome, newGame, level, onHowTo, onDone = onDismiss)
+        GameMenu(chrome, newGame, level, onHowTo, onDone = onDismiss, onArchive = onArchive)
     }
 }
 
 /** What the menu holds; [onDone] runs before a choice, to close the sheet. [level] marks the option now being played. */
 @Composable
 @OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3Api::class)
-internal fun GameMenu(chrome: GameChrome, newGame: List<NewGameOption>, level: String, onHowTo: (() -> Unit)?, onDone: () -> Unit) {
+internal fun GameMenu(
+    chrome: GameChrome,
+    newGame: List<NewGameOption>,
+    level: String,
+    onHowTo: (() -> Unit)?,
+    onDone: () -> Unit,
+    onArchive: (() -> Unit)? = null,
+) {
     fun choose(choice: () -> Unit) {
         onDone()
         choice()
@@ -81,6 +92,7 @@ internal fun GameMenu(chrome: GameChrome, newGame: List<NewGameOption>, level: S
             icon = null,
             onClick = { choose(chrome.onDaily) },
         )
+        if (onArchive != null) MenuRow(stringResource(R.string.game_archive), null, null) { choose(onArchive) }
         Column(Modifier.padding(horizontal = 16.dp)) { chrome.stats() }
         if (onHowTo != null) MenuRow(stringResource(R.string.game_how_to_play), null, DesignR.drawable.ic_help) { choose(onHowTo) }
         MenuRow(stringResource(R.string.game_stats), null, DesignR.drawable.ic_bar_chart) { choose(chrome.onStats) }
@@ -100,6 +112,30 @@ private fun dailyText(status: DailyStatus?): String {
     val time = status?.elapsedMs?.takeIf { it > 0 }?.let { formatDuration(it) }
     return if (time == null) state else stringResource(R.string.game_daily_status, state, time)
 }
+
+/** The past days, newest first; choosing one opens its daily. */
+@Composable
+@OptIn(ExperimentalMaterial3Api::class)
+internal fun ArchiveSheet(days: List<ArchiveDay>, onChoose: (Long) -> Unit, onDismiss: () -> Unit) {
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
+        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(bottom = 24.dp)) {
+            Text(
+                stringResource(R.string.game_archive),
+                Modifier.padding(horizontal = 24.dp, vertical = 8.dp).semantics { heading() },
+                style = MaterialTheme.typography.titleLarge,
+            )
+            for (day in days) {
+                MenuRow(archiveDayLabel(day.epochDay), dailyText(day.status), null) {
+                    onDismiss()
+                    onChoose(day.epochDay)
+                }
+            }
+        }
+    }
+}
+
+private fun archiveDayLabel(epochDay: Long): String =
+    LocalDate.ofEpochDay(epochDay).format(DateTimeFormatter.ofPattern("EEEE d MMM", Locale.getDefault()))
 
 /** One tappable row of the menu. */
 @Composable

@@ -44,7 +44,7 @@ Tier A deliberately leaves out new games, the widget and sounds, to protect the 
 | # | Item | Notes |
 |---|---|---|
 | B1 | **Share result as text** (`ACTION_SEND`) with a spoiler-free emoji line | No permission. This is word of mouth for an app without marketing. |
-| B2 | **Archive of past dailies** | Each date is computed through `DailySchedule`; it is free here, where NYT paywalls it. Separate save slot; archive wins don't count toward streaks. |
+| B2 | **Archive of past dailies** (done 2026-12-19: menu "Past dailies", last 30 days, `saves/<id>.archive.<day>`, no stats/Hub/streaks; not restored after process death) | Each date is computed through `DailySchedule`; it is free here, where NYT paywalls it. Separate save slot; archive wins don't count toward streaks. |
 | B3 | **Puzzle codes** such as `SUD-1M-7KQ2-9XPA` (game, generator version, params, seed, check digit) | "Play code" field plus a custom URI scheme intent filter. Verified App Links need hosting, so no. Codes stay valid forever because generators are frozen. Lives in `:core:engine` with unit tests. |
 | B4 | **Hub "Today" strip** (from `design.md`): a chip per daily (○ / ◐ / ✓ + time) and a calm "all done" state | New `hub.json` fields only, so it stays v1. Needed before the grid passes one screen. |
 | B5 | **Haptic vocabulary** (tick / segment tick / threshold / reject / confirm), documented in `design.md` | Needs new `GameEvent`s (Flagged, Merged). Check on the Xiaomi. |

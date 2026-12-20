@@ -20,6 +20,11 @@ class GameChrome(
     val onHelpSeen: () -> Unit = {},
     val onBack: () -> Unit = {},
     val onDaily: () -> Unit = {},
+    /** The past days on offer, read when the list opens; null where the game has no archive. */
+    val archive: (() -> List<ArchiveDay>)? = null,
+    val onArchive: (epochDay: Long) -> Unit = {},
+    /** The day of the past daily being played (days since 1970-01-01), or null. */
+    val archiveDay: Long? = null,
     val onSettings: () -> Unit = {},
     val onStats: () -> Unit = {},
     /** Shown in the menu. */
@@ -29,6 +34,9 @@ class GameChrome(
 
 /** Today's daily as far as it has got; [elapsedMs] is null where the game keeps no time. */
 class DailyStatus(val done: Boolean, val elapsedMs: Long? = null)
+
+/** A past day in the archive; a null [status] means it was not played. */
+class ArchiveDay(val epochDay: Long, val status: DailyStatus?)
 
 /** One thing New game can start, such as a difficulty. A blank label means the game has only one. */
 class NewGameOption(val label: String, val start: () -> Unit)

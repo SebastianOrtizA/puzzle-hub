@@ -6,6 +6,7 @@
     <string name="game_new">Nueva partida</string>
     <string name="game_daily">Diario</string>
     <string name="game_my_game">Mi partida</string>
+    <string name="game_archive">Diarios anteriores</string>
     <string name="game_daily_not_played">Sin jugar</string>
     <string name="game_daily_in_progress">En curso</string>
     <string name="game_daily_done">Hecho</string>

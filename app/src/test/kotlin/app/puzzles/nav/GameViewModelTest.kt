@@ -156,6 +156,44 @@ class GameViewModelTest {
         assertEquals(played, model.board)
     }
 
+    @Test fun aPastDailyIsPlayedApartFromTheOthersAndCountsNowhere() {
+        val model = open()
+        model.tap()
+        val hub = HubStore(folder.root)
+        val day = java.time.LocalDate.now().toEpochDay() - 3
+
+        model.onArchive(day)
+
+        assertEquals(day, model.archiveDay)
+        assertEquals(false, model.daily)
+        assertEquals(null, model.archiveDays().first { it.epochDay == day }.status)
+        model.tap()
+        assertEquals(false, model.archiveDays().first { it.epochDay == day }.status!!.done)
+        while (!SwitchesEngine.isSolved(model.board)) {
+            val cell = SwitchesEngine.hint(model.board)!!.cells.first()
+            model.tap(cell.row * 5 + cell.col)
+        }
+        assertEquals(emptyList<GameResult>(), results.rows)
+        assertEquals(null, hub.read().latest?.takeIf { it.daily })
+        assertEquals(true, model.archiveDays().first { it.epochDay == day }.status!!.done)
+
+        model.onNewGame("5x5")
+        assertEquals(null, model.archiveDay)
+        model.onArchive(day)
+        assertEquals(true, SwitchesEngine.isSolved(model.board))
+        // Only the free game that New game replaced counts (as a loss); the archive added nothing.
+        assertEquals(listOf(false), results.rows.map { it.won })
+    }
+
+    @Test fun theArchiveOffersNothingOlderOrNewer() {
+        val model = open()
+        val today = java.time.LocalDate.now().toEpochDay()
+        model.onArchive(today)
+        model.onArchive(today - 31)
+        assertEquals(null, model.archiveDay)
+        assertEquals(today - 1, model.archiveDays().first().epochDay)
+    }
+
     @Test fun theHubLearnsHowFarTodaysDailyHasGot() {
         val model = open()
         val hub = HubStore(folder.root)

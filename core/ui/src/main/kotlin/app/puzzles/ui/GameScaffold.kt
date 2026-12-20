@@ -161,7 +161,19 @@ fun GameScaffold(
     LaunchedEffect(howTo != null, chrome.helpSeen) {
         if (howTo != null && !chrome.helpSeen) help = true
     }
-    if (menu) GameMenuSheet(chrome, newGame, level, onHowTo = howTo?.let { { help = true } }, onDismiss = { menu = false })
+    var archive by rememberSaveable { mutableStateOf(false) }
+    if (menu) {
+        GameMenuSheet(
+            chrome,
+            newGame,
+            level,
+            onHowTo = howTo?.let { { help = true } },
+            onArchive = chrome.archive?.let { { archive = true } },
+            onDismiss = { menu = false },
+        )
+    }
+    val days = chrome.archive
+    if (archive && days != null) ArchiveSheet(remember { days() }, chrome.onArchive, onDismiss = { archive = false })
     if (help && howTo != null) {
         HowToPlaySheet(title, howTo, onDismiss = {
             help = false
@@ -178,7 +190,7 @@ fun GameScaffold(
         ResultSheet(
             won = !lost,
             facts = chrome.facts.copy(score = score ?: chrome.facts.score),
-            share = ShareContext(title, if (chrome.daily) "" else level),
+            share = ShareContext(title, if (chrome.daily || chrome.archiveDay != null) "" else level),
             actions = ResultActions(
                 onNext = { if (next != null) next.start() else menu = true },
                 onBack = chrome.onBack,
@@ -219,7 +231,11 @@ private fun TopBar(title: String, level: String, chrome: GameChrome, onMenu: () 
         }
         Column(Modifier.weight(1f).padding(horizontal = 4.dp)) {
             Text(title, Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge)
-            val daily = if (chrome.daily) stringResource(R.string.game_daily_puzzle) else null
+            val daily = when {
+                chrome.archiveDay != null -> stringResource(R.string.result_daily_on, archiveLabel(chrome.archiveDay))
+                chrome.daily -> stringResource(R.string.game_daily_puzzle)
+                else -> null
+            }
             Text(
                 listOfNotNull(level, daily).joinToString(" · "),
                 style = MaterialTheme.typography.bodyMedium,
@@ -312,3 +328,6 @@ private fun LandscapeBody(
         }
     }
 }
+
+private fun archiveLabel(epochDay: Long): String =
+    java.time.LocalDate.ofEpochDay(epochDay).format(java.time.format.DateTimeFormatter.ofPattern("d MMM", java.util.Locale.getDefault()))

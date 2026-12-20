@@ -6,6 +6,7 @@
     <string name="game_new">Nouvelle partie</string>
     <string name="game_daily">Du jour</string>
     <string name="game_my_game">Ma partie</string>
+    <string name="game_archive">Grilles passées</string>
     <string name="game_daily_not_played">Pas encore jouée</string>
     <string name="game_daily_in_progress">En cours</string>
     <string name="game_daily_done">Terminée</string>
