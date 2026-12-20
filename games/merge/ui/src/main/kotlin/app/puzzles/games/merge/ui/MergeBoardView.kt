@@ -50,17 +50,14 @@ fun MergeBoardView(
     motion: MergeMotion? = null,
     slide: () -> Float = { 1f },
     pop: () -> Float = { 1f },
+    /** Applied to the board node, so the focus (and a screen reader) lands on it. */
+    boardFocus: Modifier = Modifier,
 ) {
     val colors = LocalPuzzleColors.current
     val measurer = rememberTextMeasurer()
     val summary = MergeEngine.describe(state).summary.resolve()
     Box(modifier.aspectRatio(1f)) {
-        Canvas(
-            Modifier.matchParentSize().semantics {
-                contentDescription = summary
-                customActions = actions
-            },
-        ) {
+        Canvas(Modifier.matchParentSize()) {
             val grid = Grid(size.width, state.size)
             drawRoundRect(colors.surfaceContainer, cornerRadius = corner())
             for (cell in state.cells.indices) drawRoundRect(colors.boardBg, grid.topLeft(cell), grid.tile, corner())
@@ -71,8 +68,13 @@ fun MergeBoardView(
                 drawSettled(state, motion, pop(), grid, colors, measurer)
             }
         }
-        // One TalkBack node per cell, laid over the drawing.
-        Column(Modifier.matchParentSize()) {
+        // The board node carries the summary and the move actions; it is the parent of one TalkBack node per cell, laid over the drawing.
+        Column(
+            Modifier.matchParentSize().then(boardFocus).semantics {
+                contentDescription = summary
+                customActions = actions
+            },
+        ) {
             for (row in 0 until state.size) {
                 Row(Modifier.weight(1f).fillMaxWidth()) {
                     for (col in 0 until state.size) {

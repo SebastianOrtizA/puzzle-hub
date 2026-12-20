@@ -30,5 +30,6 @@
     <string name="status_moves">Jogadas</string>
     <string name="status_par">Par</string>
     <string name="status_filled">Preenchidas</string>
+    <string name="status_conflicts">Conflitos</string>
     <string name="game_stats">Estatísticas</string>
 </resources>

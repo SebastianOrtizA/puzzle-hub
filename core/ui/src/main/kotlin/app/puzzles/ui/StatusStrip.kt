@@ -55,3 +55,6 @@ fun scoreChip(score: Long) = StatusChip(stringResource(R.string.result_score), s
 
 @Composable
 fun bestChip(best: Long) = StatusChip(stringResource(R.string.result_best), best.toString())
+
+@Composable
+fun conflictsChip(count: Int) = StatusChip(stringResource(R.string.status_conflicts), count.toString())

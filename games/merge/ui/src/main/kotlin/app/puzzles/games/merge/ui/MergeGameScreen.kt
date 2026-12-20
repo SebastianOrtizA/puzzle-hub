@@ -123,13 +123,13 @@ fun MergeGameScreen(
             redoAction(history.canRedo) { onHistoryChange(history.redo(MergeEngine)) },
         ),
         modifier = modifier
-            .focusRequester(focus)
+            // Arrow keys reach this from whichever descendant has focus; the board itself takes the focus (not this whole-screen node,
+            // which a screen reader would read as one item).
             .onKeyEvent { event ->
                 val direction = arrowDirection(event.key)
                 if (direction != null && event.type == KeyEventType.KeyDown) latestPlay(direction)
                 direction != null
             }
-            .focusable()
             .pointerInput(Unit) { detectSwipes { latestPlay(it) } },
         over = MergeEngine.isOver(state),
         lost = true,
@@ -146,7 +146,7 @@ fun MergeGameScreen(
         },
     ) {
         Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.BottomCenter) {
-            MergeBoardView(state, moves, motion = motion, slide = { slide.value }, pop = { pop.value })
+            MergeBoardView(state, moves, motion = motion, slide = { slide.value }, pop = { pop.value }, boardFocus = Modifier.focusRequester(focus).focusable())
         }
     }
 }

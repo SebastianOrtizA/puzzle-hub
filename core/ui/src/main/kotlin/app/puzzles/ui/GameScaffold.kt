@@ -45,6 +45,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.isTraversalGroup
+import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
@@ -102,7 +104,8 @@ fun GameScaffold(
         containerColor = MaterialTheme.colorScheme.surface,
         contentWindowInsets = WindowInsets.safeDrawing,
     ) { insets ->
-        Box(Modifier.padding(insets).fillMaxSize()) {
+        // A screen reader reads the top bar first, then the game, then the bottom bar (Scaffold places the content first).
+        Box(Modifier.padding(insets).fillMaxSize().semantics { isTraversalGroup = true }) {
             Column(
                 Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(SPACING),
@@ -180,7 +183,8 @@ private fun Busy() {
 private fun TopBar(title: String, level: String, chrome: GameChrome, onMenu: () -> Unit) {
     val sides = WindowInsetsSides.Horizontal + WindowInsetsSides.Top
     Row(
-        Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.safeDrawing.only(sides)).padding(horizontal = 4.dp),
+        Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.safeDrawing.only(sides)).padding(horizontal = 4.dp)
+            .semantics { isTraversalGroup = true; traversalIndex = -1f },
         verticalAlignment = Alignment.CenterVertically,
     ) {
         IconButton(onClick = chrome.onBack) {
@@ -220,7 +224,10 @@ private fun Timer(elapsed: () -> Long) {
 private fun BottomBar(actions: List<GameAction?>, enabled: Boolean) {
     Surface(color = MaterialTheme.colorScheme.surfaceContainer) {
         val sides = WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom
-        Row(Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.safeDrawing.only(sides))) {
+        Row(
+            Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.safeDrawing.only(sides))
+                .semantics { isTraversalGroup = true; traversalIndex = 1f },
+        ) {
             for (action in actions) {
                 if (action == null) Spacer(Modifier.weight(1f)) else BarItem(action, enabled && action.enabled, Modifier.weight(1f))
             }

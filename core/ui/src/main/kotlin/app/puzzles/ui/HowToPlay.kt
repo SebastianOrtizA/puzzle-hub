@@ -52,7 +52,7 @@ internal fun HowToPlayContent(title: String, howTo: HowToPlay, onDone: () -> Uni
             Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { diagram() }
         }
         howTo.steps.forEachIndexed { index, step ->
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Row(Modifier.semantics(mergeDescendants = true) {}, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Box(
                     Modifier.size(28.dp).background(MaterialTheme.colorScheme.secondaryContainer, CircleShape),
                     contentAlignment = Alignment.Center,

@@ -25,6 +25,7 @@ import app.puzzles.ui.GameScaffold
 import app.puzzles.ui.HowToPlay
 import app.puzzles.ui.NewGameOption
 import app.puzzles.ui.StatusStrip
+import app.puzzles.ui.conflictsChip
 import app.puzzles.ui.filledChip
 import app.puzzles.ui.hintAction
 import app.puzzles.ui.redoAction
@@ -116,7 +117,11 @@ fun SudokuGameScreen(
         ),
         hint = hintAction(!solved) { onHint() },
         over = solved,
-        status = { StatusStrip(listOf(filledChip(state.values.count { it != 0 }, state.values.size))) },
+        status = {
+            val conflicts = SudokuEngine.conflicts(state).size
+            // The strip is a live region: a new conflict is announced, even when the screen reader focus is on the pad.
+            StatusStrip(listOfNotNull(filledChip(state.values.count { it != 0 }, state.values.size), if (conflicts > 0) conflictsChip(conflicts) else null))
+        },
         message = {
             if (hint != null) Text(stringResource(hintRes(hint.reasonKey)))
             if (solved) Text(stringResource(R.string.sudoku_solved_message))
