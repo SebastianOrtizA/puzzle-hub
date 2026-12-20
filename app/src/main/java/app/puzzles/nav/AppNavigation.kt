@@ -67,7 +67,7 @@ data object AboutKey : NavKey
 data class StatsKey(val gameId: String? = null) : NavKey
 
 @Composable
-fun AppNavigation(haptics: Boolean, flagWarnings: Boolean, largeCells: Boolean, showTimer: Boolean, helpSeen: Set<String>, onHelpSeen: (String) -> Unit) {
+fun AppNavigation(launch: app.puzzles.LaunchRequest?, onLaunchHandled: () -> Unit, haptics: Boolean, flagWarnings: Boolean, largeCells: Boolean, showTimer: Boolean, helpSeen: Set<String>, onHelpSeen: (String) -> Unit) {
     // Nav entries are remembered, so they must read the setting through state to see a change.
     val warnFlags by rememberUpdatedState(flagWarnings)
     val bigCells by rememberUpdatedState(largeCells)
@@ -75,6 +75,14 @@ fun AppNavigation(haptics: Boolean, flagWarnings: Boolean, largeCells: Boolean, 
     val seen by rememberUpdatedState(helpSeen)
     val markSeen by rememberUpdatedState(onHelpSeen)
     val backStack = rememberNavBackStack(HubKey)
+    // A launcher shortcut opens its game straight over the Hub.
+    LaunchedEffect(launch) {
+        launch?.let {
+            while (backStack.size > 1) backStack.removeLastOrNull()
+            backStack.add(GameKey(it.gameId, it.daily))
+            onLaunchHandled()
+        }
+    }
     NavDisplay(
         backStack = backStack,
         onBack = { backStack.removeLastOrNull() },

@@ -1,5 +1,6 @@
 package app.puzzles
 
+import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
 import android.view.View
@@ -11,6 +12,8 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.launch
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -25,9 +28,11 @@ import javax.inject.Inject
 class MainActivity : ComponentActivity() {
     @Inject lateinit var settingsRepository: SettingsRepository
     private var ready = false
+    private var launch by mutableStateOf<LaunchRequest?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (savedInstanceState == null) launch = LaunchRequest.from(intent)
         enableEdgeToEdge()
         val settingsFlow = settingsRepository.settings
         holdSplashUntil { ready }
@@ -48,6 +53,8 @@ class MainActivity : ComponentActivity() {
                 onDispose {}
             }
             PuzzlesTheme(dark, current.highContrast) { AppNavigation(
+                    launch = launch,
+                    onLaunchHandled = { launch = null },
                     haptics = current.haptics,
                     flagWarnings = current.flagWarnings,
                     largeCells = current.largeCells,
@@ -56,6 +63,12 @@ class MainActivity : ComponentActivity() {
                     onHelpSeen = { id -> lifecycleScope.launch { settingsRepository.markHelpSeen(id) } },
                 ) }
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        launch = LaunchRequest.from(intent)
     }
 
     /** The system splash stays up while drawing is held back, instead of showing an empty window. */
