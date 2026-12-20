@@ -1,6 +1,7 @@
 package app.puzzles.board
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.layout.Box
@@ -27,13 +28,15 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntSize
+import kotlin.math.abs
+import kotlin.math.roundToInt
 
 /** Converts a cell size in dp to pixels for the current density; pass the result to [ZoomPanGrid]. */
 @Composable
 fun rememberCellPx(cellSize: Dp): Float = with(LocalDensity.current) { cellSize.toPx() }
 
 /**
- * A [cols] x [rows] board drawn on one Canvas with pinch-zoom, pan, tap and long-press.
+ * A [cols] x [rows] board drawn on one Canvas with pinch-zoom, pan, tap and long-press, and (when [onDragCell] is set, which then replaces pan) one-finger painting across cells.
  *
  * The transform is read only inside `graphicsLayer {}`, so pinch/pan never recomposes. The board starts
  * fitted to the viewport width and can zoom up to [maxZoom] times that.
@@ -52,6 +55,8 @@ fun ZoomPanGrid(
     startScale: Float = 0f,
     onTap: (Int) -> Unit = {},
     onLongPress: (Int) -> Unit = {},
+    onDragStart: (Int) -> Unit = {},
+    onDragCell: ((Int) -> Unit)? = null,
     cellSemantics: @Composable (index: Int) -> Unit = {},
     draw: DrawScope.() -> Unit,
 ) {
@@ -61,6 +66,9 @@ fun ZoomPanGrid(
     var viewport by remember { mutableStateOf(IntSize.Zero) }
     val currentOnTap by rememberUpdatedState(onTap)
     val currentOnLongPress by rememberUpdatedState(onLongPress)
+    val currentOnDragStart by rememberUpdatedState(onDragStart)
+    val currentOnDragCell by rememberUpdatedState(onDragCell)
+    val paints = onDragCell != null
 
     fun PanZoom.fit() = clamped(boardW.toFloat(), boardH.toFloat(), viewport.width.toFloat(), viewport.height.toFloat())
 
@@ -82,6 +90,24 @@ fun ZoomPanGrid(
                 detectTapGestures(
                     onTap = { p -> pz.hitCell(p, cellPx, cols, rows)?.let(currentOnTap) },
                     onLongPress = { p -> pz.hitCell(p, cellPx, cols, rows)?.let(currentOnLongPress) },
+                )
+            }
+            .pointerInput(cols, rows, cellPx, paints) {
+                if (!paints) return@pointerInput
+                var last = -1
+                detectDragGestures(
+                    onDragStart = { p ->
+                        last = pz.hitCell(p, cellPx, cols, rows) ?: -1
+                        if (last >= 0) currentOnDragStart(last)
+                    },
+                    onDrag = { change, _ ->
+                        val cell = pz.hitCell(change.position, cellPx, cols, rows)
+                        if (cell != null && cell != last) {
+                            // A fast finger can jump cells between two events: visit the ones in between too.
+                            for (step in cellsBetween(last, cell, cols)) currentOnDragCell?.invoke(step)
+                            last = cell
+                        }
+                    },
                 )
             }
             .semantics { contentDescription = description; isTraversalGroup = true },
@@ -122,5 +148,20 @@ private fun CellSemanticsLayer(cols: Int, rows: Int, cell: Int, cellContent: @Co
         layout(cell * cols, cell * rows) {
             placeables.forEachIndexed { i, p -> p.place(i % cols * cell, i / cols * cell) }
         }
+    }
+}
+
+/** The cells on the line from [from] (excluded) to [to] (included) in a grid [cols] wide; just [to] when there is no [from]. */
+internal fun cellsBetween(from: Int, to: Int, cols: Int): List<Int> {
+    if (from < 0) return listOf(to)
+    val r0 = from / cols
+    val c0 = from % cols
+    val dr = to / cols - r0
+    val dc = to % cols - c0
+    val steps = maxOf(abs(dr), abs(dc))
+    return (1..steps).map { s ->
+        val row = r0 + (dr * s.toFloat() / steps).roundToInt()
+        val col = c0 + (dc * s.toFloat() / steps).roundToInt()
+        row * cols + col
     }
 }

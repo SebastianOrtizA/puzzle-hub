@@ -44,15 +44,27 @@ fun PixelGameScreen(
     val hint = if (hintedState == state) PixelEngine.hint(state) else null
     val solved = PixelEngine.isSolved(state)
 
+    // Strokes can touch several cells before the caller hands a new history back, so keep the latest one here.
+    var working by remember(history) { mutableStateOf(history) }
+    var stroke by remember { mutableStateOf(PixelState.FILLED) }
+
     fun play(action: PixelAction) {
-        val (next, reduction) = history.apply(PixelEngine, action)
-        if (!reduction.isRejected) onHistoryChange(next)
+        val (next, reduction) = working.apply(PixelEngine, action)
+        if (!reduction.isRejected) {
+            working = next
+            onHistoryChange(next)
+        }
         onEvents(reduction.events)
     }
 
     fun mark(cell: Int, value: Int) {
         if (solved) return
-        play(PixelAction.Set(cell, if (state.values[cell] == value) PixelState.EMPTY else value))
+        play(PixelAction.Set(cell, if (working.current.values[cell] == value) PixelState.EMPTY else value))
+    }
+
+    /** A drag paints what its first cell becomes: filling an unfilled cell, or clearing a filled one. */
+    fun paint(cell: Int, value: Int) {
+        if (!solved) play(PixelAction.Set(cell, value))
     }
 
     GameScaffold(
@@ -98,6 +110,11 @@ fun PixelGameScreen(
             hint = hint?.cells.orEmpty().map { it.row * n + it.col }.toSet(),
             onTap = { mark(it, PixelState.FILLED) },
             onLongPress = { mark(it, PixelState.CROSSED) },
+            onDragStart = {
+                stroke = if (working.current.values[it] == PixelState.FILLED) PixelState.EMPTY else PixelState.FILLED
+                paint(it, stroke)
+            },
+            onDragCell = { paint(it, stroke) },
             modifier = Modifier.solvedWave(solved).cellPulse(state.values, n, n),
         )
     }
