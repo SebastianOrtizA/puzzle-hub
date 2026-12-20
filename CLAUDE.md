@@ -1,9 +1,9 @@
-# Puzzles (working title)
+# Tinta
 
 Offline Android-first hub of classic logic games. Free, AGPL-3.0, no ads, no trackers, no login. Plan and rationale: `docs/`. Final name and package id are decided in Phase 0 (`docs/roadmap.md`); until then the package is `app.puzzles`.
 
 ## Current status and next step
-Phase 0 is done except: final app name + trademark check. No low-end reference phones: benchmarks run on the emulator + founder's Xiaomi 15 (see `docs/roadmap.md`). Token pipeline: a `buildSrc` Gradle task (registered in `:core:designsystem`) generates Kotlin from `design/tokens/tokens.json`.
+Phase 0 is done. The app is named **Tinta** (founder, 2026-12-20; findability first, trademark screening deliberately skipped, see `docs/brand/name-and-icon.md`); launcher icon is the tile-T. The package id is still `app.puzzles` and must be decided (neutral, not the brand) before the first Play upload; the Hub store screenshot still shows the old name "Puzzles" and must be retaken. No low-end reference phones: benchmarks run on the emulator + founder's Xiaomi 15 (see `docs/roadmap.md`). Token pipeline: a `buildSrc` Gradle task (registered in `:core:designsystem`) generates Kotlin from `design/tokens/tokens.json`.
 
 Repo: https://github.com/SebastianOrtizA/puzzle-hub (public, `origin/main`). CI (`.github/workflows/pr.yml`) runs on JDK 21: Direct-build guards (no network permissions, no Play/Firebase code, size ≤ 8 MB), `testDirectDebugUnitTest`, the `:core:*` unit tests, the engine `check` tasks and the screenshot tests. Git has no global identity on this machine; commit with `git -c user.name=sebas -c user.email=sbstnrtzcvd@gmail.com`. Several local commits may not be pushed yet: check `git status` / `git log origin/main..`.
 

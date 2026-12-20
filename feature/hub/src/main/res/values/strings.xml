@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="hub_title">Puzzles</string>
+    <string name="hub_title">Tinta</string>
     <string name="hub_continue">Continue</string>
     <string name="hub_resume">Resume</string>
     <string name="hub_all_games">All games</string>

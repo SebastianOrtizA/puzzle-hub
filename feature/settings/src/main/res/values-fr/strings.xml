@@ -25,7 +25,7 @@
     <string name="about_title">À propos</string>
     <string name="about_version">Version %1$s</string>
     <string name="about_free_title">Logiciel libre</string>
-    <string name="about_free_body">Puzzles est un logiciel libre sous licence GNU Affero General Public License 3.0. Vous pouvez l’utiliser, l’étudier, le partager et le modifier.</string>
+    <string name="about_free_body">Tinta est un logiciel libre sous licence GNU Affero General Public License 3.0. Vous pouvez l’utiliser, l’étudier, le partager et le modifier.</string>
     <string name="about_privacy_title">Confidentialité</string>
     <string name="about_privacy_body">Pas de publicité, pas de traceurs, pas de compte. L’application ne se connecte jamais à internet : vos parties et vos résultats restent sur cet appareil.</string>
     <string name="about_source">Code source</string>

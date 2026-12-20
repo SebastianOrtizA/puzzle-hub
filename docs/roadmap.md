@@ -1,7 +1,7 @@
 # Roadmap (starts 2026-11-02)
 
 ## Phase 0 (1 week): setup
-- [ ] Final name + trademark check (EU, US, BR) and package id (temporary: `app.puzzles`)
+- [x] Final name: Tinta (2026-12-20). Trademark check skipped by founder decision. Package id still temporary (`app.puzzles`); decide a neutral one before the first Play upload
 - [x] Repo, AGPL-3.0 licence, CLAUDE.md, docs
 - [x] Gradle wrapper (9.6.0) + version catalog (AGP 9.5.0, Kotlin 2.4.21, Compose BOM 2026.08.00); convention plugins still to do once there is a second module
 - [x] `direct` and `play` flavours; `assembleDirectRelease` builds (no network permissions); runs on the emulator and the Xiaomi 15.
