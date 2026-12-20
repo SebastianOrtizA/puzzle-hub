@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="freecell_name">FreeCell</string>
+    <string name="freecell_cells_four">4 celdas libres</string>
+    <string name="freecell_cells_three">3 celdas libres (difícil)</string>
+    <string name="freecell_solved_message">¡Resuelto!</string>
+    <string name="freecell_status_foundations">Fundaciones</string>
+    <string name="freecell_status_cells">Celdas libres</string>
+    <string name="freecell_auto_finish">Terminar solo</string>
+    <string name="freecell_hint_foundation">Esta carta puede subir a su fundación.</string>
+    <string name="freecell_hint_cell">Aparca esta carta en una celda libre.</string>
+    <string name="freecell_hint_move">Mueve esta carta al lugar resaltado.</string>
+    <string name="freecell_hint_none">No se encontró una jugada ganadora desde aquí. Prueba a deshacer unas jugadas.</string>
+    <string name="freecell_a11y_summary">FreeCell. %1$d cartas en las fundaciones, %2$d celdas libres vacías</string>
+    <string name="freecell_a11y_solved">FreeCell, resuelto</string>
+    <string name="freecell_a11y_cell_empty">Celda libre %1$d, vacía</string>
+    <string name="freecell_a11y_cell">Celda libre %1$d, %2$s</string>
+    <string name="freecell_a11y_foundation">Fundación de %1$s, hasta %2$s</string>
+    <string name="freecell_a11y_foundation_empty">Fundación de %1$s, vacía</string>
+    <string name="freecell_a11y_pile_empty">Pila %1$d, vacía</string>
+    <string name="freecell_a11y_card">Pila %1$d, %2$s</string>
+    <string name="freecell_a11y_card_run">Pila %1$d, %2$s, con %3$d cartas más encima</string>
+    <string name="freecell_help_1">Construye cuatro pilas del as al rey, una por palo. Son las fundaciones, arriba a la derecha.</string>
+    <string name="freecell_help_2">En las ocho pilas de abajo, construye en descenso alternando colores: un 6 rojo va sobre un 7 negro. Cualquier carta puede ir sobre una pila vacía.</string>
+    <string name="freecell_help_3">Las celdas libres, arriba a la izquierda, guardan una carta cada una todo el tiempo que quieras.</string>
+    <string name="freecell_help_4">Mueve una carta o una secuencia tocándola y luego tocando su destino, o arrástrala. Toca de nuevo una carta elegida para subirla a su fundación. Una secuencia se mueve de una vez solo si tienes suficientes celdas libres y pilas vacías para llevarla.</string>
+    <string name="freecell_help_5">Todas las partidas se pueden ganar. La pista muestra una jugada que lleva a la victoria y luego la hace.</string>
+    <string name="freecell_help_diagram">A la izquierda, una celda libre con la reina de corazones y otra celda vacía. A la derecha, una pila: el 8 de picas, el 7 de corazones y el 6 de picas, cada una un valor menos y de otro color.</string>
+    <string name="freecell_tip_1">Busca primero los ases y los doses: súbelos en cuanto estén libres.</string>
+    <string name="freecell_tip_2">Una pila vacía vale más que una celda libre: intenta vaciar una pronto.</string>
+    <string name="freecell_tip_3">No llenes todas las celdas libres: si están llenas no tendrás margen para mover.</string>
+    <string name="freecell_tip_4">Piensa unas jugadas por delante antes de aparcar una carta: ¿qué carta necesitarás después?</string>
+    <string name="freecell_tip_5">¿Atascado? Deshaz unas jugadas: la partida siempre se puede ganar.</string>
+</resources>

@@ -5,6 +5,9 @@ import app.puzzles.feature.hub.HubGame
 import app.puzzles.games.binary.Difficulty as BinaryDifficulty
 import app.puzzles.games.binary.ui.R as BinaryR
 import app.puzzles.games.binary.ui.nameRes as binaryNameRes
+import app.puzzles.games.freecell.Cells as FreecellCells
+import app.puzzles.games.freecell.ui.R as FreecellR
+import app.puzzles.games.freecell.ui.nameRes as freecellNameRes
 import app.puzzles.games.stars.Difficulty as StarsDifficulty
 import app.puzzles.games.stars.ui.R as StarsR
 import app.puzzles.games.stars.ui.nameRes as starsNameRes
@@ -92,6 +95,16 @@ object GamesModule {
         thumbnail = Thumbnail(width = 5, cells = ".o.o." + "ooooo" + "ooooo" + ".ooo." + "..o.."),
         accent = { it.gamePixel },
         difficultyNames = PixelDifficulty.entries.associate { it.name.lowercase() to it.pixelNameRes },
+    )
+
+    @Provides @IntoSet
+    fun freecell() = HubGame(
+        id = "freecell",
+        nameRes = FreecellR.string.freecell_name,
+        sortOrder = 75,
+        thumbnail = Thumbnail(width = 8, cells = "cx..cx.." + "cxx.cxx." + "cxxxcxxx" + "cxxxcxxx" + ".xxx.xxx"),
+        accent = { it.gameFreecell },
+        difficultyNames = FreecellCells.entries.associate { it.name.lowercase() to it.freecellNameRes },
     )
 
     @Provides @IntoSet

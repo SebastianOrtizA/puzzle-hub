@@ -70,6 +70,8 @@ dependencies {
     implementation(project(":games:solitaire:ui"))
     implementation(project(":games:stars:engine"))
     implementation(project(":games:stars:ui"))
+    implementation(project(":games:freecell:engine"))
+    implementation(project(":games:freecell:ui"))
     implementation(project(":games:pixel:engine"))
     implementation(project(":games:pixel:ui"))
     implementation(project(":games:sudoku:engine"))

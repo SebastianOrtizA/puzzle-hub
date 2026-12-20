@@ -27,10 +27,10 @@ jobs:
         run: scripts/check-frozen.sh
 
       - name: Unit tests
-        run: ./gradlew testDirectDebugUnitTest :core:board:testDebugUnitTest :core:designsystem:testDebugUnitTest :core:data:testDebugUnitTest :core:ui:testDebugUnitTest :core:engine:check :games:switches:engine:check :games:sudoku:engine:check :games:mines:engine:check :games:merge:engine:check :games:binary:engine:check :games:pixel:engine:check :games:solitaire:engine:check :games:stars:engine:check
+        run: ./gradlew testDirectDebugUnitTest :core:board:testDebugUnitTest :core:designsystem:testDebugUnitTest :core:data:testDebugUnitTest :core:ui:testDebugUnitTest :core:engine:check :games:switches:engine:check :games:sudoku:engine:check :games:mines:engine:check :games:merge:engine:check :games:binary:engine:check :games:pixel:engine:check :games:solitaire:engine:check :games:stars:engine:check :games:freecell:engine:check
 
       - name: Screenshot tests
-        run: ./gradlew :core:ui:verifyRoborazziDebug :games:switches:ui:verifyRoborazziDebug :games:sudoku:ui:verifyRoborazziDebug :games:mines:ui:verifyRoborazziDebug :games:merge:ui:verifyRoborazziDebug :games:binary:ui:verifyRoborazziDebug :games:pixel:ui:verifyRoborazziDebug :games:solitaire:ui:verifyRoborazziDebug :games:stars:ui:verifyRoborazziDebug :feature:hub:verifyRoborazziDebug :feature:settings:verifyRoborazziDebug
+        run: ./gradlew :core:ui:verifyRoborazziDebug :games:switches:ui:verifyRoborazziDebug :games:sudoku:ui:verifyRoborazziDebug :games:mines:ui:verifyRoborazziDebug :games:merge:ui:verifyRoborazziDebug :games:binary:ui:verifyRoborazziDebug :games:pixel:ui:verifyRoborazziDebug :games:solitaire:ui:verifyRoborazziDebug :games:stars:ui:verifyRoborazziDebug :games:freecell:ui:verifyRoborazziDebug :feature:hub:verifyRoborazziDebug :feature:settings:verifyRoborazziDebug
 
       - name: Upload screenshot diffs
         if: failure()

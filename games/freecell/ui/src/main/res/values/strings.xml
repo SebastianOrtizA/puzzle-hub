@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="freecell_name">FreeCell</string>
+    <string name="freecell_cells_four">4 free cells</string>
+    <string name="freecell_cells_three">3 free cells (hard)</string>
+    <string name="freecell_solved_message">Solved!</string>
+    <string name="freecell_status_foundations">Foundations</string>
+    <string name="freecell_status_cells">Free cells</string>
+    <string name="freecell_auto_finish">Auto-finish</string>
+    <string name="freecell_hint_foundation">This card can go up to its foundation.</string>
+    <string name="freecell_hint_cell">Park this card in a free cell.</string>
+    <string name="freecell_hint_move">Move this card to the highlighted place.</string>
+    <string name="freecell_hint_none">No winning move found from here. Try undoing a few moves.</string>
+    <string name="freecell_a11y_summary">FreeCell. %1$d cards on the foundations, %2$d free cells empty</string>
+    <string name="freecell_a11y_solved">FreeCell, solved</string>
+    <string name="freecell_a11y_cell_empty">Free cell %1$d, empty</string>
+    <string name="freecell_a11y_cell">Free cell %1$d, %2$s</string>
+    <string name="freecell_a11y_foundation">Foundation of %1$s, up to %2$s</string>
+    <string name="freecell_a11y_foundation_empty">Foundation of %1$s, empty</string>
+    <string name="freecell_a11y_pile_empty">Pile %1$d, empty</string>
+    <string name="freecell_a11y_card">Pile %1$d, %2$s</string>
+    <string name="freecell_a11y_card_run">Pile %1$d, %2$s, with %3$d more cards on top</string>
+    <string name="freecell_help_1">Build four piles from ace up to king, one for each suit. These are the foundations, top right.</string>
+    <string name="freecell_help_2">In the eight piles below, build down in alternating colours: a red 6 goes on a black 7. Any card can go on an empty pile.</string>
+    <string name="freecell_help_3">The free cells, top left, each hold one card for as long as you like.</string>
+    <string name="freecell_help_4">Move a card or a run of cards by tapping it, then tapping where it goes, or drag it. Tap a picked-up card again to send it up to its foundation. A run moves in one go only if you have enough free cells and empty piles to carry it.</string>
+    <string name="freecell_help_5">Every deal can be won. Hint shows a move that leads to a win, then plays it.</string>
+    <string name="freecell_help_diagram">On the left, a free cell holding the queen of hearts and an empty free cell. On the right, a pile: the 8 of spades, the 7 of hearts and the 6 of spades, each a rank lower and the other colour.</string>
+    <string name="freecell_tip_1">Look for the aces and twos first: bring them up as soon as they are free.</string>
+    <string name="freecell_tip_2">Empty piles are worth more than free cells: try to empty one early.</string>
+    <string name="freecell_tip_3">Do not fill all the free cells: a full set leaves you no room to move.</string>
+    <string name="freecell_tip_4">Plan a few moves ahead before you park a card: ask which card you will need next.</string>
+    <string name="freecell_tip_5">Stuck? Undo a few moves: the deal can always be won.</string>
+</resources>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="freecell_name">FreeCell</string>
+    <string name="freecell_cells_four">4 celle libere</string>
+    <string name="freecell_cells_three">3 celle libere (difficile)</string>
+    <string name="freecell_solved_message">Risolto!</string>
+    <string name="freecell_status_foundations">Fondazioni</string>
+    <string name="freecell_status_cells">Celle libere</string>
+    <string name="freecell_auto_finish">Finisci da solo</string>
+    <string name="freecell_hint_foundation">Questa carta può salire sulla sua fondazione.</string>
+    <string name="freecell_hint_cell">Metti questa carta in una cella libera.</string>
+    <string name="freecell_hint_move">Sposta questa carta nel punto evidenziato.</string>
+    <string name="freecell_hint_none">Nessuna mossa vincente trovata da qui. Prova ad annullare qualche mossa.</string>
+    <string name="freecell_a11y_summary">FreeCell. %1$d carte sulle fondazioni, %2$d celle libere vuote</string>
+    <string name="freecell_a11y_solved">FreeCell, risolto</string>
+    <string name="freecell_a11y_cell_empty">Cella libera %1$d, vuota</string>
+    <string name="freecell_a11y_cell">Cella libera %1$d, %2$s</string>
+    <string name="freecell_a11y_foundation">Fondazione di %1$s, fino a %2$s</string>
+    <string name="freecell_a11y_foundation_empty">Fondazione di %1$s, vuota</string>
+    <string name="freecell_a11y_pile_empty">Pila %1$d, vuota</string>
+    <string name="freecell_a11y_card">Pila %1$d, %2$s</string>
+    <string name="freecell_a11y_card_run">Pila %1$d, %2$s, con altre %3$d carte sopra</string>
+    <string name="freecell_help_1">Costruisci quattro pile dall’asso al re, una per seme. Sono le fondazioni, in alto a destra.</string>
+    <string name="freecell_help_2">Nelle otto pile in basso, costruisci in discesa alternando i colori: un 6 rosso va su un 7 nero. Qualsiasi carta può andare su una pila vuota.</string>
+    <string name="freecell_help_3">Le celle libere, in alto a sinistra, tengono una carta ciascuna per quanto vuoi.</string>
+    <string name="freecell_help_4">Sposta una carta o una sequenza toccandola e poi toccando la destinazione, oppure trascinala. Tocca di nuovo una carta scelta per mandarla alla sua fondazione. Una sequenza si sposta in un colpo solo se hai abbastanza celle libere e pile vuote per portarla.</string>
+    <string name="freecell_help_5">Ogni mano si può vincere. Il suggerimento mostra una mossa che porta alla vittoria e poi la fa.</string>
+    <string name="freecell_help_diagram">A sinistra, una cella libera con la donna di cuori e una cella vuota. A destra, una pila: l’8 di picche, il 7 di cuori e il 6 di picche, ciascuna di un valore più basso e di altro colore.</string>
+    <string name="freecell_tip_1">Cerca prima gli assi e i due: portali su appena sono liberi.</string>
+    <string name="freecell_tip_2">Una pila vuota vale più di una cella libera: cerca di svuotarne una presto.</string>
+    <string name="freecell_tip_3">Non riempire tutte le celle libere: se sono piene non hai più margine.</string>
+    <string name="freecell_tip_4">Pensa qualche mossa avanti prima di parcheggiare una carta: quale carta ti servirà dopo?</string>
+    <string name="freecell_tip_5">Bloccato? Annulla qualche mossa: la mano si può sempre vincere.</string>
+</resources>

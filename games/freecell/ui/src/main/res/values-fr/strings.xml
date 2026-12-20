@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="freecell_name">FreeCell</string>
+    <string name="freecell_cells_four">4 cellules libres</string>
+    <string name="freecell_cells_three">3 cellules libres (difficile)</string>
+    <string name="freecell_solved_message">Résolu !</string>
+    <string name="freecell_status_foundations">Fondations</string>
+    <string name="freecell_status_cells">Cellules libres</string>
+    <string name="freecell_auto_finish">Finir seul</string>
+    <string name="freecell_hint_foundation">Cette carte peut monter sur sa fondation.</string>
+    <string name="freecell_hint_cell">Gardez cette carte dans une cellule libre.</string>
+    <string name="freecell_hint_move">Déplacez cette carte vers l’endroit en surbrillance.</string>
+    <string name="freecell_hint_none">Aucun coup gagnant trouvé d’ici. Essayez d’annuler quelques coups.</string>
+    <string name="freecell_a11y_summary">FreeCell. %1$d cartes sur les fondations, %2$d cellules libres vides</string>
+    <string name="freecell_a11y_solved">FreeCell, résolu</string>
+    <string name="freecell_a11y_cell_empty">Cellule libre %1$d, vide</string>
+    <string name="freecell_a11y_cell">Cellule libre %1$d, %2$s</string>
+    <string name="freecell_a11y_foundation">Fondation de %1$s, jusqu’au %2$s</string>
+    <string name="freecell_a11y_foundation_empty">Fondation de %1$s, vide</string>
+    <string name="freecell_a11y_pile_empty">Pile %1$d, vide</string>
+    <string name="freecell_a11y_card">Pile %1$d, %2$s</string>
+    <string name="freecell_a11y_card_run">Pile %1$d, %2$s, avec %3$d cartes de plus dessus</string>
+    <string name="freecell_help_1">Montez quatre piles de l’as au roi, une par couleur. Ce sont les fondations, en haut à droite.</string>
+    <string name="freecell_help_2">Dans les huit piles du bas, construisez en descendant en alternant les couleurs : un 6 rouge va sur un 7 noir. N’importe quelle carte peut aller sur une pile vide.</string>
+    <string name="freecell_help_3">Les cellules libres, en haut à gauche, gardent chacune une carte aussi longtemps que vous voulez.</string>
+    <string name="freecell_help_4">Déplacez une carte ou une suite en la touchant puis en touchant sa destination, ou faites-la glisser. Touchez à nouveau une carte choisie pour l’envoyer sur sa fondation. Une suite ne se déplace d’un coup que si vous avez assez de cellules libres et de piles vides pour la porter.</string>
+    <string name="freecell_help_5">Chaque donne peut être gagnée. L’indice montre un coup qui mène à la victoire, puis le joue.</string>
+    <string name="freecell_help_diagram">À gauche, une cellule libre contenant la dame de cœur et une cellule vide. À droite, une pile : le 8 de pique, le 7 de cœur et le 6 de pique, chacun d’un rang de moins et d’une autre couleur.</string>
+    <string name="freecell_tip_1">Cherchez d’abord les as et les deux : montez-les dès qu’ils sont libres.</string>
+    <string name="freecell_tip_2">Une pile vide vaut plus qu’une cellule libre : essayez d’en vider une tôt.</string>
+    <string name="freecell_tip_3">Ne remplissez pas toutes les cellules libres : pleines, elles ne laissent plus de marge.</string>
+    <string name="freecell_tip_4">Réfléchissez quelques coups à l’avance avant de garder une carte : quelle carte vous faudra-t-il ensuite ?</string>
+    <string name="freecell_tip_5">Bloqué ? Annulez quelques coups : la donne peut toujours être gagnée.</string>
+</resources>

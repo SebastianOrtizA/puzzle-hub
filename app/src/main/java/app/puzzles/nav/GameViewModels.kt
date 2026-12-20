@@ -26,6 +26,11 @@ import app.puzzles.games.stars.StarsAction
 import app.puzzles.games.stars.StarsConfig
 import app.puzzles.games.stars.StarsEngine
 import app.puzzles.games.stars.StarsState
+import app.puzzles.games.freecell.Cells as FreecellCells
+import app.puzzles.games.freecell.FreecellAction
+import app.puzzles.games.freecell.FreecellConfig
+import app.puzzles.games.freecell.FreecellEngine
+import app.puzzles.games.freecell.FreecellState
 import app.puzzles.games.merge.MergeAction
 import app.puzzles.games.merge.MergeConfig
 import app.puzzles.games.merge.MergeEngine
@@ -57,6 +62,7 @@ object GameTags {
     const val PIXEL = "PXL"
     const val SOLITAIRE = "SOL"
     const val STARS = "STR"
+    const val FREECELL = "FRC"
 
     /** The game id a tag names, or null. */
     fun gameOf(tag: String): String? = when (tag) {
@@ -68,6 +74,7 @@ object GameTags {
         PIXEL -> "pixel"
         SOLITAIRE -> "solitaire"
         STARS -> "stars"
+        FREECELL -> "freecell"
         else -> null
     }
 }
@@ -274,4 +281,28 @@ class StarsViewModel @Inject constructor(
     stats: StatsRepository,
 ) : GameViewModel<StarsState, StarsAction, StarsConfig>(starsSpec, store, writer, hubStore, sessions, stats) {
     fun onNewGame(difficulty: StarsDifficulty) = onNewGame(difficulty.id)
+}
+
+private val FreecellCells.id get() = name.lowercase()
+
+private val freecellSpec = GameSpec(
+    engine = FreecellEngine,
+    difficultyOf = { state: FreecellState -> state.mode.id },
+    configFor = { id -> FreecellConfig(FreecellCells.entries.first { it.id == id }) },
+    defaultDifficulty = FreecellCells.FOUR.id,
+    dailyDifficulty = FreecellCells.FOUR.id,
+    codeTag = GameTags.FREECELL,
+    difficulties = FreecellCells.entries.map { it.id },
+    thumbnail = ::freecellThumbnail,
+)
+
+@HiltViewModel
+class FreecellViewModel @Inject constructor(
+    store: SaveStore,
+    writer: SaveWriter,
+    hubStore: HubStore,
+    sessions: SessionStore,
+    stats: StatsRepository,
+) : GameViewModel<FreecellState, FreecellAction, FreecellConfig>(freecellSpec, store, writer, hubStore, sessions, stats) {
+    fun onNewGame(cells: FreecellCells) = onNewGame(cells.id)
 }

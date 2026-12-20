@@ -3,6 +3,7 @@ package app.puzzles.nav
 import app.puzzles.data.Thumbnail
 import app.puzzles.games.binary.BinaryState
 import app.puzzles.games.stars.StarsState
+import app.puzzles.games.freecell.FreecellState
 import app.puzzles.games.merge.MergeState
 import app.puzzles.games.mines.MinesState
 import app.puzzles.games.pixel.PixelState
@@ -80,3 +81,13 @@ internal fun solitaireThumbnail(state: SolitaireState): Thumbnail {
 /** Stars are marks; everything else is blank. */
 internal fun starsThumbnail(state: StarsState) =
     Thumbnail(state.size, state.marks.joinToString("") { if (it == StarsState.STAR) "o" else "." })
+
+/** One column per pile (the last one is the top): cards in the piles; the free cells and foundations are left out. */
+internal fun freecellThumbnail(state: FreecellState): Thumbnail {
+    val rows = state.tableau.maxOf { it.size }.coerceAtLeast(1)
+    val cells = StringBuilder()
+    for (row in 0 until rows) {
+        for (pile in state.tableau.indices) cells.append(if (row < state.tableau[pile].size) 'x' else '.')
+    }
+    return Thumbnail(state.tableau.size, cells.toString())
+}

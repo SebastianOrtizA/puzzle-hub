@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="freecell_name">FreeCell</string>
+    <string name="freecell_cells_four">4 células livres</string>
+    <string name="freecell_cells_three">3 células livres (difícil)</string>
+    <string name="freecell_solved_message">Resolvido!</string>
+    <string name="freecell_status_foundations">Fundações</string>
+    <string name="freecell_status_cells">Células livres</string>
+    <string name="freecell_auto_finish">Terminar sozinho</string>
+    <string name="freecell_hint_foundation">Esta carta pode subir para a sua fundação.</string>
+    <string name="freecell_hint_cell">Guarde esta carta numa célula livre.</string>
+    <string name="freecell_hint_move">Mova esta carta para o lugar destacado.</string>
+    <string name="freecell_hint_none">Nenhuma jogada vencedora encontrada daqui. Tente desfazer algumas jogadas.</string>
+    <string name="freecell_a11y_summary">FreeCell. %1$d cartas nas fundações, %2$d células livres vazias</string>
+    <string name="freecell_a11y_solved">FreeCell, resolvido</string>
+    <string name="freecell_a11y_cell_empty">Célula livre %1$d, vazia</string>
+    <string name="freecell_a11y_cell">Célula livre %1$d, %2$s</string>
+    <string name="freecell_a11y_foundation">Fundação de %1$s, até %2$s</string>
+    <string name="freecell_a11y_foundation_empty">Fundação de %1$s, vazia</string>
+    <string name="freecell_a11y_pile_empty">Pilha %1$d, vazia</string>
+    <string name="freecell_a11y_card">Pilha %1$d, %2$s</string>
+    <string name="freecell_a11y_card_run">Pilha %1$d, %2$s, com mais %3$d cartas em cima</string>
+    <string name="freecell_help_1">Monte quatro pilhas do ás ao rei, uma para cada naipe. São as fundações, no alto à direita.</string>
+    <string name="freecell_help_2">Nas oito pilhas de baixo, monte em ordem decrescente alternando as cores: um 6 vermelho vai sobre um 7 preto. Qualquer carta pode ir numa pilha vazia.</string>
+    <string name="freecell_help_3">As células livres, no alto à esquerda, guardam uma carta cada pelo tempo que você quiser.</string>
+    <string name="freecell_help_4">Mova uma carta ou uma sequência tocando nela e depois no destino, ou arrastando. Toque de novo na carta escolhida para mandá-la à fundação. Uma sequência só se move de uma vez se houver células livres e pilhas vazias suficientes para carregá-la.</string>
+    <string name="freecell_help_5">Todo jogo pode ser vencido. A dica mostra uma jogada que leva à vitória e depois a faz.</string>
+    <string name="freecell_help_diagram">À esquerda, uma célula livre com a dama de copas e uma célula vazia. À direita, uma pilha: o 8 de espadas, o 7 de copas e o 6 de espadas, cada uma um valor abaixo e de outra cor.</string>
+    <string name="freecell_tip_1">Procure primeiro os ases e os dois: suba-os assim que estiverem livres.</string>
+    <string name="freecell_tip_2">Uma pilha vazia vale mais que uma célula livre: tente esvaziar uma cedo.</string>
+    <string name="freecell_tip_3">Não encha todas as células livres: cheias, não sobra espaço para mover.</string>
+    <string name="freecell_tip_4">Pense algumas jogadas à frente antes de guardar uma carta: qual carta você vai precisar depois?</string>
+    <string name="freecell_tip_5">Travado? Desfaça algumas jogadas: o jogo sempre pode ser vencido.</string>
+</resources>

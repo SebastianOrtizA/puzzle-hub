@@ -26,7 +26,7 @@ private const val CENTRE_SCALE = 0.5f
 private const val PAD = 0.07f
 
 /** The corner radius of a card of this width. */
-internal fun cardCorner(cardW: Float) = CornerRadius(cardW * CORNER)
+fun cardCorner(cardW: Float) = CornerRadius(cardW * CORNER)
 
 private fun heart(cx: Float, cy: Float, s: Float) = Path().apply {
     moveTo(cx, cy + 0.45f * s)
@@ -43,7 +43,7 @@ private fun stem(cx: Float, top: Float, s: Float) = Path().apply {
 }
 
 /** A suit symbol of height about [s] centred on ([cx], [cy]). Drawn as shapes, so no font has to carry the glyphs. */
-internal fun DrawScope.drawSuit(suit: Int, cx: Float, cy: Float, s: Float, color: Color) {
+fun DrawScope.drawSuit(suit: Int, cx: Float, cy: Float, s: Float, color: Color) {
     when (suit) {
         HEARTS -> drawPath(heart(cx, cy, s), color)
         SPADES -> {
@@ -78,13 +78,13 @@ internal fun DrawScope.drawSuit(suit: Int, cx: Float, cy: Float, s: Float, color
 }
 
 /** The ink of a suit: red suits in the error colour, black suits in the given-digit colour. Shape tells them apart too. */
-internal fun ink(suit: Int, colors: PuzzleColors) = if (suit % 2 == 1) colors.stateError else colors.cellGiven
+fun ink(suit: Int, colors: PuzzleColors) = if (suit % 2 == 1) colors.stateError else colors.cellGiven
 
 /**
  * A face-up card at [topLeft]. When cards overlap only the top strip is visible: the corner shows the rank and a small suit
  * symbol, and a card shown in full also gets a large symbol in the middle.
  */
-internal fun DrawScope.drawFace(
+fun DrawScope.drawFace(
     topLeft: Offset,
     cardW: Float,
     cardH: Float,
@@ -114,7 +114,7 @@ internal fun DrawScope.drawFace(
     if (full) drawSuit(suit, topLeft.x + cardW * 0.5f, topLeft.y + cardH * 0.66f, cardW * CENTRE_SCALE, color)
 }
 
-internal fun DrawScope.drawBack(topLeft: Offset, cardW: Float, cardH: Float, colors: PuzzleColors) {
+fun DrawScope.drawBack(topLeft: Offset, cardW: Float, cardH: Float, colors: PuzzleColors) {
     val size = Size(cardW, cardH)
     drawRoundRect(colors.cellHidden, topLeft, size, cardCorner(cardW))
     val inset = cardW * 0.1f
@@ -128,6 +128,6 @@ internal fun DrawScope.drawBack(topLeft: Offset, cardW: Float, cardH: Float, col
     drawRoundRect(colors.boardLineMajor, topLeft, size, cardCorner(cardW), Stroke(cardW * 0.015f))
 }
 
-internal fun DrawScope.drawSlot(topLeft: Offset, cardW: Float, cardH: Float, colors: PuzzleColors) {
+fun DrawScope.drawSlot(topLeft: Offset, cardW: Float, cardH: Float, colors: PuzzleColors) {
     drawRoundRect(colors.boardLineMinor, topLeft, Size(cardW, cardH), cardCorner(cardW), Stroke(cardW * 0.03f))
 }
