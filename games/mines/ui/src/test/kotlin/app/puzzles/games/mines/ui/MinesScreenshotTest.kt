@@ -38,6 +38,7 @@ class MinesScreenshotTest {
 
     /** Expert with large cells opens zoomed in to 48 dp cells. */
     @Test fun expertLargeCells() = capture("mines_expert_large") { Screen(Difficulty.EXPERT, largeCells = true) }
+    @Test fun leftHanded() = capture("mines_left_handed") { Screen(Difficulty.MEDIUM, leftHanded = true) }
 
     @Test fun lost() = capture("mines_lost") { Screen(Difficulty.EASY, lose = true) }
 
@@ -56,7 +57,7 @@ class MinesScreenshotTest {
 
     /** An opened board with one right and one wrong flag; [lose] then reveals a mine. */
     @Composable
-    private fun Screen(difficulty: Difficulty, lose: Boolean = false, largeCells: Boolean = false) {
+    private fun Screen(difficulty: Difficulty, lose: Boolean = false, largeCells: Boolean = false, leftHanded: Boolean = false) {
         val opened = MinesEngine.start(MinesEngine.newGame(MinesConfig(difficulty), 42L), difficulty.width + 1).state
         val hidden = (0 until opened.cellCount).filter { it !in opened.revealed }
         val (first, second) = hidden.filter { it in opened.mines }
@@ -67,7 +68,7 @@ class MinesScreenshotTest {
             MinesAction.Reveal(second).takeIf { lose },
         )
         for (move in moves) history = history.apply(MinesEngine, move).first
-        MinesGameScreen(history, onHistoryChange = {}, onFirstTap = {}, onNewGame = {}, chrome = GameChrome(daily = true, elapsed = { 271_000 }), largeCells = largeCells)
+        MinesGameScreen(history, onHistoryChange = {}, onFirstTap = {}, onNewGame = {}, chrome = GameChrome(daily = true, elapsed = { 271_000 }), largeCells = largeCells, leftHanded = leftHanded)
     }
 
     private fun capture(name: String, dark: Boolean = false, fontScale: Float = 1f, content: @Composable () -> Unit) {

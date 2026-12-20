@@ -80,6 +80,10 @@ class SettingsViewModel @Inject constructor(
         viewModelScope.launch { repository.setShowTimer(enabled) }
     }
 
+    fun setLeftHanded(enabled: Boolean) {
+        viewModelScope.launch { repository.setLeftHanded(enabled) }
+    }
+
     fun setZen(enabled: Boolean) {
         viewModelScope.launch { repository.setZen(enabled) }
     }

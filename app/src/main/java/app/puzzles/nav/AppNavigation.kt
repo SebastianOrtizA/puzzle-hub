@@ -69,10 +69,11 @@ data object AboutKey : NavKey
 data class StatsKey(val gameId: String? = null) : NavKey
 
 @Composable
-fun AppNavigation(launch: app.puzzles.LaunchRequest?, onLaunchHandled: () -> Unit, haptics: Boolean, flagWarnings: Boolean, largeCells: Boolean, showTimer: Boolean, zen: Boolean, helpSeen: Set<String>, onHelpSeen: (String) -> Unit) {
+fun AppNavigation(launch: app.puzzles.LaunchRequest?, onLaunchHandled: () -> Unit, haptics: Boolean, flagWarnings: Boolean, largeCells: Boolean, showTimer: Boolean, zen: Boolean, leftHanded: Boolean, helpSeen: Set<String>, onHelpSeen: (String) -> Unit) {
     // Nav entries are remembered, so they must read the setting through state to see a change.
     val warnFlags by rememberUpdatedState(flagWarnings)
     val bigCells by rememberUpdatedState(largeCells)
+    val lefty by rememberUpdatedState(leftHanded)
     val timer by rememberUpdatedState(showTimer)
     val zenMode by rememberUpdatedState(zen)
     val seen by rememberUpdatedState(helpSeen)
@@ -120,7 +121,7 @@ fun AppNavigation(launch: app.puzzles.LaunchRequest?, onLaunchHandled: () -> Uni
                 )
                 when (key.gameId) {
                     "sudoku" -> SudokuRoute(haptics, frame)
-                    "mines" -> MinesRoute(haptics, warnFlags, bigCells, frame)
+                    "mines" -> MinesRoute(haptics, warnFlags, bigCells, lefty, frame)
                     "merge" -> MergeRoute(haptics, frame)
                     else -> SwitchesRoute(haptics, frame)
                 }
@@ -172,7 +173,7 @@ private fun SudokuRoute(haptics: Boolean, frame: FrameOptions, viewModel: Sudoku
 }
 
 @Composable
-private fun MinesRoute(haptics: Boolean, warnFlags: Boolean, largeCells: Boolean, frame: FrameOptions, viewModel: MinesViewModel = hiltViewModel()) {
+private fun MinesRoute(haptics: Boolean, warnFlags: Boolean, largeCells: Boolean, leftHanded: Boolean, frame: FrameOptions, viewModel: MinesViewModel = hiltViewModel()) {
     val view = LocalView.current
     val onEvents = { events: List<GameEvent> -> if (haptics) view.performHaptic(events) }
     GameFrame(viewModel, frame) { history, chrome ->
@@ -185,6 +186,7 @@ private fun MinesRoute(haptics: Boolean, warnFlags: Boolean, largeCells: Boolean
             onEvents = onEvents,
             warnFlags = warnFlags,
             largeCells = largeCells,
+            leftHanded = leftHanded,
         )
     }
 }

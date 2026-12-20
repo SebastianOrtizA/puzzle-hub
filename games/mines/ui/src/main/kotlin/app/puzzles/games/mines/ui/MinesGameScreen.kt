@@ -49,6 +49,7 @@ fun MinesGameScreen(
     onEvents: (List<GameEvent>) -> Unit = {},
     warnFlags: Boolean = false,
     largeCells: Boolean = false,
+    leftHanded: Boolean = false,
 ) {
     val state = history.current
     var flagMode by rememberSaveable { mutableStateOf(false) }
@@ -117,7 +118,7 @@ fun MinesGameScreen(
             // Always there, so that a message does not resize the board.
             Text(message?.let { stringResource(it) }.orEmpty())
         },
-        controls = { TapMode(flagMode, onFlagMode = { flagMode = it }) },
+        controls = { TapMode(flagMode, leftHanded, onFlagMode = { flagMode = it }) },
     ) {
         Box(Modifier.weight(1f).fillMaxWidth()) {
             MinesBoardView(
@@ -136,9 +137,9 @@ fun MinesGameScreen(
 
 /** What a tap on a hidden cell does. */
 @Composable
-private fun TapMode(flagMode: Boolean, onFlagMode: (Boolean) -> Unit) {
+private fun TapMode(flagMode: Boolean, leftHanded: Boolean, onFlagMode: (Boolean) -> Unit) {
     SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-        val modes = listOf(false to R.string.mines_action_reveal, true to R.string.mines_flag_mode)
+        val modes = listOf(false to R.string.mines_action_reveal, true to R.string.mines_flag_mode).let { if (leftHanded) it.reversed() else it }
         modes.forEachIndexed { index, (flags, label) ->
             SegmentedButton(
                 selected = flagMode == flags,

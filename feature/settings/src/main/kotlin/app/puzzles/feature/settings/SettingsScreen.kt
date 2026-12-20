@@ -69,6 +69,7 @@ fun SettingsRoute(onBack: () -> Unit, onAbout: () -> Unit, modifier: Modifier = 
             viewModel::setLargeCells,
             viewModel::setShowTimer,
             viewModel::setZen,
+            viewModel::setLeftHanded,
             outcome,
             { viewModel.clearBackupResult(); exportPicker.launch("puzzles-backup.zip") },
             { viewModel.clearBackupResult(); importPicker.launch(arrayOf("application/zip", "application/octet-stream")) },
@@ -90,6 +91,7 @@ fun SettingsScreen(
     onLargeCellsChange: (Boolean) -> Unit,
     onShowTimerChange: (Boolean) -> Unit,
     onZenChange: (Boolean) -> Unit,
+    onLeftHandedChange: (Boolean) -> Unit,
     backupOutcome: BackupOutcome?,
     onExport: () -> Unit,
     onImport: () -> Unit,
@@ -136,6 +138,7 @@ fun SettingsScreen(
                 GroupHeading(R.string.settings_group_accessibility)
                 SwitchRow(R.string.settings_flag_warnings, settings.flagWarnings, onFlagWarningsChange)
                 SwitchRow(R.string.settings_large_cells, settings.largeCells, onLargeCellsChange)
+                SwitchRow(R.string.settings_left_handed, settings.leftHanded, onLeftHandedChange)
                 GroupHeading(R.string.settings_group_backup)
                 Text(stringResource(R.string.settings_backup_hint), style = MaterialTheme.typography.bodyMedium)
                 ActionRow(R.string.settings_export, onExport)

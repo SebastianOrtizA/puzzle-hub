@@ -33,6 +33,8 @@ data class Settings(
     val showTimer: Boolean = true,
     /** Zen mode: no timer and nothing recorded in the statistics. */
     val zen: Boolean = false,
+    /** Mirrors one-handed controls (Mines: Flag on the left, Reveal on the right). */
+    val leftHanded: Boolean = false,
     /** Ids of the games whose How to play sheet has been shown once. */
     val helpSeen: Set<String> = emptySet(),
 )
@@ -49,6 +51,7 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
             largeCells = p[LARGE_CELLS] ?: false,
             showTimer = p[SHOW_TIMER] ?: true,
             zen = p[ZEN] ?: false,
+            leftHanded = p[LEFT_HANDED] ?: false,
             helpSeen = p[HELP_SEEN] ?: emptySet(),
         )
     }
@@ -77,6 +80,10 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
         store.edit { it[LARGE_CELLS] = enabled }
     }
 
+    suspend fun setLeftHanded(enabled: Boolean) {
+        store.edit { it[LEFT_HANDED] = enabled }
+    }
+
     suspend fun setShowTimer(enabled: Boolean) {
         store.edit { it[SHOW_TIMER] = enabled }
     }
@@ -96,6 +103,7 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
             it[LARGE_CELLS] = s.largeCells
             it[SHOW_TIMER] = s.showTimer
             it[ZEN] = s.zen
+            it[LEFT_HANDED] = s.leftHanded
             it[HELP_SEEN] = (it[HELP_SEEN] ?: emptySet()) + s.helpSeen
         }
     }
@@ -114,6 +122,7 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
         val LARGE_CELLS = booleanPreferencesKey("largeCells")
         val SHOW_TIMER = booleanPreferencesKey("showTimer")
         val ZEN = booleanPreferencesKey("zen")
+        val LEFT_HANDED = booleanPreferencesKey("leftHanded")
         val HELP_SEEN = stringSetPreferencesKey("helpSeen")
     }
 }

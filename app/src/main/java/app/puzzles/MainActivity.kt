@@ -60,6 +60,7 @@ class MainActivity : ComponentActivity() {
                     largeCells = current.largeCells,
                     showTimer = current.showTimer,
                     zen = current.zen,
+                    leftHanded = current.leftHanded,
                     helpSeen = current.helpSeen,
                     onHelpSeen = { id -> lifecycleScope.launch { settingsRepository.markHelpSeen(id) } },
                 ) }
