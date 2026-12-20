@@ -18,6 +18,7 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import app.puzzles.board.solvedWave
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.geometry.Offset
@@ -146,7 +147,7 @@ fun MergeGameScreen(
         },
     ) {
         Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.BottomCenter) {
-            MergeBoardView(state, moves, motion = motion, slide = { slide.value }, pop = { pop.value }, boardFocus = Modifier.focusRequester(focus).focusable())
+            MergeBoardView(state, moves, modifier = Modifier.solvedWave(MergeEngine.isSolved(state)), motion = motion, slide = { slide.value }, pop = { pop.value }, boardFocus = Modifier.focusRequester(focus).focusable())
         }
     }
 }
