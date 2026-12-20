@@ -1,6 +1,7 @@
 package app.puzzles.nav
 
 import app.puzzles.data.Thumbnail
+import app.puzzles.games.binary.BinaryState
 import app.puzzles.games.merge.MergeState
 import app.puzzles.games.mines.MinesState
 import app.puzzles.games.sudoku.SudokuState
@@ -44,3 +45,9 @@ internal fun minesThumbnail(state: MinesState): Thumbnail {
 /** A tile's rank is its power of two, capped at 9. */
 internal fun mergeThumbnail(state: MergeState) =
     Thumbnail(state.size, state.cells.joinToString("") { if (it == 0) "." else it.coerceAtMost(TOP_RANK).toString() })
+
+/** Givens are marks, entries are lighter marks. */
+internal fun binaryThumbnail(state: BinaryState) = Thumbnail(
+    state.size,
+    state.values.indices.joinToString("") { if (state.givens[it] != 0) "o" else if (state.values[it] != 0) "x" else "." },
+)

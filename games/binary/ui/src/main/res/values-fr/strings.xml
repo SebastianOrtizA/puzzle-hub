@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="binary_name">Binaire</string>
+    <string name="binary_easy">Facile 6×6</string>
+    <string name="binary_medium">Moyen 8×8</string>
+    <string name="binary_hard">Difficile 10×10</string>
+    <string name="binary_solved_message">Résolu !</string>
+    <string name="binary_a11y_summary">Grille binaire, %1$d sur %2$d, %3$d remplies, %4$d en conflit</string>
+    <string name="binary_a11y_solved">Grille binaire %1$d sur %2$d, résolue</string>
+    <string name="binary_a11y_cell_given">Ligne %1$d, colonne %2$d, %3$d, donnée</string>
+    <string name="binary_a11y_cell_filled">Ligne %1$d, colonne %2$d, %3$d</string>
+    <string name="binary_a11y_cell_conflict">Ligne %1$d, colonne %2$d, %3$d, en conflit</string>
+    <string name="binary_a11y_cell_empty">Ligne %1$d, colonne %2$d, vide</string>
+    <string name="binary_a11y_hinted">Signalée par l’indice</string>
+    <string name="binary_a11y_hint_target">Indice : voici la case visée</string>
+    <string name="binary_hint_wrong">Cette entrée est fausse.</string>
+    <string name="binary_hint_pair">Deux voisins identiques : la case à côté doit prendre l’autre chiffre.</string>
+    <string name="binary_hint_sandwich">Deux chiffres identiques séparés par un vide : le vide doit prendre l’autre chiffre.</string>
+    <string name="binary_hint_count">Cette ligne a déjà la moitié d’un chiffre : les cases vides prennent l’autre.</string>
+    <string name="binary_hint_unique">Les lignes (ou colonnes) ne peuvent pas se répéter : ce chiffre copierait une autre ligne.</string>
+    <string name="binary_hint_deduce">Aucune règle simple ne s’applique. Essayez chaque chiffre ici et voyez lequel enfreint une règle.</string>
+    <string name="binary_help_1">Remplissez chaque case avec 0 ou 1.</string>
+    <string name="binary_help_2">Pas plus de deux chiffres identiques côte à côte, dans aucune ligne ni colonne.</string>
+    <string name="binary_help_3">Chaque ligne et chaque colonne contient autant de 0 que de 1.</string>
+    <string name="binary_help_4">Deux lignes ne peuvent pas être identiques, ni deux colonnes.</string>
+    <string name="binary_help_5">Touchez une case pour passer de vide à 0 puis 1. L’indice montre d’abord où regarder, puis joue le coup.</string>
+</resources>

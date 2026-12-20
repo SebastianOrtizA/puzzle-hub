@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="binary_name">Binario</string>
+    <string name="binary_easy">Facile 6×6</string>
+    <string name="binary_medium">Medio 8×8</string>
+    <string name="binary_hard">Difficile 10×10</string>
+    <string name="binary_solved_message">Risolto!</string>
+    <string name="binary_a11y_summary">Griglia binaria, %1$d per %2$d, %3$d riempite, %4$d in conflitto</string>
+    <string name="binary_a11y_solved">Griglia binaria %1$d per %2$d, risolta</string>
+    <string name="binary_a11y_cell_given">Riga %1$d, colonna %2$d, %3$d, data</string>
+    <string name="binary_a11y_cell_filled">Riga %1$d, colonna %2$d, %3$d</string>
+    <string name="binary_a11y_cell_conflict">Riga %1$d, colonna %2$d, %3$d, in conflitto</string>
+    <string name="binary_a11y_cell_empty">Riga %1$d, colonna %2$d, vuota</string>
+    <string name="binary_a11y_hinted">Evidenziata dal suggerimento</string>
+    <string name="binary_a11y_hint_target">Suggerimento: questa è la cella obiettivo</string>
+    <string name="binary_hint_wrong">Questo valore è sbagliato.</string>
+    <string name="binary_hint_pair">Due vicini uguali: la cella accanto deve essere l’altra cifra.</string>
+    <string name="binary_hint_sandwich">Due cifre uguali con un vuoto in mezzo: il vuoto deve essere l’altra cifra.</string>
+    <string name="binary_hint_count">Questa linea ha già metà di una cifra: le celle vuote prendono l’altra.</string>
+    <string name="binary_hint_unique">Le righe (o colonne) non possono ripetersi: questa cifra copierebbe un’altra linea.</string>
+    <string name="binary_hint_deduce">Nessuna regola semplice si applica. Prova ogni cifra qui e guarda quale infrange una regola.</string>
+    <string name="binary_help_1">Riempi ogni cella con 0 o 1.</string>
+    <string name="binary_help_2">Non più di due cifre uguali affiancate, in nessuna riga o colonna.</string>
+    <string name="binary_help_3">Ogni riga e colonna ha lo stesso numero di 0 e di 1.</string>
+    <string name="binary_help_4">Non possono esserci due righe uguali né due colonne uguali.</string>
+    <string name="binary_help_5">Tocca una cella per passare da vuota a 0 e a 1. Il suggerimento mostra prima dove guardare, poi fa la mossa.</string>
+</resources>

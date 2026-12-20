@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="binary_name">Binary</string>
+    <string name="binary_easy">Easy 6×6</string>
+    <string name="binary_medium">Medium 8×8</string>
+    <string name="binary_hard">Hard 10×10</string>
+    <string name="binary_solved_message">Solved!</string>
+    <string name="binary_a11y_summary">Binary board, %1$d by %2$d, %3$d filled, %4$d conflicting</string>
+    <string name="binary_a11y_solved">Binary board %1$d by %2$d, solved</string>
+    <string name="binary_a11y_cell_given">Row %1$d, column %2$d, %3$d, given</string>
+    <string name="binary_a11y_cell_filled">Row %1$d, column %2$d, %3$d</string>
+    <string name="binary_a11y_cell_conflict">Row %1$d, column %2$d, %3$d, conflict</string>
+    <string name="binary_a11y_cell_empty">Row %1$d, column %2$d, empty</string>
+    <string name="binary_a11y_hinted">Highlighted by the hint</string>
+    <string name="binary_a11y_hint_target">Hint: this is the target cell</string>
+    <string name="binary_hint_wrong">This entry is wrong.</string>
+    <string name="binary_hint_pair">Two equal neighbours: the cell next to them must be the other digit.</string>
+    <string name="binary_hint_sandwich">Two equal digits with a gap between: the gap must be the other digit.</string>
+    <string name="binary_hint_count">This line already has half of one digit: the empty cells take the other.</string>
+    <string name="binary_hint_unique">Rows (or columns) may not repeat: this digit would copy another line.</string>
+    <string name="binary_hint_deduce">No simple rule applies. Try each digit here and see which one breaks a rule.</string>
+    <string name="binary_help_1">Fill every cell with 0 or 1.</string>
+    <string name="binary_help_2">No more than two equal digits side by side, in any row or column.</string>
+    <string name="binary_help_3">Every row and column has the same number of 0s and 1s.</string>
+    <string name="binary_help_4">No two rows are the same, and no two columns are the same.</string>
+    <string name="binary_help_5">Tap a cell to step through empty, 0 and 1. Hint shows where to look first, then plays the move.</string>
+</resources>

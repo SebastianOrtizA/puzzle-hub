@@ -41,6 +41,7 @@ import app.puzzles.feature.hub.R as HubR
 import app.puzzles.feature.settings.AboutRoute
 import app.puzzles.feature.stats.StatsRoute
 import app.puzzles.feature.settings.SettingsRoute
+import app.puzzles.games.binary.ui.BinaryGameScreen
 import app.puzzles.games.merge.ui.MergeGameScreen
 import app.puzzles.games.mines.ui.MinesGameScreen
 import app.puzzles.games.sudoku.ui.SudokuGameScreen
@@ -123,6 +124,7 @@ fun AppNavigation(launch: app.puzzles.LaunchRequest?, onLaunchHandled: () -> Uni
                     "sudoku" -> SudokuRoute(feedback, frame)
                     "mines" -> MinesRoute(feedback, warnFlags, bigCells, lefty, frame)
                     "merge" -> MergeRoute(feedback, frame)
+                    "binary" -> BinaryRoute(feedback, frame)
                     else -> SwitchesRoute(feedback, frame)
                 }
             }
@@ -148,6 +150,19 @@ private class FrameOptions(
 private fun SwitchesRoute(feedback: (List<GameEvent>) -> Unit, frame: FrameOptions, viewModel: SwitchesViewModel = hiltViewModel()) {
     GameFrame(viewModel, frame) { history, chrome ->
         SwitchesGameScreen(
+            history = history,
+            onHistoryChange = viewModel::onHistoryChange,
+            onNewGame = viewModel::onNewGame,
+            chrome = chrome,
+            onEvents = feedback,
+        )
+    }
+}
+
+@Composable
+private fun BinaryRoute(feedback: (List<GameEvent>) -> Unit, frame: FrameOptions, viewModel: BinaryViewModel = hiltViewModel()) {
+    GameFrame(viewModel, frame) { history, chrome ->
+        BinaryGameScreen(
             history = history,
             onHistoryChange = viewModel::onHistoryChange,
             onNewGame = viewModel::onNewGame,
@@ -324,6 +339,7 @@ private fun gameAccent(gameId: String): androidx.compose.ui.graphics.Color {
         "sudoku" -> c.gameSudoku
         "mines" -> c.gameMines
         "merge" -> c.gameMerge
+        "binary" -> c.gameBinary
         else -> c.gameSwitches
     }
 }

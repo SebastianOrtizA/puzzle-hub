@@ -64,6 +64,8 @@ dependencies {
     implementation(project(":feature:stats"))
     implementation(project(":games:switches:engine"))
     implementation(project(":games:switches:ui"))
+    implementation(project(":games:binary:engine"))
+    implementation(project(":games:binary:ui"))
     implementation(project(":games:sudoku:engine"))
     implementation(project(":games:sudoku:ui"))
     implementation(project(":games:mines:engine"))

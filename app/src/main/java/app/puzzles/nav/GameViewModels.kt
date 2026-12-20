@@ -6,6 +6,11 @@ import app.puzzles.data.SaveStore
 import app.puzzles.data.SaveWriter
 import app.puzzles.data.SessionStore
 import app.puzzles.data.stats.StatsRepository
+import app.puzzles.games.binary.BinaryAction
+import app.puzzles.games.binary.BinaryConfig
+import app.puzzles.games.binary.BinaryEngine
+import app.puzzles.games.binary.BinaryState
+import app.puzzles.games.binary.Difficulty as BinaryDifficulty
 import app.puzzles.games.merge.MergeAction
 import app.puzzles.games.merge.MergeConfig
 import app.puzzles.games.merge.MergeEngine
@@ -33,6 +38,7 @@ object GameTags {
     const val SUDOKU = "SUD"
     const val MINES = "MIN"
     const val MERGE = "MRG"
+    const val BINARY = "BIN"
 
     /** The game id a tag names, or null. */
     fun gameOf(tag: String): String? = when (tag) {
@@ -40,6 +46,7 @@ object GameTags {
         SUDOKU -> "sudoku"
         MINES -> "mines"
         MERGE -> "merge"
+        BINARY -> "binary"
         else -> null
     }
 }
@@ -123,6 +130,30 @@ class SudokuViewModel @Inject constructor(
     stats: StatsRepository,
 ) : GameViewModel<SudokuState, SudokuAction, SudokuConfig>(sudokuSpec, store, writer, hubStore, sessions, stats) {
     fun onNewGame(difficulty: Difficulty) = onNewGame(difficulty.id)
+}
+
+private val BinaryDifficulty.id get() = name.lowercase()
+
+private val binarySpec = GameSpec(
+    engine = BinaryEngine,
+    difficultyOf = { state: BinaryState -> state.difficulty.id },
+    configFor = { id -> BinaryConfig(BinaryDifficulty.entries.first { it.id == id }) },
+    defaultDifficulty = BinaryDifficulty.EASY.id,
+    dailyDifficulty = BinaryDifficulty.MEDIUM.id,
+    codeTag = GameTags.BINARY,
+    difficulties = BinaryDifficulty.entries.map { it.id },
+    thumbnail = ::binaryThumbnail,
+)
+
+@HiltViewModel
+class BinaryViewModel @Inject constructor(
+    store: SaveStore,
+    writer: SaveWriter,
+    hubStore: HubStore,
+    sessions: SessionStore,
+    stats: StatsRepository,
+) : GameViewModel<BinaryState, BinaryAction, BinaryConfig>(binarySpec, store, writer, hubStore, sessions, stats) {
+    fun onNewGame(difficulty: BinaryDifficulty) = onNewGame(difficulty.id)
 }
 
 private val Int.mergeId get() = "${this}x$this"

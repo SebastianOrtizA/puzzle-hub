@@ -2,6 +2,9 @@ package app.puzzles.di
 
 import app.puzzles.data.Thumbnail
 import app.puzzles.feature.hub.HubGame
+import app.puzzles.games.binary.Difficulty as BinaryDifficulty
+import app.puzzles.games.binary.ui.R as BinaryR
+import app.puzzles.games.binary.ui.nameRes as binaryNameRes
 import app.puzzles.games.merge.ui.R as MergeR
 import app.puzzles.games.mines.Difficulty as MinesDifficulty
 import app.puzzles.games.mines.ui.nameRes
@@ -60,5 +63,15 @@ object GamesModule {
         sortOrder = 40,
         thumbnail = Thumbnail(width = 5, cells = "..#.." + ".###." + "##.##" + ".###." + "..#.."),
         accent = { it.gameSwitches },
+    )
+
+    @Provides @IntoSet
+    fun binary() = HubGame(
+        id = "binary",
+        nameRes = BinaryR.string.binary_name,
+        sortOrder = 50,
+        thumbnail = Thumbnail(width = 6, cells = "o.x..." + ".o..xo" + "x.o..." + "..xo.x" + "o....o" + ".xo..."),
+        accent = { it.gameBinary },
+        difficultyNames = BinaryDifficulty.entries.associate { it.name.lowercase() to it.binaryNameRes },
     )
 }
