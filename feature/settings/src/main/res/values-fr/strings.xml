@@ -18,6 +18,7 @@
     <string name="settings_theme_light">Clair</string>
     <string name="settings_theme_dark">Sombre</string>
     <string name="settings_haptics">Vibration</string>
+    <string name="settings_sounds">Sons</string>
     <string name="settings_flag_warnings">Démineur : signaler les chiffres avec trop de drapeaux</string>
     <string name="settings_large_cells">Démineur : grandes cases (zoom avant, faites glisser pour vous déplacer)</string>
     <string name="settings_left_handed">Gaucher : Drapeau à gauche dans Démineur</string>

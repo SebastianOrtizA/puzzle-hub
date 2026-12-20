@@ -56,6 +56,7 @@ class MainActivity : ComponentActivity() {
                     launch = launch,
                     onLaunchHandled = { launch = null },
                     haptics = current.haptics,
+                    sounds = current.sounds,
                     flagWarnings = current.flagWarnings,
                     largeCells = current.largeCells,
                     showTimer = current.showTimer,

@@ -65,6 +65,7 @@ fun SettingsRoute(onBack: () -> Unit, onAbout: () -> Unit, modifier: Modifier = 
             viewModel::setTheme,
             viewModel::setHighContrast,
             viewModel::setHaptics,
+            viewModel::setSounds,
             viewModel::setFlagWarnings,
             viewModel::setLargeCells,
             viewModel::setShowTimer,
@@ -87,6 +88,7 @@ fun SettingsScreen(
     onThemeChange: (ThemeMode) -> Unit,
     onHighContrastChange: (Boolean) -> Unit,
     onHapticsChange: (Boolean) -> Unit,
+    onSoundsChange: (Boolean) -> Unit,
     onFlagWarningsChange: (Boolean) -> Unit,
     onLargeCellsChange: (Boolean) -> Unit,
     onShowTimerChange: (Boolean) -> Unit,
@@ -135,6 +137,7 @@ fun SettingsScreen(
                 SwitchRow(R.string.settings_zen, settings.zen, onZenChange)
                 Text(stringResource(R.string.settings_zen_hint), style = MaterialTheme.typography.bodyMedium)
                 SwitchRow(R.string.settings_haptics, settings.haptics, onHapticsChange)
+                SwitchRow(R.string.settings_sounds, settings.sounds, onSoundsChange)
                 GroupHeading(R.string.settings_group_accessibility)
                 SwitchRow(R.string.settings_flag_warnings, settings.flagWarnings, onFlagWarningsChange)
                 SwitchRow(R.string.settings_large_cells, settings.largeCells, onLargeCellsChange)

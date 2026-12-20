@@ -31,7 +31,7 @@ private fun Haptic.constant(sdk: Int): Int = when (this) {
     Haptic.TICK -> HapticFeedbackConstants.VIRTUAL_KEY
 }
 
-fun View.performHaptic(events: List<GameEvent>) {
-    val haptic = hapticFor(events) ?: return
+fun View.performHaptic(haptic: Haptic) {
     performHapticFeedback(haptic.constant(Build.VERSION.SDK_INT))
 }
+

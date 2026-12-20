@@ -22,7 +22,6 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalView
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -69,7 +68,7 @@ data object AboutKey : NavKey
 data class StatsKey(val gameId: String? = null) : NavKey
 
 @Composable
-fun AppNavigation(launch: app.puzzles.LaunchRequest?, onLaunchHandled: () -> Unit, haptics: Boolean, flagWarnings: Boolean, largeCells: Boolean, showTimer: Boolean, zen: Boolean, leftHanded: Boolean, helpSeen: Set<String>, onHelpSeen: (String) -> Unit) {
+fun AppNavigation(launch: app.puzzles.LaunchRequest?, onLaunchHandled: () -> Unit, haptics: Boolean, sounds: Boolean, flagWarnings: Boolean, largeCells: Boolean, showTimer: Boolean, zen: Boolean, leftHanded: Boolean, helpSeen: Set<String>, onHelpSeen: (String) -> Unit) {
     // Nav entries are remembered, so they must read the setting through state to see a change.
     val warnFlags by rememberUpdatedState(flagWarnings)
     val bigCells by rememberUpdatedState(largeCells)
@@ -78,6 +77,7 @@ fun AppNavigation(launch: app.puzzles.LaunchRequest?, onLaunchHandled: () -> Uni
     val zenMode by rememberUpdatedState(zen)
     val seen by rememberUpdatedState(helpSeen)
     val markSeen by rememberUpdatedState(onHelpSeen)
+    val feedback = rememberFeedback(haptics, sounds)
     val backStack = rememberNavBackStack(HubKey)
     // A launcher shortcut opens its game straight over the Hub.
     LaunchedEffect(launch) {
@@ -120,10 +120,10 @@ fun AppNavigation(launch: app.puzzles.LaunchRequest?, onLaunchHandled: () -> Uni
                     openCode = key.code,
                 )
                 when (key.gameId) {
-                    "sudoku" -> SudokuRoute(haptics, frame)
-                    "mines" -> MinesRoute(haptics, warnFlags, bigCells, lefty, frame)
-                    "merge" -> MergeRoute(haptics, frame)
-                    else -> SwitchesRoute(haptics, frame)
+                    "sudoku" -> SudokuRoute(feedback, frame)
+                    "mines" -> MinesRoute(feedback, warnFlags, bigCells, lefty, frame)
+                    "merge" -> MergeRoute(feedback, frame)
+                    else -> SwitchesRoute(feedback, frame)
                 }
             }
         },
@@ -145,37 +145,34 @@ private class FrameOptions(
 )
 
 @Composable
-private fun SwitchesRoute(haptics: Boolean, frame: FrameOptions, viewModel: SwitchesViewModel = hiltViewModel()) {
-    val view = LocalView.current
+private fun SwitchesRoute(feedback: (List<GameEvent>) -> Unit, frame: FrameOptions, viewModel: SwitchesViewModel = hiltViewModel()) {
     GameFrame(viewModel, frame) { history, chrome ->
         SwitchesGameScreen(
             history = history,
             onHistoryChange = viewModel::onHistoryChange,
             onNewGame = viewModel::onNewGame,
             chrome = chrome,
-            onEvents = { if (haptics) view.performHaptic(it) },
+            onEvents = feedback,
         )
     }
 }
 
 @Composable
-private fun SudokuRoute(haptics: Boolean, frame: FrameOptions, viewModel: SudokuViewModel = hiltViewModel()) {
-    val view = LocalView.current
+private fun SudokuRoute(feedback: (List<GameEvent>) -> Unit, frame: FrameOptions, viewModel: SudokuViewModel = hiltViewModel()) {
     GameFrame(viewModel, frame) { history, chrome ->
         SudokuGameScreen(
             history = history,
             onHistoryChange = viewModel::onHistoryChange,
             onNewGame = viewModel::onNewGame,
             chrome = chrome,
-            onEvents = { if (haptics) view.performHaptic(it) },
+            onEvents = feedback,
         )
     }
 }
 
 @Composable
-private fun MinesRoute(haptics: Boolean, warnFlags: Boolean, largeCells: Boolean, leftHanded: Boolean, frame: FrameOptions, viewModel: MinesViewModel = hiltViewModel()) {
-    val view = LocalView.current
-    val onEvents = { events: List<GameEvent> -> if (haptics) view.performHaptic(events) }
+private fun MinesRoute(feedback: (List<GameEvent>) -> Unit, warnFlags: Boolean, largeCells: Boolean, leftHanded: Boolean, frame: FrameOptions, viewModel: MinesViewModel = hiltViewModel()) {
+    val onEvents = feedback
     GameFrame(viewModel, frame) { history, chrome ->
         MinesGameScreen(
             history = history,
@@ -192,8 +189,7 @@ private fun MinesRoute(haptics: Boolean, warnFlags: Boolean, largeCells: Boolean
 }
 
 @Composable
-private fun MergeRoute(haptics: Boolean, frame: FrameOptions, viewModel: MergeViewModel = hiltViewModel()) {
-    val view = LocalView.current
+private fun MergeRoute(feedback: (List<GameEvent>) -> Unit, frame: FrameOptions, viewModel: MergeViewModel = hiltViewModel()) {
     // Merge is ranked by score, so it shows no timer.
     GameFrame(viewModel, frame, timed = false) { history, chrome ->
         MergeGameScreen(
@@ -201,7 +197,7 @@ private fun MergeRoute(haptics: Boolean, frame: FrameOptions, viewModel: MergeVi
             onHistoryChange = viewModel::onHistoryChange,
             onNewGame = viewModel::onNewSize,
             chrome = chrome,
-            onEvents = { if (haptics) view.performHaptic(it) },
+            onEvents = feedback,
         )
     }
 }

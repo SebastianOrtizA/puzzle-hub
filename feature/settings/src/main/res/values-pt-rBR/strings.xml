@@ -18,6 +18,7 @@
     <string name="settings_theme_light">Claro</string>
     <string name="settings_theme_dark">Escuro</string>
     <string name="settings_haptics">Vibração</string>
+    <string name="settings_sounds">Sons</string>
     <string name="settings_flag_warnings">Minas: destacar números com bandeiras demais</string>
     <string name="settings_large_cells">Minas: células grandes (com zoom, arraste para se mover)</string>
     <string name="settings_left_handed">Canhoto: Bandeira à esquerda em Minas</string>

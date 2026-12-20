@@ -96,6 +96,10 @@ class SettingsViewModel @Inject constructor(
         viewModelScope.launch { repository.setFlagWarnings(enabled) }
     }
 
+    fun setSounds(enabled: Boolean) {
+        viewModelScope.launch { repository.setSounds(enabled) }
+    }
+
     fun setHaptics(enabled: Boolean) {
         viewModelScope.launch { repository.setHaptics(enabled) }
     }

@@ -18,6 +18,7 @@
     <string name="settings_theme_light">Chiaro</string>
     <string name="settings_theme_dark">Scuro</string>
     <string name="settings_haptics">Vibrazione</string>
+    <string name="settings_sounds">Suoni</string>
     <string name="settings_flag_warnings">Mine: evidenzia i numeri con troppe bandiere</string>
     <string name="settings_large_cells">Mine: caselle grandi (ingrandite, trascina per spostarti)</string>
     <string name="settings_left_handed">Mancini: Bandiera a sinistra in Mine</string>

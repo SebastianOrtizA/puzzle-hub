@@ -18,6 +18,7 @@
     <string name="settings_theme_light">Light</string>
     <string name="settings_theme_dark">Dark</string>
     <string name="settings_haptics">Vibration</string>
+    <string name="settings_sounds">Sounds</string>
     <string name="settings_flag_warnings">Mines: highlight numbers with too many flags</string>
     <string name="settings_large_cells">Mines: large cells (zoomed in, pan to move)</string>
     <string name="settings_left_handed">Left-handed: Mines Flag on the left</string>
