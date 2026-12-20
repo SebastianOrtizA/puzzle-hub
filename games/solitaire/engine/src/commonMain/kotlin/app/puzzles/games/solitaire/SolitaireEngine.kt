@@ -61,8 +61,47 @@ object SolitaireEngine : GameEngine<SolitaireState, SolitaireAction, SolitaireCo
         } else {
             A11yText("solitaire_a11y_summary", listOf(onFoundation, state.stock.size, state.waste.size))
         }
-        return A11yModel(summary)
+        return A11yModel(summary, focus?.let { describeSpot(state, it) })
     }
 
     override fun migrate(from: Int, json: JsonElement): JsonElement = error("no migrations from $from")
 }
+
+/**
+ * Focus is a [CellRef] of `row` = [Spot] and `col` = the card's index in a tableau pile (bottom is 0).
+ * Card args are rank 1..13 then suit 0..3.
+ */
+private fun describeSpot(state: SolitaireState, focus: CellRef): A11yText? {
+    val spot = focus.row
+    return when {
+        spot == Spot.STOCK -> describeStock(state)
+        spot == Spot.WASTE -> state.waste.lastOrNull()?.let { cardText("solitaire_a11y_waste", it) }
+            ?: A11yText("solitaire_a11y_waste_empty")
+        Spot.isFoundation(spot) -> describeFoundation(state, Spot.suitOf(spot))
+        Spot.isTableau(spot) -> describePile(state, Spot.pileOf(spot), focus.col)
+        else -> null
+    }
+}
+
+private fun describeStock(state: SolitaireState) = when {
+    state.stock.isNotEmpty() -> A11yText("solitaire_a11y_stock", listOf(state.stock.size))
+    state.waste.isNotEmpty() -> A11yText("solitaire_a11y_stock_recycle", listOf(state.waste.size))
+    else -> A11yText("solitaire_a11y_stock_empty")
+}
+
+private fun describeFoundation(state: SolitaireState, suit: Int): A11yText {
+    val n = state.foundation[suit]
+    return if (n == 0) A11yText("solitaire_a11y_foundation_empty", listOf(suit)) else A11yText("solitaire_a11y_foundation", listOf(n, suit))
+}
+
+private fun describePile(state: SolitaireState, pile: Int, index: Int): A11yText {
+    val cards = state.tableau[pile]
+    val card = cards.getOrNull(index)
+    if (card == null) return A11yText("solitaire_a11y_pile_empty", listOf(pile + 1))
+    if (index < state.down[pile]) return A11yText("solitaire_a11y_card_down", listOf(pile + 1))
+    val below = cards.size - index - 1
+    val args = listOf(Card.rank(card) + 1, Card.suit(card), pile + 1, below)
+    return A11yText(if (below == 0) "solitaire_a11y_card" else "solitaire_a11y_card_run", args)
+}
+
+private fun cardText(key: String, card: Int) = A11yText(key, listOf(Card.rank(card) + 1, Card.suit(card)))

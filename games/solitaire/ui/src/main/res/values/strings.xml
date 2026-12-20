@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="solitaire_name">Solitaire</string>
+    <string name="solitaire_draw_one">Draw 1</string>
+    <string name="solitaire_draw_three">Draw 3</string>
+    <string name="solitaire_solved_message">Solved!</string>
+    <string name="solitaire_status_foundations">Foundations</string>
+    <string name="solitaire_auto_finish">Auto-finish</string>
+    <string name="solitaire_hint_foundation">This card can go up to its foundation.</string>
+    <string name="solitaire_hint_move">Move these cards to the highlighted place.</string>
+    <string name="solitaire_hint_draw">Turn over the next card from the stock.</string>
+    <string name="solitaire_hint_none">No winning move found from here. Try undoing a few moves.</string>
+    <string name="solitaire_card_name">%1$s of %2$s</string>
+    <string name="solitaire_a11y_summary">Solitaire. %1$d cards on the foundations, %2$d in the stock, %3$d in the waste</string>
+    <string name="solitaire_a11y_solved">Solitaire, solved</string>
+    <string name="solitaire_a11y_stock">Stock, %1$d cards. Tap to turn over the next card</string>
+    <string name="solitaire_a11y_stock_recycle">Stock is empty. Tap to turn the %1$d waste cards back over</string>
+    <string name="solitaire_a11y_stock_empty">Stock is empty</string>
+    <string name="solitaire_a11y_waste">Waste, %1$s</string>
+    <string name="solitaire_a11y_waste_empty">Waste is empty</string>
+    <string name="solitaire_a11y_foundation">Foundation of %1$s, up to %2$s</string>
+    <string name="solitaire_a11y_foundation_empty">Foundation of %1$s, empty</string>
+    <string name="solitaire_a11y_pile_empty">Pile %1$d, empty</string>
+    <string name="solitaire_a11y_card_down">Pile %1$d, face-down card</string>
+    <string name="solitaire_a11y_card">Pile %1$d, %2$s</string>
+    <string name="solitaire_a11y_card_run">Pile %1$d, %2$s, with %3$d more cards on top</string>
+    <string-array name="solitaire_ranks">
+        <item>A</item><item>2</item><item>3</item><item>4</item><item>5</item><item>6</item><item>7</item>
+        <item>8</item><item>9</item><item>10</item><item>J</item><item>Q</item><item>K</item>
+    </string-array>
+    <string-array name="solitaire_rank_names">
+        <item>ace</item><item>two</item><item>three</item><item>four</item><item>five</item><item>six</item><item>seven</item>
+        <item>eight</item><item>nine</item><item>ten</item><item>jack</item><item>queen</item><item>king</item>
+    </string-array>
+    <string-array name="solitaire_suits">
+        <item>spades</item><item>hearts</item><item>clubs</item><item>diamonds</item>
+    </string-array>
+    <string name="solitaire_help_1">Build four piles from ace up to king, one for each suit. These are the foundations, top right.</string>
+    <string name="solitaire_help_2">In the seven piles below, build down in alternating colours: a red 6 goes on a black 7. Only a king can go on an empty pile.</string>
+    <string name="solitaire_help_3">Move a card or a run of cards by tapping it, then tapping where it goes. Tap a picked-up card again to send it up to its foundation.</string>
+    <string name="solitaire_help_4">Tap the stock, top left, to turn over cards. When it runs out, tap it again to go through the waste once more.</string>
+    <string name="solitaire_help_5">Every deal can be won. Hint shows a move that leads to a win, then plays it.</string>
+    <string name="solitaire_tip_1">Uncover the face-down cards first: a pile with many hidden cards holds the most surprises.</string>
+    <string name="solitaire_tip_2">Move aces and twos up as soon as you can. Higher cards are better left on the piles while they still help.</string>
+    <string name="solitaire_tip_3">Keep an empty pile for a king; do not empty one if you have no king to put there.</string>
+    <string name="solitaire_tip_4">Before you turn over the stock, look for every move on the board.</string>
+    <string name="solitaire_tip_5">Stuck? Undo a few moves: the deal can always be won.</string>
+</resources>

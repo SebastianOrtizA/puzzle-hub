@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="solitaire_name">Solitario</string>
+    <string name="solitaire_draw_one">Pesca 1</string>
+    <string name="solitaire_draw_three">Pesca 3</string>
+    <string name="solitaire_solved_message">Risolto!</string>
+    <string name="solitaire_status_foundations">Fondazioni</string>
+    <string name="solitaire_auto_finish">Completa</string>
+    <string name="solitaire_hint_foundation">Questa carta può salire sulla sua fondazione.</string>
+    <string name="solitaire_hint_move">Sposta queste carte nel punto evidenziato.</string>
+    <string name="solitaire_hint_draw">Gira la carta successiva del mazzo.</string>
+    <string name="solitaire_hint_none">Nessuna mossa vincente trovata da qui. Prova ad annullare qualche mossa.</string>
+    <string name="solitaire_card_name">%1$s di %2$s</string>
+    <string name="solitaire_a11y_summary">Solitario. %1$d carte sulle fondazioni, %2$d nel mazzo, %3$d negli scarti</string>
+    <string name="solitaire_a11y_solved">Solitario, risolto</string>
+    <string name="solitaire_a11y_stock">Mazzo, %1$d carte. Tocca per girare la carta successiva</string>
+    <string name="solitaire_a11y_stock_recycle">Il mazzo è vuoto. Tocca per rigirare le %1$d carte degli scarti</string>
+    <string name="solitaire_a11y_stock_empty">Il mazzo è vuoto</string>
+    <string name="solitaire_a11y_waste">Scarti, %1$s</string>
+    <string name="solitaire_a11y_waste_empty">Gli scarti sono vuoti</string>
+    <string name="solitaire_a11y_foundation">Fondazione di %1$s, fino a %2$s</string>
+    <string name="solitaire_a11y_foundation_empty">Fondazione di %1$s, vuota</string>
+    <string name="solitaire_a11y_pile_empty">Colonna %1$d, vuota</string>
+    <string name="solitaire_a11y_card_down">Colonna %1$d, carta coperta</string>
+    <string name="solitaire_a11y_card">Colonna %1$d, %2$s</string>
+    <string name="solitaire_a11y_card_run">Colonna %1$d, %2$s, con altre %3$d carte sopra</string>
+    <string-array name="solitaire_ranks">
+        <item>A</item><item>2</item><item>3</item><item>4</item><item>5</item><item>6</item><item>7</item>
+        <item>8</item><item>9</item><item>10</item><item>J</item><item>Q</item><item>K</item>
+    </string-array>
+    <string-array name="solitaire_rank_names">
+        <item>asso</item><item>due</item><item>tre</item><item>quattro</item><item>cinque</item><item>sei</item><item>sette</item>
+        <item>otto</item><item>nove</item><item>dieci</item><item>fante</item><item>regina</item><item>re</item>
+    </string-array>
+    <string-array name="solitaire_suits">
+        <item>picche</item><item>cuori</item><item>fiori</item><item>quadri</item>
+    </string-array>
+    <string name="solitaire_help_1">Costruisci quattro pile dall’asso al re, una per seme. Sono le fondazioni, in alto a destra.</string>
+    <string name="solitaire_help_2">Nelle sette colonne in basso, costruisci in ordine decrescente alternando i colori: un 6 rosso va su un 7 nero. Solo un re può andare su una colonna vuota.</string>
+    <string name="solitaire_help_3">Sposta una carta o una sequenza toccandola e poi toccando la destinazione. Tocca di nuovo la carta scelta per mandarla sulla sua fondazione.</string>
+    <string name="solitaire_help_4">Tocca il mazzo, in alto a sinistra, per girare le carte. Quando finisce, toccalo di nuovo per ripassare gli scarti.</string>
+    <string name="solitaire_help_5">Ogni mano si può vincere. Il suggerimento mostra una mossa che porta alla vittoria, poi la fa.</string>
+    <string name="solitaire_tip_1">Scopri prima le carte coperte: la colonna con più carte nascoste riserva più sorprese.</string>
+    <string name="solitaire_tip_2">Porta su assi e due appena puoi. Le carte alte conviene lasciarle sulle colonne finché servono.</string>
+    <string name="solitaire_tip_3">Tieni una colonna vuota per un re; non svuotarne una se non hai nessun re da metterci.</string>
+    <string name="solitaire_tip_4">Prima di girare il mazzo, cerca tutte le mosse possibili sul tavolo.</string>
+    <string name="solitaire_tip_5">Bloccato? Annulla qualche mossa: la mano si può sempre vincere.</string>
+</resources>

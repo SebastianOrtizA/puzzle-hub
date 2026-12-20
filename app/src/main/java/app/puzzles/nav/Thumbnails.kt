@@ -5,6 +5,7 @@ import app.puzzles.games.binary.BinaryState
 import app.puzzles.games.merge.MergeState
 import app.puzzles.games.mines.MinesState
 import app.puzzles.games.pixel.PixelState
+import app.puzzles.games.solitaire.SolitaireState
 import app.puzzles.games.sudoku.SudokuState
 import app.puzzles.games.switches.SwitchesState
 
@@ -56,3 +57,21 @@ internal fun binaryThumbnail(state: BinaryState) = Thumbnail(
 /** Filled cells are marks; crosses and undecided cells are blank. */
 internal fun pixelThumbnail(state: PixelState) =
     Thumbnail(state.size, state.values.joinToString("") { if (it == PixelState.FILLED) "o" else "." })
+
+/** One column per pile, top of the pile last: covered cards and open cards. */
+internal fun solitaireThumbnail(state: SolitaireState): Thumbnail {
+    val rows = state.tableau.maxOf { it.size }.coerceAtLeast(1)
+    val cells = StringBuilder()
+    for (row in 0 until rows) {
+        for (pile in state.tableau.indices) {
+            cells.append(
+                when {
+                    row >= state.tableau[pile].size -> '.'
+                    row < state.down[pile] -> 'c'
+                    else -> 'x'
+                },
+            )
+        }
+    }
+    return Thumbnail(state.tableau.size, cells.toString())
+}

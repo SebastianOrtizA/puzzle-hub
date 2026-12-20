@@ -16,6 +16,11 @@ import app.puzzles.games.pixel.PixelAction
 import app.puzzles.games.pixel.PixelConfig
 import app.puzzles.games.pixel.PixelEngine
 import app.puzzles.games.pixel.PixelState
+import app.puzzles.games.solitaire.Draw as SolitaireDraw
+import app.puzzles.games.solitaire.SolitaireAction
+import app.puzzles.games.solitaire.SolitaireConfig
+import app.puzzles.games.solitaire.SolitaireEngine
+import app.puzzles.games.solitaire.SolitaireState
 import app.puzzles.games.merge.MergeAction
 import app.puzzles.games.merge.MergeConfig
 import app.puzzles.games.merge.MergeEngine
@@ -45,6 +50,7 @@ object GameTags {
     const val MERGE = "MRG"
     const val BINARY = "BIN"
     const val PIXEL = "PXL"
+    const val SOLITAIRE = "SOL"
 
     /** The game id a tag names, or null. */
     fun gameOf(tag: String): String? = when (tag) {
@@ -54,6 +60,7 @@ object GameTags {
         MERGE -> "merge"
         BINARY -> "binary"
         PIXEL -> "pixel"
+        SOLITAIRE -> "solitaire"
         else -> null
     }
 }
@@ -212,4 +219,28 @@ class PixelViewModel @Inject constructor(
     stats: StatsRepository,
 ) : GameViewModel<PixelState, PixelAction, PixelConfig>(pixelSpec, store, writer, hubStore, sessions, stats) {
     fun onNewGame(difficulty: PixelDifficulty) = onNewGame(difficulty.id)
+}
+
+private val SolitaireDraw.id get() = name.lowercase()
+
+private val solitaireSpec = GameSpec(
+    engine = SolitaireEngine,
+    difficultyOf = { state: SolitaireState -> state.draw.id },
+    configFor = { id -> SolitaireConfig(SolitaireDraw.entries.first { it.id == id }) },
+    defaultDifficulty = SolitaireDraw.ONE.id,
+    dailyDifficulty = SolitaireDraw.ONE.id,
+    codeTag = GameTags.SOLITAIRE,
+    difficulties = SolitaireDraw.entries.map { it.id },
+    thumbnail = ::solitaireThumbnail,
+)
+
+@HiltViewModel
+class SolitaireViewModel @Inject constructor(
+    store: SaveStore,
+    writer: SaveWriter,
+    hubStore: HubStore,
+    sessions: SessionStore,
+    stats: StatsRepository,
+) : GameViewModel<SolitaireState, SolitaireAction, SolitaireConfig>(solitaireSpec, store, writer, hubStore, sessions, stats) {
+    fun onNewGame(draw: SolitaireDraw) = onNewGame(draw.id)
 }

@@ -30,6 +30,9 @@ object Card {
 /** Where cards can be taken from or put: the waste, a foundation (one per suit) or a tableau pile. */
 object Spot {
     const val WASTE = 0
+
+    /** Only for [app.puzzles.core.engine.game.CellRef] focus in `describe`: cards are never moved to or from the stock. */
+    const val STOCK = 12
     const val TABLEAU_PILES = 7
 
     fun foundation(suit: Int) = 1 + suit

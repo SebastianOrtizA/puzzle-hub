@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="solitaire_name">Paciência</string>
+    <string name="solitaire_draw_one">Comprar 1</string>
+    <string name="solitaire_draw_three">Comprar 3</string>
+    <string name="solitaire_solved_message">Resolvido!</string>
+    <string name="solitaire_status_foundations">Fundações</string>
+    <string name="solitaire_auto_finish">Concluir</string>
+    <string name="solitaire_hint_foundation">Esta carta pode subir para a sua fundação.</string>
+    <string name="solitaire_hint_move">Mova estas cartas para o lugar destacado.</string>
+    <string name="solitaire_hint_draw">Vire a próxima carta do monte.</string>
+    <string name="solitaire_hint_none">Nenhuma jogada vencedora encontrada daqui. Tente desfazer algumas jogadas.</string>
+    <string name="solitaire_card_name">%1$s de %2$s</string>
+    <string name="solitaire_a11y_summary">Paciência. %1$d cartas nas fundações, %2$d no monte, %3$d no descarte</string>
+    <string name="solitaire_a11y_solved">Paciência, resolvido</string>
+    <string name="solitaire_a11y_stock">Monte, %1$d cartas. Toque para virar a próxima carta</string>
+    <string name="solitaire_a11y_stock_recycle">O monte está vazio. Toque para virar de novo as %1$d cartas do descarte</string>
+    <string name="solitaire_a11y_stock_empty">O monte está vazio</string>
+    <string name="solitaire_a11y_waste">Descarte, %1$s</string>
+    <string name="solitaire_a11y_waste_empty">O descarte está vazio</string>
+    <string name="solitaire_a11y_foundation">Fundação de %1$s, até %2$s</string>
+    <string name="solitaire_a11y_foundation_empty">Fundação de %1$s, vazia</string>
+    <string name="solitaire_a11y_pile_empty">Coluna %1$d, vazia</string>
+    <string name="solitaire_a11y_card_down">Coluna %1$d, carta virada para baixo</string>
+    <string name="solitaire_a11y_card">Coluna %1$d, %2$s</string>
+    <string name="solitaire_a11y_card_run">Coluna %1$d, %2$s, com mais %3$d cartas por cima</string>
+    <string-array name="solitaire_ranks">
+        <item>A</item><item>2</item><item>3</item><item>4</item><item>5</item><item>6</item><item>7</item>
+        <item>8</item><item>9</item><item>10</item><item>J</item><item>Q</item><item>K</item>
+    </string-array>
+    <string-array name="solitaire_rank_names">
+        <item>ás</item><item>dois</item><item>três</item><item>quatro</item><item>cinco</item><item>seis</item><item>sete</item>
+        <item>oito</item><item>nove</item><item>dez</item><item>valete</item><item>dama</item><item>rei</item>
+    </string-array>
+    <string-array name="solitaire_suits">
+        <item>espadas</item><item>copas</item><item>paus</item><item>ouros</item>
+    </string-array>
+    <string name="solitaire_help_1">Monte quatro pilhas do ás ao rei, uma para cada naipe. São as fundações, no alto à direita.</string>
+    <string name="solitaire_help_2">Nas sete colunas de baixo, monte em ordem decrescente alternando as cores: um 6 vermelho vai sobre um 7 preto. Só um rei pode ir em uma coluna vazia.</string>
+    <string name="solitaire_help_3">Mova uma carta ou uma sequência tocando nela e depois no destino. Toque de novo na carta escolhida para enviá-la à fundação.</string>
+    <string name="solitaire_help_4">Toque no monte, no alto à esquerda, para virar cartas. Quando acabar, toque de novo para repassar o descarte.</string>
+    <string name="solitaire_help_5">Todo jogo pode ser vencido. A dica mostra uma jogada que leva à vitória e depois a faz.</string>
+    <string name="solitaire_tip_1">Descubra primeiro as cartas viradas para baixo: a coluna com mais cartas escondidas guarda mais surpresas.</string>
+    <string name="solitaire_tip_2">Suba ases e dois assim que puder. As cartas altas é melhor deixar nas colunas enquanto ajudarem.</string>
+    <string name="solitaire_tip_3">Guarde uma coluna vazia para um rei; não esvazie uma se não tiver nenhum rei para colocar.</string>
+    <string name="solitaire_tip_4">Antes de virar o monte, procure todas as jogadas possíveis na mesa.</string>
+    <string name="solitaire_tip_5">Travado? Desfaça algumas jogadas: o jogo sempre pode ser vencido.</string>
+</resources>

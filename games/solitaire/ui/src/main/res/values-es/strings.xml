@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="solitaire_name">Solitario</string>
+    <string name="solitaire_draw_one">Robar 1</string>
+    <string name="solitaire_draw_three">Robar 3</string>
+    <string name="solitaire_solved_message">¡Resuelto!</string>
+    <string name="solitaire_status_foundations">Bases</string>
+    <string name="solitaire_auto_finish">Terminar</string>
+    <string name="solitaire_hint_foundation">Esta carta puede subir a su base.</string>
+    <string name="solitaire_hint_move">Mueve estas cartas al lugar resaltado.</string>
+    <string name="solitaire_hint_draw">Voltea la siguiente carta del mazo.</string>
+    <string name="solitaire_hint_none">No se encontró una jugada ganadora desde aquí. Prueba a deshacer algunas jugadas.</string>
+    <string name="solitaire_card_name">%1$s de %2$s</string>
+    <string name="solitaire_a11y_summary">Solitario. %1$d cartas en las bases, %2$d en el mazo, %3$d en el descarte</string>
+    <string name="solitaire_a11y_solved">Solitario, resuelto</string>
+    <string name="solitaire_a11y_stock">Mazo, %1$d cartas. Toca para voltear la siguiente carta</string>
+    <string name="solitaire_a11y_stock_recycle">El mazo está vacío. Toca para volver a voltear las %1$d cartas del descarte</string>
+    <string name="solitaire_a11y_stock_empty">El mazo está vacío</string>
+    <string name="solitaire_a11y_waste">Descarte, %1$s</string>
+    <string name="solitaire_a11y_waste_empty">El descarte está vacío</string>
+    <string name="solitaire_a11y_foundation">Base de %1$s, hasta %2$s</string>
+    <string name="solitaire_a11y_foundation_empty">Base de %1$s, vacía</string>
+    <string name="solitaire_a11y_pile_empty">Columna %1$d, vacía</string>
+    <string name="solitaire_a11y_card_down">Columna %1$d, carta boca abajo</string>
+    <string name="solitaire_a11y_card">Columna %1$d, %2$s</string>
+    <string name="solitaire_a11y_card_run">Columna %1$d, %2$s, con %3$d cartas más encima</string>
+    <string-array name="solitaire_ranks">
+        <item>A</item><item>2</item><item>3</item><item>4</item><item>5</item><item>6</item><item>7</item>
+        <item>8</item><item>9</item><item>10</item><item>J</item><item>Q</item><item>K</item>
+    </string-array>
+    <string-array name="solitaire_rank_names">
+        <item>as</item><item>dos</item><item>tres</item><item>cuatro</item><item>cinco</item><item>seis</item><item>siete</item>
+        <item>ocho</item><item>nueve</item><item>diez</item><item>jota</item><item>reina</item><item>rey</item>
+    </string-array>
+    <string-array name="solitaire_suits">
+        <item>picas</item><item>corazones</item><item>tréboles</item><item>diamantes</item>
+    </string-array>
+    <string name="solitaire_help_1">Forma cuatro montones del as al rey, uno por palo. Son las bases, arriba a la derecha.</string>
+    <string name="solitaire_help_2">En las siete columnas de abajo, ordena de mayor a menor alternando colores: un 6 rojo va sobre un 7 negro. Solo un rey puede ir en una columna vacía.</string>
+    <string name="solitaire_help_3">Mueve una carta o una serie tocándola y luego tocando su destino. Toca otra vez la carta elegida para enviarla a su base.</string>
+    <string name="solitaire_help_4">Toca el mazo, arriba a la izquierda, para voltear cartas. Cuando se acabe, tócalo de nuevo para repasar el descarte.</string>
+    <string name="solitaire_help_5">Todas las partidas se pueden ganar. La pista muestra una jugada que lleva a la victoria y luego la hace.</string>
+    <string name="solitaire_tip_1">Descubre primero las cartas boca abajo: la columna con más cartas ocultas guarda más sorpresas.</string>
+    <string name="solitaire_tip_2">Sube los ases y los doses en cuanto puedas. Las cartas altas conviene dejarlas en las columnas mientras ayuden.</string>
+    <string name="solitaire_tip_3">Guarda una columna vacía para un rey; no vacíes una si no tienes ningún rey que poner.</string>
+    <string name="solitaire_tip_4">Antes de voltear el mazo, busca todas las jugadas posibles en el tablero.</string>
+    <string name="solitaire_tip_5">¿Atascado? Deshaz algunas jugadas: la partida siempre se puede ganar.</string>
+</resources>

@@ -75,6 +75,20 @@ object SolitaireRules {
         }
     }
 
+    /** A move of a top card (waste or tableau) onto its foundation, or null if there is none. */
+    fun toFoundation(state: SolitaireState): SolitaireAction.Move? {
+        val sources = listOf(Spot.WASTE) + List(Spot.TABLEAU_PILES) { Spot.tableau(it) }
+        for (from in sources) {
+            val card = take(state, from, 1)?.first() ?: continue
+            val to = Spot.foundation(Card.suit(card))
+            if (accepts(state, to, listOf(card))) return SolitaireAction.Move(from, to, 1)
+        }
+        return null
+    }
+
+    /** Every card is face up and the stock and waste are empty: the rest is only moving cards up. */
+    fun canAutoFinish(state: SolitaireState) = state.stock.isEmpty() && state.waste.isEmpty() && state.down.all { it == 0 } && !isWon(state)
+
     fun isWon(state: SolitaireState) = state.foundation.all { it == Card.RANKS }
 
     /** Every legal move that is not a draw, plus [SolitaireAction.DrawCards] last if it is legal. */

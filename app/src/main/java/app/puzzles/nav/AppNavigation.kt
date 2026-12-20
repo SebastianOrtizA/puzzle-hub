@@ -42,6 +42,7 @@ import app.puzzles.feature.settings.AboutRoute
 import app.puzzles.feature.stats.StatsRoute
 import app.puzzles.feature.settings.SettingsRoute
 import app.puzzles.games.binary.ui.BinaryGameScreen
+import app.puzzles.games.solitaire.ui.SolitaireGameScreen
 import app.puzzles.games.pixel.ui.PixelGameScreen
 import app.puzzles.games.merge.ui.MergeGameScreen
 import app.puzzles.games.mines.ui.MinesGameScreen
@@ -129,6 +130,7 @@ fun AppNavigation(launch: app.puzzles.LaunchRequest?, onLaunchHandled: () -> Uni
                     "merge" -> MergeRoute(feedback, frame)
                     "binary" -> BinaryRoute(feedback, frame)
                     "pixel" -> PixelRoute(feedback, frame)
+                    "solitaire" -> SolitaireRoute(feedback, frame)
                     else -> SwitchesRoute(feedback, frame)
                 }
             }
@@ -155,6 +157,19 @@ private class FrameOptions(
 private fun SwitchesRoute(feedback: (List<GameEvent>) -> Unit, frame: FrameOptions, viewModel: SwitchesViewModel = hiltViewModel()) {
     GameFrame(viewModel, frame) { history, chrome ->
         SwitchesGameScreen(
+            history = history,
+            onHistoryChange = viewModel::onHistoryChange,
+            onNewGame = viewModel::onNewGame,
+            chrome = chrome,
+            onEvents = feedback,
+        )
+    }
+}
+
+@Composable
+private fun SolitaireRoute(feedback: (List<GameEvent>) -> Unit, frame: FrameOptions, viewModel: SolitaireViewModel = hiltViewModel()) {
+    GameFrame(viewModel, frame) { history, chrome ->
+        SolitaireGameScreen(
             history = history,
             onHistoryChange = viewModel::onHistoryChange,
             onNewGame = viewModel::onNewGame,
@@ -347,6 +362,7 @@ private fun gameAccent(gameId: String): androidx.compose.ui.graphics.Color {
         "merge" -> c.gameMerge
         "binary" -> c.gameBinary
         "pixel" -> c.gamePixel
+        "solitaire" -> c.gameSolitaire
         else -> c.gameSwitches
     }
 }

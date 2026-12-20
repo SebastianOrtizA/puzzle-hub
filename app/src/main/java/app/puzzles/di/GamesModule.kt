@@ -11,6 +11,9 @@ import app.puzzles.games.mines.ui.nameRes
 import app.puzzles.games.pixel.Difficulty as PixelDifficulty
 import app.puzzles.games.pixel.ui.R as PixelR
 import app.puzzles.games.pixel.ui.nameRes as pixelNameRes
+import app.puzzles.games.solitaire.Draw as SolitaireDraw
+import app.puzzles.games.solitaire.ui.R as SolitaireR
+import app.puzzles.games.solitaire.ui.nameRes as solitaireNameRes
 import app.puzzles.games.mines.ui.R as MinesR
 import app.puzzles.games.sudoku.Difficulty
 import app.puzzles.games.sudoku.ui.nameRes
@@ -86,5 +89,15 @@ object GamesModule {
         thumbnail = Thumbnail(width = 5, cells = ".o.o." + "ooooo" + "ooooo" + ".ooo." + "..o.."),
         accent = { it.gamePixel },
         difficultyNames = PixelDifficulty.entries.associate { it.name.lowercase() to it.pixelNameRes },
+    )
+
+    @Provides @IntoSet
+    fun solitaire() = HubGame(
+        id = "solitaire",
+        nameRes = SolitaireR.string.solitaire_name,
+        sortOrder = 70,
+        thumbnail = Thumbnail(width = 7, cells = "x......" + "cx....." + "ccx...." + "cccx..." + "ccccx.." + "cccccx." + "ccccccx"),
+        accent = { it.gameSolitaire },
+        difficultyNames = SolitaireDraw.entries.associate { it.name.lowercase() to it.solitaireNameRes },
     )
 }

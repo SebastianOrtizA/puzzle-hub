@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="solitaire_name">Solitaire</string>
+    <string name="solitaire_draw_one">Pioche 1</string>
+    <string name="solitaire_draw_three">Pioche 3</string>
+    <string name="solitaire_solved_message">Réussi !</string>
+    <string name="solitaire_status_foundations">Fondations</string>
+    <string name="solitaire_auto_finish">Terminer</string>
+    <string name="solitaire_hint_foundation">Cette carte peut monter sur sa fondation.</string>
+    <string name="solitaire_hint_move">Déplacez ces cartes à l’endroit en surbrillance.</string>
+    <string name="solitaire_hint_draw">Retournez la carte suivante de la pioche.</string>
+    <string name="solitaire_hint_none">Aucun coup gagnant trouvé d’ici. Essayez d’annuler quelques coups.</string>
+    <string name="solitaire_card_name">%1$s de %2$s</string>
+    <string name="solitaire_a11y_summary">Solitaire. %1$d cartes sur les fondations, %2$d dans la pioche, %3$d dans la défausse</string>
+    <string name="solitaire_a11y_solved">Solitaire, réussi</string>
+    <string name="solitaire_a11y_stock">Pioche, %1$d cartes. Touchez pour retourner la carte suivante</string>
+    <string name="solitaire_a11y_stock_recycle">La pioche est vide. Touchez pour retourner à nouveau les %1$d cartes de la défausse</string>
+    <string name="solitaire_a11y_stock_empty">La pioche est vide</string>
+    <string name="solitaire_a11y_waste">Défausse, %1$s</string>
+    <string name="solitaire_a11y_waste_empty">La défausse est vide</string>
+    <string name="solitaire_a11y_foundation">Fondation de %1$s, jusqu’à %2$s</string>
+    <string name="solitaire_a11y_foundation_empty">Fondation de %1$s, vide</string>
+    <string name="solitaire_a11y_pile_empty">Colonne %1$d, vide</string>
+    <string name="solitaire_a11y_card_down">Colonne %1$d, carte face cachée</string>
+    <string name="solitaire_a11y_card">Colonne %1$d, %2$s</string>
+    <string name="solitaire_a11y_card_run">Colonne %1$d, %2$s, avec %3$d cartes de plus dessus</string>
+    <string-array name="solitaire_ranks">
+        <item>A</item><item>2</item><item>3</item><item>4</item><item>5</item><item>6</item><item>7</item>
+        <item>8</item><item>9</item><item>10</item><item>V</item><item>D</item><item>R</item>
+    </string-array>
+    <string-array name="solitaire_rank_names">
+        <item>as</item><item>deux</item><item>trois</item><item>quatre</item><item>cinq</item><item>six</item><item>sept</item>
+        <item>huit</item><item>neuf</item><item>dix</item><item>valet</item><item>dame</item><item>roi</item>
+    </string-array>
+    <string-array name="solitaire_suits">
+        <item>pique</item><item>cœur</item><item>trèfle</item><item>carreau</item>
+    </string-array>
+    <string name="solitaire_help_1">Construisez quatre piles de l’as au roi, une par couleur. Ce sont les fondations, en haut à droite.</string>
+    <string name="solitaire_help_2">Dans les sept colonnes du bas, empilez en descendant et en alternant les couleurs : un 6 rouge va sur un 7 noir. Seul un roi peut aller sur une colonne vide.</string>
+    <string name="solitaire_help_3">Déplacez une carte ou une suite en la touchant, puis en touchant sa destination. Touchez à nouveau la carte choisie pour l’envoyer sur sa fondation.</string>
+    <string name="solitaire_help_4">Touchez la pioche, en haut à gauche, pour retourner des cartes. Quand elle est vide, touchez-la pour reprendre la défausse.</string>
+    <string name="solitaire_help_5">Chaque donne peut être gagnée. L’indice montre un coup qui mène à la victoire, puis le joue.</string>
+    <string name="solitaire_tip_1">Découvrez d’abord les cartes face cachée : la colonne qui en cache le plus réserve le plus de surprises.</string>
+    <string name="solitaire_tip_2">Montez les as et les deux dès que possible. Les cartes hautes peuvent rester sur les colonnes tant qu’elles aident.</string>
+    <string name="solitaire_tip_3">Gardez une colonne vide pour un roi ; n’en videz pas une si vous n’avez aucun roi à y mettre.</string>
+    <string name="solitaire_tip_4">Avant de retourner la pioche, cherchez tous les coups possibles sur le plateau.</string>
+    <string name="solitaire_tip_5">Bloqué ? Annulez quelques coups : la donne peut toujours être gagnée.</string>
+</resources>
