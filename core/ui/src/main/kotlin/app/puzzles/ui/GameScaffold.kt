@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
@@ -61,6 +62,9 @@ private const val DISABLED_ALPHA = 0.38f
 private const val BUSY_ALPHA = 0.7f
 private const val TICK_MS = 500L
 private val SPACING = 12.dp
+private val WIDE_AT = 600.dp
+private val CONTENT_MAX = 560.dp
+private val CONTENT_MAX_HEIGHT = 820.dp
 
 /**
  * The frame every game shares: title bar with timer and menu, [status] above the board, the [board] with
@@ -105,24 +109,30 @@ fun GameScaffold(
         contentWindowInsets = WindowInsets.safeDrawing,
     ) { insets ->
         // A screen reader reads the top bar first, then the game, then the bottom bar (Scaffold places the content first).
-        Box(Modifier.padding(insets).fillMaxSize().semantics { isTraversalGroup = true }) {
+        BoxWithConstraints(Modifier.padding(insets).fillMaxSize().semantics { isTraversalGroup = true }) {
+            // On a tablet the game keeps a phone-sized column in the middle; a stretched board only leaves empty bands.
+            val wide = maxWidth >= WIDE_AT
             Column(
-                Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 8.dp),
+                (if (wide) Modifier.align(Alignment.Center).widthIn(max = CONTENT_MAX).heightIn(max = CONTENT_MAX_HEIGHT) else Modifier)
+                    .fillMaxSize()
+                    .padding(horizontal = 16.dp, vertical = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(SPACING),
             ) {
-                Column(Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite }, content = status)
+                if (!wide) Column(Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite }, content = status)
                 if (scrolls) {
                     // Short content sits at the bottom, within thumb reach; tall content scrolls.
                     BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
                         Column(
                             Modifier.heightIn(min = maxHeight).verticalScroll(rememberScrollState()),
-                            verticalArrangement = Arrangement.spacedBy(SPACING, Alignment.Bottom),
+                            verticalArrangement = Arrangement.spacedBy(SPACING, if (wide) Alignment.CenterVertically else Alignment.Bottom),
                         ) {
+                            if (wide) Column(Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite }, content = status)
                             board()
                             Column(Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite }, content = message)
                         }
                     }
                 } else {
+                    if (wide) Column(Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite }, content = status)
                     board()
                     Column(Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite }, content = message)
                 }

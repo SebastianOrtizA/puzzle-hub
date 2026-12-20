@@ -1,6 +1,7 @@
 package app.puzzles.feature.hub
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -11,6 +12,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
@@ -45,6 +47,8 @@ import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import app.puzzles.core.designsystem.R as DesignR
 
+private val WIDE_AT = 600.dp
+
 @Composable
 fun HubRoute(
     showTimer: Boolean,
@@ -76,10 +80,13 @@ fun HubScreen(
     modifier: Modifier = Modifier,
 ) {
     Surface(modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
+        BoxWithConstraints(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+            // A tablet gets two large columns in the middle, not a thin row of phone tiles.
+            val wide = maxWidth >= WIDE_AT
         // One scrolling grid, so that large text can push nothing out of reach.
         LazyVerticalGrid(
-            columns = GridCells.Adaptive(minSize = 140.dp),
-            modifier = Modifier.safeDrawingPadding(),
+            columns = if (wide) GridCells.Fixed(2) else GridCells.Adaptive(minSize = 140.dp),
+            modifier = Modifier.safeDrawingPadding().widthIn(max = 640.dp),
             contentPadding = PaddingValues(16.dp),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -94,6 +101,7 @@ fun HubScreen(
                 Text(stringResource(R.string.hub_all_games), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
             }
             items(state.games, key = { it.id }) { GameTile(it, state.dailies[it.id], onOpenGame, onOpenDaily) }
+        }
         }
     }
 }
