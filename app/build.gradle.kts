@@ -12,7 +12,7 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "app.puzzles" // temporary, final id decided in Phase 0
+        applicationId = "com.sebastianortiz.puzzlehub" // permanent once on Play; brand-free on purpose (see docs/brand/name-and-icon.md)
         minSdk = 26
         targetSdk = 36
         versionCode = 1

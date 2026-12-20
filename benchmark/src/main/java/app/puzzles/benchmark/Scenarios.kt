@@ -5,7 +5,7 @@ import androidx.test.uiautomator.By
 import androidx.test.uiautomator.UiDevice
 import androidx.test.uiautomator.Until
 
-const val TARGET_PACKAGE = "app.puzzles"
+const val TARGET_PACKAGE = "com.sebastianortiz.puzzlehub"
 
 private const val WAIT_MS = 5_000L
 private const val SWIPES = 40
