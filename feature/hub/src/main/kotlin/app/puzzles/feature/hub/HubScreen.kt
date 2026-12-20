@@ -1,5 +1,9 @@
 package app.puzzles.feature.hub
 
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -29,6 +33,11 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
@@ -97,6 +106,7 @@ fun HubScreen(
             if (game != null && entry != null) {
                 item(span = { GridItemSpan(maxLineSpan) }) { ContinueCard(game, entry, showTimer, onOpenGame) }
             }
+            item(span = { GridItemSpan(maxLineSpan) }) { TodayStrip(state, onOpenDaily) }
             item(span = { GridItemSpan(maxLineSpan) }) {
                 Text(stringResource(R.string.hub_all_games), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
             }
@@ -186,6 +196,66 @@ private fun GameTile(game: HubGame, dailyDone: Boolean?, onOpenGame: (String) ->
                     textAlign = TextAlign.Center,
                 )
             }
+        }
+    }
+}
+
+/** One chip per game for today's daily: not played, in progress or done (with its time). All done is a calm message. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun TodayStrip(state: HubUiState, onOpenDaily: (String) -> Unit) {
+    val allDone = state.games.isNotEmpty() && state.games.all { state.dailies[it.id] == true }
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(stringResource(R.string.hub_today), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            state.games.forEach { game ->
+                val time = state.dailyTimes[game.id]?.takeIf { game.timed }
+                TodayChip(game, state.dailies[game.id], time) { onOpenDaily(game.id) }
+            }
+        }
+        if (allDone) {
+            Text(stringResource(R.string.hub_today_all_done), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}
+
+@Composable
+private fun TodayChip(game: HubGame, done: Boolean?, timeMs: Long?, onClick: () -> Unit) {
+    val accent = game.accent(LocalPuzzleColors.current)
+    val name = stringResource(game.nameRes)
+    val status = stringResource(
+        when (done) {
+            null -> R.string.hub_daily_new
+            false -> R.string.hub_daily_started
+            true -> R.string.hub_daily_done
+        },
+    )
+    val spoken = stringResource(R.string.hub_today_chip, name, status) + (timeMs?.let { ", ${formatDuration(it)}" } ?: "")
+    Surface(
+        onClick = onClick,
+        modifier = Modifier.heightIn(min = 48.dp).clearAndSetSemantics { contentDescription = spoken },
+        shape = MaterialTheme.shapes.small,
+        color = MaterialTheme.colorScheme.surface,
+        border = BorderStroke(1.dp, if (done == true) accent else MaterialTheme.colorScheme.outlineVariant),
+    ) {
+        Row(Modifier.padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            // Shape tells the state apart without colour: empty ring, half-filled ring, filled disc.
+            val ring = MaterialTheme.colorScheme.onSurfaceVariant
+            Canvas(Modifier.size(16.dp)) {
+                val stroke = 2.dp.toPx()
+                val inset = stroke / 2
+                val box = Size(size.width - stroke, size.height - stroke)
+                when (done) {
+                    true -> drawCircle(accent)
+                    false -> {
+                        drawArc(ring, 90f, 180f, useCenter = true, topLeft = Offset(inset, inset), size = box)
+                        drawCircle(ring, radius = box.width / 2, style = Stroke(stroke))
+                    }
+                    null -> drawCircle(ring, radius = box.width / 2, style = Stroke(stroke))
+                }
+            }
+            Text(name, style = MaterialTheme.typography.labelLarge)
+            timeMs?.let { Text(formatDuration(it), style = MaterialTheme.typography.labelLarge.copy(fontFeatureSettings = "tnum"), color = MaterialTheme.colorScheme.onSurfaceVariant) }
         }
     }
 }

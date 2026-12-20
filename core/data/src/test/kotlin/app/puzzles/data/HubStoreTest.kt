@@ -57,6 +57,14 @@ class HubStoreTest {
         assertEquals(listOf(DailyMark("mines", 11, done = false)), store.read().dailies)
     }
 
+    @Test fun aDailyMarkWithoutATimeStillReadsAndKeepsTheTimeOnceDone() {
+        File(root, "hub.json").writeText("""{"version":1,"dailies":[{"gameId":"mines","epochDay":10,"done":true}]}""")
+        assertEquals(listOf(DailyMark("mines", 10, done = true)), store.read().dailies)
+        store.update { it.mark(DailyMark("sudoku", 10, done = true, elapsedMs = 5_000)) }
+        store.update { it.mark(DailyMark("sudoku", 10, done = true, elapsedMs = 9_000)) }
+        assertEquals(5_000L, store.read().dailies.first { it.gameId == "sudoku" }.elapsedMs)
+    }
+
     @Test fun corruptOrFutureVersionReadsAsEmpty() {
         File(root, "hub.json").writeText("{ nope")
         assertEquals(HubSnapshot(), store.read())

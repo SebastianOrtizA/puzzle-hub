@@ -16,4 +16,7 @@
     <string name="hub_daily">Daily</string>
     <string name="save_broken">A saved game could not be read, so a new one was started.</string>
     <string name="hub_stats">Statistics</string>
+    <string name="hub_today">Today</string>
+    <string name="hub_today_all_done">All dailies done. Come back tomorrow.</string>
+    <string name="hub_today_chip">%1$s, %2$s</string>
 </resources>

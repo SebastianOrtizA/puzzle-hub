@@ -39,6 +39,8 @@ data class DailyMark(
     @SerialName("gameId") val gameId: String,
     @SerialName("epochDay") val epochDay: Long,
     @SerialName("done") val done: Boolean,
+    /** Time the daily took, set once it is done. */
+    @SerialName("elapsedMs") val elapsedMs: Long? = null,
 )
 
 @Serializable

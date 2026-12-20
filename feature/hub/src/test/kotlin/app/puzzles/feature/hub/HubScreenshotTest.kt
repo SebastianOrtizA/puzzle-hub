@@ -51,7 +51,7 @@ class HubScreenshotTest {
         )
         val entry = HubEntry("sudoku", "medium", 0L, daily = true, elapsedMs = 271_000, thumbnail = sudoku)
         HubScreen(
-            HubUiState(games, entry, games.first(), LocalDate.of(2026, 1, 15), mapOf("sudoku" to false, "mines" to true)),
+            HubUiState(games, entry, games.first(), LocalDate.of(2026, 1, 15), mapOf("sudoku" to false, "mines" to true), mapOf("mines" to 312_000L)),
             showTimer = true,
             onOpenGame = {},
             onOpenDaily = {},

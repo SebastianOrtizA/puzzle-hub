@@ -19,6 +19,8 @@ data class HubUiState(
     val today: LocalDate,
     /** Today's dailies that have been played, by game id: true once done. */
     val dailies: Map<String, Boolean> = emptyMap(),
+    /** Time of each daily that is done, by game id. */
+    val dailyTimes: Map<String, Long> = emptyMap(),
 )
 
 @HiltViewModel
@@ -45,6 +47,7 @@ class HubViewModel @Inject constructor(
         val entry = snapshot.latest
         val today = LocalDate.now()
         val dailies = snapshot.dailies.filter { it.epochDay == today.toEpochDay() }.associate { it.gameId to it.done }
-        return HubUiState(sorted, entry, entry?.let { e -> sorted.firstOrNull { it.id == e.gameId } }, today, dailies)
+        val times = snapshot.dailies.filter { it.epochDay == today.toEpochDay() }.mapNotNull { m -> m.elapsedMs?.let { m.gameId to it } }.toMap()
+        return HubUiState(sorted, entry, entry?.let { e -> sorted.firstOrNull { it.id == e.gameId } }, today, dailies, times)
     }
 }

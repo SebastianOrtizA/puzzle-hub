@@ -270,7 +270,7 @@ abstract class GameViewModel<S : Any, A : Any, C : Any>(
         val over = isOver(board)
         // A game that goes on after solving has done its daily when it gets there, or when it can go no further.
         val done = solved || (!spec.winEndsGame && lost)
-        val mark = if (daily && (done || current.canUndo)) DailyMark(id, meta.epochDay, done) else null
+        val mark = if (daily && (done || current.canUndo)) DailyMark(id, meta.epochDay, done, elapsedMs().takeIf { done }) else null
         if (mark != null) dailyStatus = DailyStatus(done, elapsedMs())
         diskWrites.trySend {
             hubStore.update {
