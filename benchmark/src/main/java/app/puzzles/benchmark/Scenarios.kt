@@ -61,15 +61,16 @@ fun UiDevice.minesGestures() {
     // A real, started board: the first tap generates it and opens an area.
     board.click()
     waitForIdle()
-    // Zooming in leaves fewer cells on screen.
-    fun visibleCells() = findObjects(By.descStartsWith("Row ")).size
-    val before = visibleCells()
+    // Zooming in makes the cells bigger. (Counting cells is no use: some devices keep off-screen cells in the tree.)
+    fun cellWidth() = findObjects(By.descStartsWith("Row ")).mapNotNull { runCatching { it.visibleBounds.width() }.getOrNull() }.maxOrNull() ?: 0
+    val before = cellWidth()
     repeat(3) {
         board.pinchOpen(0.6f, 800)
         if (it == 0) {
             waitForIdle()
-            val after = visibleCells()
-            check(after < before) { "Pinch did not zoom the board ($before cells -> $after)" }
+            Thread.sleep(500)
+            val after = cellWidth()
+            check(after > before) { "Pinch did not zoom the board (cell width $before px -> $after px)" }
         }
         board.drag(Point(board.visibleCenter.x - 200, board.visibleCenter.y), 400)
         board.pinchClose(0.6f, 800)
