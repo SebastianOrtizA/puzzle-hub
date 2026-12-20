@@ -250,6 +250,7 @@ private fun <S : Any, A : Any> GameFrame(
                 bestMs = summary?.bestMs,
                 bestScore = summary?.bestScore,
                 streak = streaks?.current?.takeIf { viewModel.daily },
+                dailyEpochDay = java.time.LocalDate.now().toEpochDay().takeIf { viewModel.daily },
             ),
             helpSeen = viewModel.gameId in frame.helpSeen,
             onHelpSeen = { frame.onHelpSeen(viewModel.gameId) },

@@ -23,6 +23,15 @@
     <string name="result_new_best">Novo recorde!</string>
     <string name="result_next">Próximo puzzle</string>
     <string name="result_back">Voltar aos jogos</string>
+    <string name="result_daily_on">Diário · %1$s</string>
+    <string name="result_next_daily">Próximo diário em %1$d h %2$d min</string>
+    <string name="result_next_daily_soon">Próximo diário em menos de um minuto</string>
+    <string name="result_play_free">Jogar uma partida livre</string>
+    <string name="result_share">Compartilhar</string>
+    <string name="result_share_chooser">Compartilhar resultado</string>
+    <string name="share_header">Tinta · %1$s</string>
+    <string name="share_header_level">Tinta · %1$s (%2$s)</string>
+    <string name="share_header_daily">Tinta · %1$s · Diário %2$s</string>
     <string name="game_how_to_play">Como jogar</string>
     <string name="help_title">Como jogar %1$s</string>
     <string name="help_got_it">Entendi</string>

@@ -178,6 +178,7 @@ fun GameScaffold(
         ResultSheet(
             won = !lost,
             facts = chrome.facts.copy(score = score ?: chrome.facts.score),
+            share = ShareContext(title, if (chrome.daily) "" else level),
             actions = ResultActions(
                 onNext = { if (next != null) next.start() else menu = true },
                 onBack = chrome.onBack,

@@ -53,7 +53,7 @@ If (3) fails → `ExploreByTouchHelper` fallback; if (6) fails badly → Flutter
 
 **Backup (2026-12-19):** Settings has Save/Restore a backup (`:core:data` `Backup.kt`: zip with `backup.json`, format 1, holds stats results + settings, not saves; import merges results without duplicates and replaces settings; tests in `BackupTest`; not yet tried on a device).
 
-**Next (proposed):** Tier A of `docs/improvement-plan-2027.md` (A1–A12: bottom-anchored board, fixed bottom-bar slots, status strip, daily in one tap, Stats + About, settings groups, TalkBack walkthrough and frame benchmarks as hard gates), then M4 (release). Tier A may move v1.0 by 1–2 weeks. Post-v1.0 order: v1.1 Pixel Logic + Binary, v1.2 Solitaire + Stars, v1.3 Killer Sudoku + Code Breaker, v1.4 Calcudoku + Pipes.
+**Next (founder, 2026-12-19):** Tier A is done. **M4 (release) moves to the bottom of the queue**: its plan is in `docs/m4-release-plan.md` and waits. Work now goes to the other improvements (Tier B of `docs/improvement-plan-2027.md`, remaining `docs/ui-ux-plan.md` items, and post-v1.0 games as the founder orders them). Post-v1.0 order: v1.1 Pixel Logic + Binary, v1.2 Solitaire + Stars, v1.3 Killer Sudoku + Code Breaker, v1.4 Calcudoku + Pipes.
 
 Weeks 2–4: `:core:engine`, `:core:board`, `:core:data`, `:core:designsystem`; Hub with Continue + thumbnails; settings; stats; daily framework; Switches to full definition of done; release pipeline to Play internal. In parallel (agents): Sudoku engine; tokens v1; locale scaffolding.
 

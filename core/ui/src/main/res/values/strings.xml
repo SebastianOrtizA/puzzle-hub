@@ -23,6 +23,15 @@
     <string name="result_new_best">New best!</string>
     <string name="result_next">Next puzzle</string>
     <string name="result_back">Back to games</string>
+    <string name="result_daily_on">Daily · %1$s</string>
+    <string name="result_next_daily">Next daily in %1$d h %2$d min</string>
+    <string name="result_next_daily_soon">Next daily in under a minute</string>
+    <string name="result_play_free">Play a free game</string>
+    <string name="result_share">Share</string>
+    <string name="result_share_chooser">Share result</string>
+    <string name="share_header">Tinta · %1$s</string>
+    <string name="share_header_level">Tinta · %1$s (%2$s)</string>
+    <string name="share_header_daily">Tinta · %1$s · Daily %2$s</string>
     <string name="game_how_to_play">How to play</string>
     <string name="help_title">How to play %1$s</string>
     <string name="help_got_it">Got it</string>

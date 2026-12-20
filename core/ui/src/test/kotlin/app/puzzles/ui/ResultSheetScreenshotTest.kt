@@ -5,6 +5,7 @@ import androidx.compose.runtime.Composable
 import app.puzzles.design.PuzzlesTheme
 import com.github.takahirom.roborazzi.RoborazziOptions
 import com.github.takahirom.roborazzi.captureRoboImage
+import java.time.Duration
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -27,9 +28,19 @@ class ResultSheetScreenshotTest {
 
     @Test fun lostWithUndo() = capture("result_lost_undo") { Sheet(won = false, undo = {}) }
 
+    @Test fun daily() = capture("result_daily") { Sheet(won = true, daily = true) }
+
     @Composable
-    private fun Sheet(won: Boolean, undo: (() -> Unit)? = null) {
-        ResultContent(won, facts, ResultActions(onNext = {}, onBack = {}, onUndo = undo), onDone = {})
+    private fun Sheet(won: Boolean, undo: (() -> Unit)? = null, daily: Boolean = false) {
+        val shown = if (daily) facts.copy(dailyEpochDay = 20_800) else facts
+        ResultContent(
+            won,
+            shown,
+            ShareContext("Sudoku", "Hard"),
+            ResultActions(onNext = {}, onBack = {}, onUndo = undo),
+            nextDailyIn = if (daily) Duration.ofMinutes(5 * 60 + 12) else null,
+            onDone = {},
+        )
     }
 
     private fun capture(name: String, dark: Boolean = false, fontScale: Float = 1f, content: @Composable () -> Unit) {
