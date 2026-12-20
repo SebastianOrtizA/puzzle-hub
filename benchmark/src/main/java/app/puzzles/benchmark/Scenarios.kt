@@ -11,6 +11,7 @@ private const val WAIT_MS = 5_000L
 private const val SWIPES = 40
 private const val SWIPE_STEPS = 10
 private const val MERGE_SIZE = 4
+private const val SUDOKU_TAPS = 40
 
 /** Brings the Hub to the front from wherever the app was left, opens [game] and waits until its board is on screen. */
 fun UiDevice.openGame(game: String, boardMarker: androidx.test.uiautomator.BySelector) {
@@ -101,4 +102,27 @@ fun UiDevice.mergeSwipes() {
     }
     // A silent mis-swipe would otherwise produce a "passing" benchmark with no slides in it.
     check(board() != before) { "No swipe changed the Merge board" }
+}
+
+fun UiDevice.openSudoku() {
+    openGame("Sudoku", By.descStartsWith("Row 1, column 1,"))
+    startNewGame("Medium")
+}
+
+/** Taps an empty cell, then a digit, over and over: selection, placement, conflict marking and the digit counts redraw each time. Run after [openSudoku]. */
+fun UiDevice.sudokuTaps() {
+    wait(Until.hasObject(By.descStartsWith("Row 1, column 1,")), WAIT_MS) ?: error("Sudoku board not found")
+    fun summary() = findObjects(By.descStartsWith("Row ")).joinToString { it.contentDescription.orEmpty() }
+    val before = summary()
+    var placed = 0
+    repeat(SUDOKU_TAPS) {
+        val cell = findObjects(By.descContains(", empty")).firstOrNull() ?: return@repeat
+        val clicked = runCatching { cell.click() }.isSuccess
+        waitForIdle()
+        val digits = findObjects(By.descContains(" left"))
+        val digit = digits.getOrNull(it % digits.size.coerceAtLeast(1))
+        if (clicked && digit != null && runCatching { digit.click() }.isSuccess) placed++
+        waitForIdle()
+    }
+    check(placed > 0 && summary() != before) { "No digit was placed on the Sudoku board" }
 }
