@@ -162,6 +162,7 @@ fun GameScaffold(
         if (howTo != null && !chrome.helpSeen) help = true
     }
     var archive by rememberSaveable { mutableStateOf(false) }
+    var code by rememberSaveable { mutableStateOf(false) }
     if (menu) {
         GameMenuSheet(
             chrome,
@@ -169,9 +170,11 @@ fun GameScaffold(
             level,
             onHowTo = howTo?.let { { help = true } },
             onArchive = chrome.archive?.let { { archive = true } },
+            onCode = chrome.onPlayCode?.let { { code = true } },
             onDismiss = { menu = false },
         )
     }
+    if (code) PuzzleCodeDialog(title, chrome.puzzleCode?.invoke(), chrome.onPlayCode, onDismiss = { code = false })
     val days = chrome.archive
     if (archive && days != null) ArchiveSheet(remember { days() }, chrome.onArchive, onDismiss = { archive = false })
     if (help && howTo != null) {

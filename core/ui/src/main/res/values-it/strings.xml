@@ -7,6 +7,17 @@
     <string name="game_daily">Del giorno</string>
     <string name="game_my_game">La mia partita</string>
     <string name="game_archive">Sfide passate</string>
+    <string name="game_puzzle_code">Codice puzzle</string>
+    <string name="code_this_puzzle">Questo puzzle</string>
+    <string name="code_share">Condividi codice</string>
+    <string name="code_share_text">Tinta · puzzle di %1$s\n%2$s\ntinta://puzzle/%2$s</string>
+    <string name="code_enter">Gioca un codice</string>
+    <string name="code_hint">Incolla un codice puzzle</string>
+    <string name="code_play">Gioca</string>
+    <string name="code_close">Chiudi</string>
+    <string name="code_invalid">Questo codice puzzle non è valido.</string>
+    <string name="code_other_game">Questo codice è per un altro gioco.</string>
+    <string name="code_unsupported">Questa versione dell’app non può giocare questo codice.</string>
     <string name="game_daily_not_played">Non giocata</string>
     <string name="game_daily_in_progress">In corso</string>
     <string name="game_daily_done">Completata</string>

@@ -7,6 +7,17 @@
     <string name="game_daily">Du jour</string>
     <string name="game_my_game">Ma partie</string>
     <string name="game_archive">Grilles passées</string>
+    <string name="game_puzzle_code">Code de grille</string>
+    <string name="code_this_puzzle">Cette grille</string>
+    <string name="code_share">Partager le code</string>
+    <string name="code_share_text">Tinta · grille de %1$s\n%2$s\ntinta://puzzle/%2$s</string>
+    <string name="code_enter">Jouer un code</string>
+    <string name="code_hint">Collez un code de grille</string>
+    <string name="code_play">Jouer</string>
+    <string name="code_close">Fermer</string>
+    <string name="code_invalid">Ce code de grille n’est pas valide.</string>
+    <string name="code_other_game">Ce code est pour un autre jeu.</string>
+    <string name="code_unsupported">Cette version de l’appli ne peut pas jouer ce code.</string>
     <string name="game_daily_not_played">Pas encore jouée</string>
     <string name="game_daily_in_progress">En cours</string>
     <string name="game_daily_done">Terminée</string>

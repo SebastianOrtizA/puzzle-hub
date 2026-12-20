@@ -6,6 +6,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import app.puzzles.core.engine.code.PuzzleCode
 import app.puzzles.core.engine.game.GameEngine
 import app.puzzles.core.engine.game.GameEvent
 import app.puzzles.core.engine.game.History
@@ -30,6 +31,7 @@ import app.puzzles.data.moveDailyToItsSlot
 import app.puzzles.data.pruneArchive
 import app.puzzles.ui.ArchiveDay
 import app.puzzles.ui.DailyStatus
+import app.puzzles.ui.PlayCodeResult
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -68,6 +70,10 @@ class GameSpec<S : Any, A : Any, C : Any>(
     val isStarted: (S) -> Boolean = { false },
     /** True while the clock waits for a first move. */
     val awaitsFirstMove: (S) -> Boolean = { false },
+    /** Three capital letters naming the game in puzzle codes; null for a game without codes. */
+    val codeTag: String? = null,
+    /** The difficulty ids a puzzle code may name. */
+    val difficulties: List<String> = listOf(defaultDifficulty),
 )
 
 /** A game's save and what goes with it. */
@@ -216,6 +222,30 @@ abstract class GameViewModel<S : Any, A : Any, C : Any>(
         val started = store.exists(slot) && store.load(engine, slot)?.history?.let { it.canUndo || spec.isStarted(it.current) } == true
         val status = if (!started) null else sessions.read(slot).let { DailyStatus(it.recorded, it.elapsedMs) }
         ArchiveDay(day, status)
+    }
+
+    /** The code that names the puzzle on screen, or null for a game without codes or a save from before them. */
+    fun puzzleCode(): String? {
+        val tag = spec.codeTag ?: return null
+        val board = history?.current ?: return null
+        val seed = meta.seed ?: return null
+        return PuzzleCode(tag, meta.generator, spec.difficultyOf(board).uppercase(), seed).encode()
+    }
+
+    /** Starts a new free game from a code, like New game (the game it replaces can be brought back). */
+    fun playCode(text: String): PlayCodeResult {
+        val tag = spec.codeTag
+        val code = PuzzleCode.decode(text)
+        val difficulty = code?.params?.lowercase()
+        return when {
+            tag == null || code == null -> PlayCodeResult.Invalid
+            code.game != tag -> PlayCodeResult.OtherGame
+            code.generatorVersion != engine.generatorVersion || difficulty !in spec.difficulties -> PlayCodeResult.Unsupported
+            else -> {
+                start(daily = false, difficulty = difficulty!!, fixedSeed = code.seed)
+                PlayCodeResult.Started
+            }
+        }
     }
 
     /** Puts back the free game that New game replaced, and the daily on screen if it was started from there. */
@@ -390,10 +420,11 @@ abstract class GameViewModel<S : Any, A : Any, C : Any>(
         generating = false
     }
 
-    private fun start(daily: Boolean, difficulty: String, archiveDay: Long? = null) {
+    private fun start(daily: Boolean, difficulty: String, archiveDay: Long? = null, fixedSeed: Long? = null) {
         cancelGeneration()
         generating = true
         val seed = when {
+            fixedSeed != null -> fixedSeed
             archiveDay != null -> dailySeed(id, engine.generatorVersion, LocalDate.ofEpochDay(archiveDay).toString())
             daily -> dailySeed(id, engine.generatorVersion, LocalDate.now().toString())
             else -> System.nanoTime()
@@ -405,13 +436,13 @@ abstract class GameViewModel<S : Any, A : Any, C : Any>(
             ensureActive()
             if (archiveDay != null) {
                 generating = false
-                show(Session(History.start(board), SessionMeta(epochDay = archiveDay, archiveDay = archiveDay)))
+                show(Session(History.start(board), SessionMeta(epochDay = archiveDay, archiveDay = archiveDay, seed = seed, generator = engine.generatorVersion)))
                 return@launch
             }
             val fromDaily = this@GameViewModel.daily
             val old = session(daily)
             generating = false
-            show(Session(History.start(board), SessionMeta(daily = daily, epochDay = today())))
+            show(Session(History.start(board), SessionMeta(daily = daily, epochDay = today(), seed = seed, generator = engine.generatorVersion)))
             if (old != null) replace(old, fromDaily)
         }
     }

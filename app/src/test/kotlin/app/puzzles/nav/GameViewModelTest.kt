@@ -28,6 +28,7 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
+import app.puzzles.ui.PlayCodeResult
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
@@ -82,6 +83,7 @@ class GameViewModelTest {
             difficultyOf = { _: SwitchesState -> "5x5" },
             configFor = { SwitchesConfig(5) },
             defaultDifficulty = "5x5",
+            codeTag = "SWI",
         )
         val model = object : SwitchesModel(
             spec,
@@ -192,6 +194,31 @@ class GameViewModelTest {
         model.onArchive(today - 31)
         assertEquals(null, model.archiveDay)
         assertEquals(today - 1, model.archiveDays().first().epochDay)
+    }
+
+    @Test fun aPuzzleCodeBringsBackTheSamePuzzle() {
+        val model = open()
+        val code = model.puzzleCode()!!
+        val board = model.board
+        model.tap()
+        model.newGame()
+        assertTrue(model.board != board)
+
+        assertEquals(PlayCodeResult.Started, model.playCode(code.lowercase()))
+
+        assertEquals(board, model.board)
+        assertEquals(code, model.puzzleCode())
+    }
+
+    @Test fun badCodesAreToldApart() {
+        val model = open()
+        val code = model.puzzleCode()!!
+        assertEquals(PlayCodeResult.Invalid, model.playCode("hello"))
+        assertEquals(PlayCodeResult.Invalid, model.playCode(code.dropLast(1) + (if (code.last() == '0') '1' else '0')))
+        val other = app.puzzles.core.engine.code.PuzzleCode("SUD", 1, "EASY", 5).encode()
+        assertEquals(PlayCodeResult.OtherGame, model.playCode(other))
+        val future = app.puzzles.core.engine.code.PuzzleCode("SWI", 2, "5X5", 5).encode()
+        assertEquals(PlayCodeResult.Unsupported, model.playCode(future))
     }
 
     @Test fun theHubLearnsHowFarTodaysDailyHasGot() {

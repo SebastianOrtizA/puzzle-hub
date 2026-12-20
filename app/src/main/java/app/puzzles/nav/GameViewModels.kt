@@ -27,6 +27,23 @@ import app.puzzles.games.sudoku.SudokuState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 
+/** The three letters that name each game in puzzle codes. Never change one: codes are shared outside the app. */
+object GameTags {
+    const val SWITCHES = "SWI"
+    const val SUDOKU = "SUD"
+    const val MINES = "MIN"
+    const val MERGE = "MRG"
+
+    /** The game id a tag names, or null. */
+    fun gameOf(tag: String): String? = when (tag) {
+        SWITCHES -> "switches"
+        SUDOKU -> "sudoku"
+        MINES -> "mines"
+        MERGE -> "merge"
+        else -> null
+    }
+}
+
 private const val SWITCHES_SIZE = 5
 private const val SWITCHES_DIFFICULTY = "5x5"
 
@@ -35,6 +52,7 @@ private val switchesSpec = GameSpec(
     difficultyOf = { _: SwitchesState -> SWITCHES_DIFFICULTY },
     configFor = { SwitchesConfig(SWITCHES_SIZE) },
     defaultDifficulty = SWITCHES_DIFFICULTY,
+    codeTag = GameTags.SWITCHES,
     thumbnail = ::switchesThumbnail,
 )
 
@@ -46,6 +64,8 @@ private val sudokuSpec = GameSpec(
     configFor = { id -> SudokuConfig(Difficulty.entries.first { it.id == id }) },
     defaultDifficulty = Difficulty.EASY.id,
     dailyDifficulty = Difficulty.MEDIUM.id,
+    codeTag = GameTags.SUDOKU,
+    difficulties = Difficulty.entries.map { it.id },
     thumbnail = ::sudokuThumbnail,
 )
 
@@ -57,6 +77,8 @@ private val minesSpec = GameSpec(
     configFor = { id -> MinesConfig(MinesDifficulty.entries.first { it.id == id }) },
     defaultDifficulty = MinesDifficulty.EASY.id,
     dailyDifficulty = MinesDifficulty.MEDIUM.id,
+    codeTag = GameTags.MINES,
+    difficulties = MinesDifficulty.entries.map { it.id },
     // The daily opens in the middle, so that everyone gets the same board.
     prepare = { board, daily, isActive ->
         if (daily) MinesEngine.start(board, board.height / 2 * board.width + board.width / 2, isActive).state else board
@@ -110,6 +132,8 @@ private val mergeSpec = GameSpec(
     difficultyOf = { state: MergeState -> state.size.mergeId },
     configFor = { id -> MergeConfig(id.substringBefore('x').toInt()) },
     defaultDifficulty = MergeConfig().size.mergeId,
+    codeTag = GameTags.MERGE,
+    difficulties = MergeEngine.SIZES.map { it.mergeId },
     isLost = { MergeEngine.isOver(it) },
     // Play goes on after the 2048 tile, so the result waits for the game to end or be left.
     winEndsGame = false,

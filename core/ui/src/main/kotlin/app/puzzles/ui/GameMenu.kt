@@ -42,10 +42,11 @@ internal fun GameMenuSheet(
     level: String,
     onHowTo: (() -> Unit)?,
     onArchive: (() -> Unit)?,
+    onCode: (() -> Unit)?,
     onDismiss: () -> Unit,
 ) {
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
-        GameMenu(chrome, newGame, level, onHowTo, onDone = onDismiss, onArchive = onArchive)
+        GameMenu(chrome, newGame, level, onHowTo, onDone = onDismiss, onArchive = onArchive, onCode = onCode)
     }
 }
 
@@ -59,6 +60,7 @@ internal fun GameMenu(
     onHowTo: (() -> Unit)?,
     onDone: () -> Unit,
     onArchive: (() -> Unit)? = null,
+    onCode: (() -> Unit)? = null,
 ) {
     fun choose(choice: () -> Unit) {
         onDone()
@@ -93,6 +95,7 @@ internal fun GameMenu(
             onClick = { choose(chrome.onDaily) },
         )
         if (onArchive != null) MenuRow(stringResource(R.string.game_archive), null, null) { choose(onArchive) }
+        if (onCode != null) MenuRow(stringResource(R.string.game_puzzle_code), null, null) { choose(onCode) }
         Column(Modifier.padding(horizontal = 16.dp)) { chrome.stats() }
         if (onHowTo != null) MenuRow(stringResource(R.string.game_how_to_play), null, DesignR.drawable.ic_help) { choose(onHowTo) }
         MenuRow(stringResource(R.string.game_stats), null, DesignR.drawable.ic_bar_chart) { choose(chrome.onStats) }

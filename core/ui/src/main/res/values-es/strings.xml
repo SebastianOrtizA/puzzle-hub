@@ -7,6 +7,17 @@
     <string name="game_daily">Diario</string>
     <string name="game_my_game">Mi partida</string>
     <string name="game_archive">Diarios anteriores</string>
+    <string name="game_puzzle_code">Código de puzle</string>
+    <string name="code_this_puzzle">Este puzle</string>
+    <string name="code_share">Compartir código</string>
+    <string name="code_share_text">Tinta · puzle de %1$s\n%2$s\ntinta://puzzle/%2$s</string>
+    <string name="code_enter">Jugar un código</string>
+    <string name="code_hint">Pega un código de puzle</string>
+    <string name="code_play">Jugar</string>
+    <string name="code_close">Cerrar</string>
+    <string name="code_invalid">Ese código de puzle no es válido.</string>
+    <string name="code_other_game">Ese código es de otro juego.</string>
+    <string name="code_unsupported">Esta versión de la app no puede jugar ese código.</string>
     <string name="game_daily_not_played">Sin jugar</string>
     <string name="game_daily_in_progress">En curso</string>
     <string name="game_daily_done">Hecho</string>

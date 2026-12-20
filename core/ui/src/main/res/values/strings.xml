@@ -7,6 +7,17 @@
     <string name="game_daily">Daily</string>
     <string name="game_my_game">My game</string>
     <string name="game_archive">Past dailies</string>
+    <string name="game_puzzle_code">Puzzle code</string>
+    <string name="code_this_puzzle">This puzzle</string>
+    <string name="code_share">Share code</string>
+    <string name="code_share_text">Tinta · %1$s puzzle\n%2$s\ntinta://puzzle/%2$s</string>
+    <string name="code_enter">Play a code</string>
+    <string name="code_hint">Paste a puzzle code</string>
+    <string name="code_play">Play</string>
+    <string name="code_close">Close</string>
+    <string name="code_invalid">That is not a valid puzzle code.</string>
+    <string name="code_other_game">That code is for another game.</string>
+    <string name="code_unsupported">This version of the app cannot play that code.</string>
     <string name="game_daily_not_played">Not played</string>
     <string name="game_daily_in_progress">In progress</string>
     <string name="game_daily_done">Done</string>

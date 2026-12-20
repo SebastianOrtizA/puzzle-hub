@@ -56,7 +56,7 @@ import kotlinx.serialization.Serializable
 data object HubKey : NavKey
 
 @Serializable
-data class GameKey(val gameId: String, val daily: Boolean = false) : NavKey
+data class GameKey(val gameId: String, val daily: Boolean = false, val code: String? = null) : NavKey
 
 @Serializable
 data object SettingsKey : NavKey
@@ -80,7 +80,7 @@ fun AppNavigation(launch: app.puzzles.LaunchRequest?, onLaunchHandled: () -> Uni
     LaunchedEffect(launch) {
         launch?.let {
             while (backStack.size > 1) backStack.removeLastOrNull()
-            backStack.add(GameKey(it.gameId, it.daily))
+            backStack.add(GameKey(it.gameId, it.daily, it.code))
             onLaunchHandled()
         }
     }
@@ -113,6 +113,7 @@ fun AppNavigation(launch: app.puzzles.LaunchRequest?, onLaunchHandled: () -> Uni
                     onSettings = { backStack.add(SettingsKey) },
                     onStats = { backStack.add(StatsKey(key.gameId)) },
                     openDaily = key.daily,
+                    openCode = key.code,
                 )
                 when (key.gameId) {
                     "sudoku" -> SudokuRoute(haptics, frame)
@@ -135,6 +136,7 @@ private class FrameOptions(
     val onStats: () -> Unit,
     /** The Hub asked for today's daily rather than the game as it was left. */
     val openDaily: Boolean = false,
+    val openCode: String? = null,
 )
 
 @Composable
@@ -213,6 +215,11 @@ private fun <S : Any, A : Any> GameFrame(
         if (frame.openDaily && !dailyAsked) viewModel.showDaily()
         dailyAsked = true
     }
+    var codeAsked by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(frame.openCode) {
+        if (frame.openCode != null && !codeAsked) viewModel.playCode(frame.openCode)
+        codeAsked = true
+    }
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     DisposableEffect(lifecycle) {
         fun hide() {
@@ -266,6 +273,8 @@ private fun <S : Any, A : Any> GameFrame(
             onHelpSeen = { frame.onHelpSeen(viewModel.gameId) },
             onBack = frame.onBack,
             onDaily = viewModel::onDaily,
+            puzzleCode = { viewModel.puzzleCode() },
+            onPlayCode = { text -> viewModel.playCode(text) },
             archive = { viewModel.archiveDays().map { day -> if (timed) day else ArchiveDay(day.epochDay, day.status?.let { DailyStatus(it.done) }) } },
             onArchive = { day -> viewModel.onArchive(day) },
             archiveDay = viewModel.archiveDay,

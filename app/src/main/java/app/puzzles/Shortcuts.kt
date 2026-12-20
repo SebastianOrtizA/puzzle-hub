@@ -5,7 +5,9 @@ import android.content.Intent
 import androidx.core.content.pm.ShortcutInfoCompat
 import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.core.graphics.drawable.IconCompat
+import app.puzzles.core.engine.code.PuzzleCode
 import app.puzzles.data.HubSnapshot
+import app.puzzles.nav.GameTags
 import app.puzzles.data.HubStore
 import app.puzzles.feature.hub.HubGame
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -17,14 +19,24 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 /** A request from outside to open a game, as launcher shortcuts make it. */
-data class LaunchRequest(val gameId: String, val daily: Boolean) {
+data class LaunchRequest(val gameId: String, val daily: Boolean, val code: String? = null) {
     fun toExtra() = if (daily) "$gameId$DAILY_SUFFIX" else gameId
 
     companion object {
         const val EXTRA = "app.puzzles.open"
         private const val DAILY_SUFFIX = ":daily"
+        const val SCHEME = "tinta"
+
+        /** `tinta://puzzle/<code>`; anything that is not a valid code is ignored. */
+        private fun fromLink(intent: Intent?): LaunchRequest? {
+            val uri = intent?.data?.takeIf { it.scheme == SCHEME && it.host == "puzzle" } ?: return null
+            val code = PuzzleCode.decode(uri.lastPathSegment.orEmpty()) ?: return null
+            val game = GameTags.gameOf(code.game) ?: return null
+            return LaunchRequest(game, daily = false, code = code.encode())
+        }
 
         fun from(intent: Intent?): LaunchRequest? {
+            fromLink(intent)?.let { return it }
             val value = intent?.getStringExtra(EXTRA)?.takeIf { it.isNotBlank() } ?: return null
             return LaunchRequest(value.removeSuffix(DAILY_SUFFIX), value.endsWith(DAILY_SUFFIX))
         }

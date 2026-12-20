@@ -25,6 +25,10 @@ class GameChrome(
     val onArchive: (epochDay: Long) -> Unit = {},
     /** The day of the past daily being played (days since 1970-01-01), or null. */
     val archiveDay: Long? = null,
+    /** The code of the puzzle on screen, to tell someone; null where it has none. */
+    val puzzleCode: (() -> String?)? = null,
+    /** Starts the puzzle of a code typed in; null where the game takes no codes. */
+    val onPlayCode: ((String) -> PlayCodeResult)? = null,
     val onSettings: () -> Unit = {},
     val onStats: () -> Unit = {},
     /** Shown in the menu. */
@@ -40,3 +44,6 @@ class ArchiveDay(val epochDay: Long, val status: DailyStatus?)
 
 /** One thing New game can start, such as a difficulty. A blank label means the game has only one. */
 class NewGameOption(val label: String, val start: () -> Unit)
+
+/** What happened to a puzzle code the player typed. */
+enum class PlayCodeResult { Started, Invalid, OtherGame, Unsupported }
