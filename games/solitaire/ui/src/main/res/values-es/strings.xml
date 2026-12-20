@@ -40,6 +40,7 @@
     <string name="solitaire_help_3">Mueve una carta o una serie tocándola y luego tocando su destino. Toca otra vez la carta elegida para enviarla a su base.</string>
     <string name="solitaire_help_4">Toca el mazo, arriba a la izquierda, para voltear cartas. Cuando se acabe, tócalo de nuevo para repasar el descarte.</string>
     <string name="solitaire_help_5">Todas las partidas se pueden ganar. La pista muestra una jugada que lleva a la victoria y luego la hace.</string>
+    <string name="solitaire_help_diagram">A la izquierda, una columna: una carta boca abajo, luego el 8 de picas, el 7 de corazones y el 6 de picas, cada una un valor menos y de otro color. A la derecha, una base con el as de corazones.</string>
     <string name="solitaire_tip_1">Descubre primero las cartas boca abajo: la columna con más cartas ocultas guarda más sorpresas.</string>
     <string name="solitaire_tip_2">Sube los ases y los doses en cuanto puedas. Las cartas altas conviene dejarlas en las columnas mientras ayuden.</string>
     <string name="solitaire_tip_3">Guarda una columna vacía para un rey; no vacíes una si no tienes ningún rey que poner.</string>

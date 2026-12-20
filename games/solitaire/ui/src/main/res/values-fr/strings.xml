@@ -40,6 +40,7 @@
     <string name="solitaire_help_3">Déplacez une carte ou une suite en la touchant, puis en touchant sa destination. Touchez à nouveau la carte choisie pour l’envoyer sur sa fondation.</string>
     <string name="solitaire_help_4">Touchez la pioche, en haut à gauche, pour retourner des cartes. Quand elle est vide, touchez-la pour reprendre la défausse.</string>
     <string name="solitaire_help_5">Chaque donne peut être gagnée. L’indice montre un coup qui mène à la victoire, puis le joue.</string>
+    <string name="solitaire_help_diagram">À gauche, une colonne : une carte face cachée, puis le 8 de pique, le 7 de cœur et le 6 de pique, chacune d’une valeur de moins et de l’autre couleur. À droite, une fondation avec l’as de cœur.</string>
     <string name="solitaire_tip_1">Découvrez d’abord les cartes face cachée : la colonne qui en cache le plus réserve le plus de surprises.</string>
     <string name="solitaire_tip_2">Montez les as et les deux dès que possible. Les cartes hautes peuvent rester sur les colonnes tant qu’elles aident.</string>
     <string name="solitaire_tip_3">Gardez une colonne vide pour un roi ; n’en videz pas une si vous n’avez aucun roi à y mettre.</string>

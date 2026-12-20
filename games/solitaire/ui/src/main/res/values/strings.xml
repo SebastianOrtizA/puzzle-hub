@@ -40,6 +40,7 @@
     <string name="solitaire_help_3">Move a card or a run of cards by tapping it, then tapping where it goes. Tap a picked-up card again to send it up to its foundation.</string>
     <string name="solitaire_help_4">Tap the stock, top left, to turn over cards. When it runs out, tap it again to go through the waste once more.</string>
     <string name="solitaire_help_5">Every deal can be won. Hint shows a move that leads to a win, then plays it.</string>
+    <string name="solitaire_help_diagram">On the left, a pile: a face-down card, then the 8 of spades, the 7 of hearts and the 6 of spades, each a rank lower and the other colour. On the right, a foundation holding the ace of hearts.</string>
     <string name="solitaire_tip_1">Uncover the face-down cards first: a pile with many hidden cards holds the most surprises.</string>
     <string name="solitaire_tip_2">Move aces and twos up as soon as you can. Higher cards are better left on the piles while they still help.</string>
     <string name="solitaire_tip_3">Keep an empty pile for a king; do not empty one if you have no king to put there.</string>

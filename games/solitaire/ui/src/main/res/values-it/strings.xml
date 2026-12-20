@@ -40,6 +40,7 @@
     <string name="solitaire_help_3">Sposta una carta o una sequenza toccandola e poi toccando la destinazione. Tocca di nuovo la carta scelta per mandarla sulla sua fondazione.</string>
     <string name="solitaire_help_4">Tocca il mazzo, in alto a sinistra, per girare le carte. Quando finisce, toccalo di nuovo per ripassare gli scarti.</string>
     <string name="solitaire_help_5">Ogni mano si può vincere. Il suggerimento mostra una mossa che porta alla vittoria, poi la fa.</string>
+    <string name="solitaire_help_diagram">A sinistra, una colonna: una carta coperta, poi l’8 di picche, il 7 di cuori e il 6 di picche, ognuna di un valore in meno e di colore diverso. A destra, una fondazione con l’asso di cuori.</string>
     <string name="solitaire_tip_1">Scopri prima le carte coperte: la colonna con più carte nascoste riserva più sorprese.</string>
     <string name="solitaire_tip_2">Porta su assi e due appena puoi. Le carte alte conviene lasciarle sulle colonne finché servono.</string>
     <string name="solitaire_tip_3">Tieni una colonna vuota per un re; non svuotarne una se non hai nessun re da metterci.</string>

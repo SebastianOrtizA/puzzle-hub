@@ -9,6 +9,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import app.puzzles.board.solvedWave
 import app.puzzles.core.designsystem.R as DesignR
 import app.puzzles.core.engine.game.GameEvent
 import app.puzzles.core.engine.game.Hint
@@ -142,6 +143,7 @@ fun SolitaireGameScreen(
                 stringResource(R.string.solitaire_help_4),
                 stringResource(R.string.solitaire_help_5),
             ),
+            diagram = { SolitaireHowToDiagram() },
         ),
         hint = hintAction(!solved) {
             if (hint == null) {
@@ -172,6 +174,12 @@ fun SolitaireGameScreen(
             selection = selection,
             hint = hint?.action,
             onTap = { spot, count -> tap(spot, count) },
+            onDrop = { from, count, to ->
+                selection = null
+                val move = SolitaireAction.Move(from, to, count)
+                if (!solved && SolitaireRules.apply(state, move) != null) play(move)
+            },
+            modifier = Modifier.solvedWave(solved),
         )
     }
 }

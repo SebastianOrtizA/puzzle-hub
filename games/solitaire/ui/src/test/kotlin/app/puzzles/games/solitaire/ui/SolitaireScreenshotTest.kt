@@ -38,6 +38,8 @@ class SolitaireScreenshotTest {
 
     @Test fun largeText() = capture("solitaire_large_text", fontScale = 2f) { Screen() }
 
+    @Test fun howToDiagram() = capture("solitaire_how_to") { SolitaireHowToDiagram() }
+
     /** A few moves in: some foundation cards, a drawn waste card (draw 3 fans it out). */
     @Composable
     private fun Screen() {
