@@ -28,6 +28,10 @@ class SudokuScreenshotTest {
 
     @Test fun dark() = capture("sudoku_dark", dark = true) { Screen() }
 
+    @Test fun highContrast() = capture("sudoku_high_contrast", highContrast = true) { Screen() }
+
+    @Test fun highContrastDark() = capture("sudoku_high_contrast_dark", dark = true, highContrast = true) { Screen() }
+
     @Test fun largeText() = capture("sudoku_large_text", fontScale = 2f) { Screen() }
 
     @Composable
@@ -43,12 +47,12 @@ class SudokuScreenshotTest {
         SudokuGameScreen(history, onHistoryChange = {}, onNewGame = {}, chrome = GameChrome(daily = true, elapsed = { 271_000 }), initialSelection = first)
     }
 
-    private fun capture(name: String, dark: Boolean = false, fontScale: Float = 1f, content: @Composable () -> Unit) {
+    private fun capture(name: String, dark: Boolean = false, highContrast: Boolean = false, fontScale: Float = 1f, content: @Composable () -> Unit) {
         RuntimeEnvironment.setFontScale(fontScale)
         // A small tolerance absorbs anti-aliasing differences between the recording machine and CI.
         val options = RoborazziOptions(compareOptions = RoborazziOptions.CompareOptions(changeThreshold = 0.01f))
         captureRoboImage("src/test/screenshots/$name.png", roborazziOptions = options) {
-            PuzzlesTheme(dark) { Surface { content() } }
+            PuzzlesTheme(dark, highContrast) { Surface { content() } }
         }
     }
 }

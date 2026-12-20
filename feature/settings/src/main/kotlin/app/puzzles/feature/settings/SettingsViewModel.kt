@@ -72,6 +72,10 @@ class SettingsViewModel @Inject constructor(
         viewModelScope.launch { repository.setTheme(mode) }
     }
 
+    fun setHighContrast(enabled: Boolean) {
+        viewModelScope.launch { repository.setHighContrast(enabled) }
+    }
+
     fun setShowTimer(enabled: Boolean) {
         viewModelScope.launch { repository.setShowTimer(enabled) }
     }

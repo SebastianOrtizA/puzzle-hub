@@ -63,6 +63,7 @@ fun SettingsRoute(onBack: () -> Unit, onAbout: () -> Unit, modifier: Modifier = 
         SettingsScreen(
             it,
             viewModel::setTheme,
+            viewModel::setHighContrast,
             viewModel::setHaptics,
             viewModel::setFlagWarnings,
             viewModel::setLargeCells,
@@ -82,6 +83,7 @@ fun SettingsRoute(onBack: () -> Unit, onAbout: () -> Unit, modifier: Modifier = 
 fun SettingsScreen(
     settings: Settings,
     onThemeChange: (ThemeMode) -> Unit,
+    onHighContrastChange: (Boolean) -> Unit,
     onHapticsChange: (Boolean) -> Unit,
     onFlagWarningsChange: (Boolean) -> Unit,
     onLargeCellsChange: (Boolean) -> Unit,
@@ -123,6 +125,7 @@ fun SettingsScreen(
                         }
                     }
                 }
+                SwitchRow(R.string.settings_high_contrast, settings.highContrast, onHighContrastChange)
                 GroupHeading(R.string.settings_group_play)
                 SwitchRow(R.string.settings_timer, settings.showTimer, onShowTimerChange)
                 SwitchRow(R.string.settings_haptics, settings.haptics, onHapticsChange)

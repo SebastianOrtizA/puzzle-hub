@@ -109,7 +109,7 @@ Check each licence and current version when adding, and the APK against the 8 MB
 | 4. Hub (done 2026-12-13) | Thumbnails, daily state, Continue card | M |
 | 5. Moments (results sheet and how to play done 2026-12-17) | Results sheet (`ResultSheet`), how to play (`HowToPlay`, both in `:core:ui`), solved wave done 2026-12-17 (`solvedWave` in `:core:board`, off with system animations off; Switches, Sudoku, Mines); cell feedback 100 ms and Merge win left | M |
 | 6. Per game (done 2026-12-17) | Mines numbers and Large cells; Sudoku counts and lock; Merge tile ramp (`tileFill`, tested for contrast and distinct steps) | M |
-| 7. Rest | Stats page, About, High contrast, landscape/tablet | L |
+| 7. Rest (Stats, About, tablet done; High contrast done 2026-12-20) | Stats page, About, High contrast (`highContrastLight`/`highContrastDark` token sets, Settings switch, text and major lines 7:1, minor lines 4.5:1, tested in `TokenContrastTest`), landscape/tablet. Phone landscape is the only part left | L |
 | 7b. Layout and reach (2026-12-17 review, see `improvement-plan-2027.md` A1–A9, A11) | Board anchored to the bottom, fixed bottom-bar slots, `StatusStrip`, Sudoku count badge at 200% text, daily in one tap, menu sheet state, predictive back, settings groups | M |
 | 8. Verify | TalkBack walkthrough, frame benchmarks, store screenshots | M |
 

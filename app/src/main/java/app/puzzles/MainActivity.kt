@@ -47,7 +47,7 @@ class MainActivity : ComponentActivity() {
                 enableEdgeToEdge(statusBarStyle = bars, navigationBarStyle = bars)
                 onDispose {}
             }
-            PuzzlesTheme(dark) { AppNavigation(
+            PuzzlesTheme(dark, current.highContrast) { AppNavigation(
                     haptics = current.haptics,
                     flagWarnings = current.flagWarnings,
                     largeCells = current.largeCells,

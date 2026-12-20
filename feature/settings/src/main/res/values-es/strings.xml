@@ -20,6 +20,7 @@
     <string name="settings_haptics">Vibración</string>
     <string name="settings_flag_warnings">Minas: resaltar números con demasiadas banderas</string>
     <string name="settings_large_cells">Minas: casillas grandes (con zoom, desplaza para moverte)</string>
+    <string name="settings_high_contrast">Alto contraste (texto y líneas más marcados)</string>
     <string name="settings_timer">Mostrar cronómetro</string>
     <string name="settings_about">Acerca de</string>
     <string name="about_title">Acerca de</string>

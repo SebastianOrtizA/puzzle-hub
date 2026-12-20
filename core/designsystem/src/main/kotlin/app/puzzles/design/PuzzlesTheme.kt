@@ -11,11 +11,19 @@ import androidx.compose.runtime.staticCompositionLocalOf
 
 val LocalPuzzleColors = staticCompositionLocalOf { LightPuzzleColors }
 
+/** The token set for a theme; High contrast has its own, with stronger lines and 7:1 text. */
+internal fun puzzleColors(dark: Boolean, highContrast: Boolean): PuzzleColors = when {
+    highContrast && dark -> HighContrastDarkPuzzleColors
+    highContrast -> HighContrastLightPuzzleColors
+    dark -> DarkPuzzleColors
+    else -> LightPuzzleColors
+}
+
 /** Material 3 theme fed only from generated tokens (no hard-coded colours). */
 @Composable
-fun PuzzlesTheme(dark: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
-    CompositionLocalProvider(LocalPuzzleColors provides if (dark) DarkPuzzleColors else LightPuzzleColors) {
-        MaterialTheme(colorScheme = colorScheme(dark), shapes = PuzzleShapes, typography = PuzzleTypography, content = content)
+fun PuzzlesTheme(dark: Boolean = isSystemInDarkTheme(), highContrast: Boolean = false, content: @Composable () -> Unit) {
+    CompositionLocalProvider(LocalPuzzleColors provides puzzleColors(dark, highContrast)) {
+        MaterialTheme(colorScheme = colorScheme(dark, highContrast), shapes = PuzzleShapes, typography = PuzzleTypography, content = content)
     }
 }
 
@@ -24,9 +32,9 @@ fun PuzzlesTheme(dark: Boolean = isSystemInDarkTheme(), content: @Composable () 
  * component's text colour by matching its background against these roles, so `errorContainer` and
  * `surfaceVariant` must not equal a surface colour.
  */
-internal fun colorScheme(dark: Boolean): ColorScheme {
-    val t = if (dark) DarkPuzzleColors else LightPuzzleColors
-    val other = if (dark) LightPuzzleColors else DarkPuzzleColors
+internal fun colorScheme(dark: Boolean, highContrast: Boolean = false): ColorScheme {
+    val t = puzzleColors(dark, highContrast)
+    val other = puzzleColors(!dark, highContrast)
     val base = if (dark) darkColorScheme() else lightColorScheme()
     return base.copy(
         primary = t.primary,

@@ -20,6 +20,7 @@
     <string name="settings_haptics">Vibration</string>
     <string name="settings_flag_warnings">Mines: highlight numbers with too many flags</string>
     <string name="settings_large_cells">Mines: large cells (zoomed in, pan to move)</string>
+    <string name="settings_high_contrast">High contrast (stronger text and lines)</string>
     <string name="settings_timer">Show timer</string>
     <string name="about_credit_libraries" translatable="false">Kotlin, Jetpack Compose, AndroidX, Hilt, Room, kotlinx: Apache-2.0</string>
     <string name="about_credit_font" translatable="false">Inter typeface: SIL Open Font Licence 1.1</string>

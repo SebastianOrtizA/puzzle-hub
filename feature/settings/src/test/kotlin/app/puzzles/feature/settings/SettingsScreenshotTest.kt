@@ -22,17 +22,21 @@ class SettingsScreenshotTest {
 
     @Test fun dark() = capture("settings_dark", dark = true) { Screen() }
 
+    @Test fun highContrastLight() = capture("settings_high_contrast_light", highContrast = true) { Screen() }
+
+    @Test fun highContrastDark() = capture("settings_high_contrast_dark", dark = true, highContrast = true) { Screen() }
+
     @Test fun largeText() = capture("settings_large_text", fontScale = 2f) { Screen() }
 
     @Composable
-    private fun Screen() = SettingsScreen(Settings(), onThemeChange = {}, onHapticsChange = {}, onFlagWarningsChange = {}, onLargeCellsChange = {}, onShowTimerChange = {}, backupOutcome = null, onExport = {}, onImport = {}, onAbout = {}, onBack = {})
+    private fun Screen() = SettingsScreen(Settings(), onThemeChange = {}, onHighContrastChange = {}, onHapticsChange = {}, onFlagWarningsChange = {}, onLargeCellsChange = {}, onShowTimerChange = {}, backupOutcome = null, onExport = {}, onImport = {}, onAbout = {}, onBack = {})
 
-    private fun capture(name: String, dark: Boolean = false, fontScale: Float = 1f, content: @Composable () -> Unit) {
+    private fun capture(name: String, dark: Boolean = false, highContrast: Boolean = false, fontScale: Float = 1f, content: @Composable () -> Unit) {
         RuntimeEnvironment.setFontScale(fontScale)
         // A small tolerance absorbs anti-aliasing differences between the recording machine and CI.
         val options = RoborazziOptions(compareOptions = RoborazziOptions.CompareOptions(changeThreshold = 0.01f))
         captureRoboImage("src/test/screenshots/$name.png", roborazziOptions = options) {
-            PuzzlesTheme(dark) { Surface { content() } }
+            PuzzlesTheme(dark, highContrast) { Surface { content() } }
         }
     }
 }

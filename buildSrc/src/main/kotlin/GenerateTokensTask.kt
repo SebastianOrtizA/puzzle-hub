@@ -31,7 +31,11 @@ abstract class GenerateTokensTask : DefaultTask() {
         val color = root.getValue("color") as Map<String, Any?>
         val light = flatten(color.getValue("light"))
         val dark = flatten(color.getValue("dark"))
-        check(light.keys == dark.keys) { "light and dark colour tokens differ: ${light.keys xor dark.keys}" }
+        val hcLight = flatten(color.getValue("highContrastLight"))
+        val hcDark = flatten(color.getValue("highContrastDark"))
+        for ((label, other) in listOf("dark" to dark, "highContrastLight" to hcLight, "highContrastDark" to hcDark)) {
+            check(light.keys == other.keys) { "light and $label colour tokens differ: ${light.keys xor other.keys}" }
+        }
 
         val out = StringBuilder()
         out.appendLine("// GENERATED from design/tokens/tokens.json by :core:designsystem:generateTokens. Do not edit.")
@@ -44,7 +48,12 @@ abstract class GenerateTokensTask : DefaultTask() {
         light.keys.forEach { out.appendLine("    val ${name(it)}: Color,") }
         out.appendLine(")")
         out.appendLine()
-        for ((label, map) in listOf("LightPuzzleColors" to light, "DarkPuzzleColors" to dark)) {
+        for ((label, map) in listOf(
+            "LightPuzzleColors" to light,
+            "DarkPuzzleColors" to dark,
+            "HighContrastLightPuzzleColors" to hcLight,
+            "HighContrastDarkPuzzleColors" to hcDark,
+        )) {
             out.appendLine("val $label = PuzzleColors(")
             map.forEach { (k, v) -> out.appendLine("    ${name(k)} = Color(0xFF${hex(v)}),") }
             out.appendLine(")")

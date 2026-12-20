@@ -22,6 +22,8 @@ enum class ThemeMode { SYSTEM, LIGHT, DARK }
 @Serializable
 data class Settings(
     val theme: ThemeMode = ThemeMode.SYSTEM,
+    /** Stronger text and board lines (7:1 text); works with light and dark. */
+    val highContrast: Boolean = false,
     val haptics: Boolean = true,
     val sounds: Boolean = false,
     /** Mines: mark opened numbers that have more flags around them than they count. */
@@ -38,6 +40,7 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
     val settings: Flow<Settings> = store.data.map { p ->
         Settings(
             theme = p[THEME]?.let { name -> ThemeMode.entries.firstOrNull { it.name == name } } ?: ThemeMode.SYSTEM,
+            highContrast = p[HIGH_CONTRAST] ?: false,
             haptics = p[HAPTICS] ?: true,
             sounds = p[SOUNDS] ?: false,
             flagWarnings = p[FLAG_WARNINGS] ?: false,
@@ -49,6 +52,10 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
 
     suspend fun setTheme(mode: ThemeMode) {
         store.edit { it[THEME] = mode.name }
+    }
+
+    suspend fun setHighContrast(enabled: Boolean) {
+        store.edit { it[HIGH_CONTRAST] = enabled }
     }
 
     suspend fun setHaptics(enabled: Boolean) {
@@ -75,6 +82,7 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
     suspend fun restore(s: Settings) {
         store.edit {
             it[THEME] = s.theme.name
+            it[HIGH_CONTRAST] = s.highContrast
             it[HAPTICS] = s.haptics
             it[SOUNDS] = s.sounds
             it[FLAG_WARNINGS] = s.flagWarnings
@@ -91,6 +99,7 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
     // Key names are part of the stored format: never rename.
     private companion object {
         val THEME = stringPreferencesKey("theme")
+        val HIGH_CONTRAST = booleanPreferencesKey("highContrast")
         val HAPTICS = booleanPreferencesKey("haptics")
         val SOUNDS = booleanPreferencesKey("sounds")
         val FLAG_WARNINGS = booleanPreferencesKey("flagWarnings")
