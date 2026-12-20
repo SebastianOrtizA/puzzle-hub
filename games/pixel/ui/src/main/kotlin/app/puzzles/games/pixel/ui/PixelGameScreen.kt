@@ -81,6 +81,7 @@ fun PixelGameScreen(
                 stringResource(R.string.pixel_help_3),
                 stringResource(R.string.pixel_help_4),
             ),
+            diagram = { PixelHowToDiagram() },
         ),
         hint = hintAction(!solved) {
             if (hint == null) {

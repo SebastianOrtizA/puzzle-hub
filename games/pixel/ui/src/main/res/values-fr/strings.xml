@@ -21,4 +21,5 @@
     <string name="pixel_help_2">Les suites sont séparées par au moins une case vide.</string>
     <string name="pixel_help_3">Touchez une case pour la remplir. Appuyez longuement pour barrer une case que vous savez vide.</string>
     <string name="pixel_help_4">Un indice s’estompe quand sa ligne est juste. L’aide montre où regarder d’abord, puis joue le coup.</string>
+    <string name="pixel_help_diagram">Un dessin de 4 par 4 avec ses indices : lignes 2, 3, 1 et 1 1 ; colonnes 1 1, 2, 2 et 1 1. Les carrés remplis montrent la solution.</string>
 </resources>

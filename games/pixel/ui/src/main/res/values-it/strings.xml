@@ -21,4 +21,5 @@
     <string name="pixel_help_2">Le sequenze sono separate da almeno una cella vuota.</string>
     <string name="pixel_help_3">Tocca una cella per riempirla. Tieni premuto per barrare una cella che sai vuota.</string>
     <string name="pixel_help_4">Un indizio si attenua quando la sua linea è giusta. Il suggerimento mostra dove guardare prima, poi fa la mossa.</string>
+    <string name="pixel_help_diagram">Un disegno 4 per 4 con i suoi indizi: righe 2, 3, 1 e 1 1; colonne 1 1, 2, 2 e 1 1. I quadrati pieni mostrano la soluzione.</string>
 </resources>

@@ -21,4 +21,5 @@
     <string name="pixel_help_2">Runs are separated by at least one empty cell.</string>
     <string name="pixel_help_3">Tap a cell to fill it. Touch and hold to cross out a cell you know is empty.</string>
     <string name="pixel_help_4">A clue dims when its line is right. Hint shows where to look first, then plays the move.</string>
+    <string name="pixel_help_diagram">A 4 by 4 picture with its clues: rows 2, 3, 1 and 1 1; columns 1 1, 2, 2 and 1 1. The filled squares show the solution.</string>
 </resources>

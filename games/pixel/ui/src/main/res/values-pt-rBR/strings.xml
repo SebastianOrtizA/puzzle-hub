@@ -21,4 +21,5 @@
     <string name="pixel_help_2">As sequências são separadas por pelo menos uma casa vazia.</string>
     <string name="pixel_help_3">Toque numa casa para preenchê-la. Mantenha pressionado para riscar uma casa que você sabe que está vazia.</string>
     <string name="pixel_help_4">Uma dica fica apagada quando sua linha está certa. A dica mostra onde olhar primeiro e depois faz a jogada.</string>
+    <string name="pixel_help_diagram">Um desenho de 4 por 4 com suas dicas: linhas 2, 3, 1 e 1 1; colunas 1 1, 2, 2 e 1 1. Os quadrados preenchidos mostram a solução.</string>
 </resources>

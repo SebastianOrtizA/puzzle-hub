@@ -35,6 +35,8 @@ class PixelScreenshotTest {
     @Config(sdk = [36], qualifiers = "w891dp-h411dp-xhdpi")
     @Test fun landscape() = capture("pixel_landscape") { Screen() }
 
+    @Test fun howToDiagram() = capture("pixel_how_to") { PixelHowToDiagram() }
+
     @Test fun largeText() = capture("pixel_large_text", fontScale = 2f) { Screen() }
 
     @Composable
