@@ -28,9 +28,14 @@ class TokenContrastTest {
         listOf(c.numberN1, c.numberN2, c.numberN3, c.numberN4, c.numberN5, c.numberN6, c.numberN7, c.numberN8).map { it to c.boardBg }
     }
 
+    /** Stars and crosses are drawn in the given-cell colour over every region tint. */
+    @Test fun regionTintsKeepCellMarksReadable() = check(TEXT, TEXT_HC) { c ->
+        listOf(c.regionR0, c.regionR1, c.regionR2, c.regionR3, c.regionR4, c.regionR5, c.regionR6, c.regionR7, c.regionR8, c.regionR9).map { c.cellGiven to it }
+    }
+
     /** Game colours are text on the Hub (the daily label) as well as a bar and a thumbnail. */
     @Test fun gameColoursAreReadableOnSurfaces() = check(TEXT, TEXT_HC) { c ->
-        listOf(c.gameSudoku, c.gameMines, c.gameMerge, c.gameSwitches, c.gameBinary, c.gamePixel, c.gameSolitaire).flatMap { fg -> listOf(c.surface, c.surfaceContainer).map { fg to it } }
+        listOf(c.gameSudoku, c.gameMines, c.gameMerge, c.gameSwitches, c.gameBinary, c.gamePixel, c.gameSolitaire, c.gameStars).flatMap { fg -> listOf(c.surface, c.surfaceContainer).map { fg to it } }
     }
 
     @Test fun majorBoardLinesStandOut() = check(MAJOR_LINE, MAJOR_LINE_HC) { listOf(it.boardLineMajor to it.boardBg) }

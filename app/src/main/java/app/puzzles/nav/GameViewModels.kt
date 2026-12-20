@@ -21,6 +21,11 @@ import app.puzzles.games.solitaire.SolitaireAction
 import app.puzzles.games.solitaire.SolitaireConfig
 import app.puzzles.games.solitaire.SolitaireEngine
 import app.puzzles.games.solitaire.SolitaireState
+import app.puzzles.games.stars.Difficulty as StarsDifficulty
+import app.puzzles.games.stars.StarsAction
+import app.puzzles.games.stars.StarsConfig
+import app.puzzles.games.stars.StarsEngine
+import app.puzzles.games.stars.StarsState
 import app.puzzles.games.merge.MergeAction
 import app.puzzles.games.merge.MergeConfig
 import app.puzzles.games.merge.MergeEngine
@@ -51,6 +56,7 @@ object GameTags {
     const val BINARY = "BIN"
     const val PIXEL = "PXL"
     const val SOLITAIRE = "SOL"
+    const val STARS = "STR"
 
     /** The game id a tag names, or null. */
     fun gameOf(tag: String): String? = when (tag) {
@@ -61,6 +67,7 @@ object GameTags {
         BINARY -> "binary"
         PIXEL -> "pixel"
         SOLITAIRE -> "solitaire"
+        STARS -> "stars"
         else -> null
     }
 }
@@ -243,4 +250,28 @@ class SolitaireViewModel @Inject constructor(
     stats: StatsRepository,
 ) : GameViewModel<SolitaireState, SolitaireAction, SolitaireConfig>(solitaireSpec, store, writer, hubStore, sessions, stats) {
     fun onNewGame(draw: SolitaireDraw) = onNewGame(draw.id)
+}
+
+private val StarsDifficulty.id get() = name.lowercase()
+
+private val starsSpec = GameSpec(
+    engine = StarsEngine,
+    difficultyOf = { state: StarsState -> state.difficulty.id },
+    configFor = { id -> StarsConfig(StarsDifficulty.entries.first { it.id == id }) },
+    defaultDifficulty = StarsDifficulty.EASY.id,
+    dailyDifficulty = StarsDifficulty.MEDIUM.id,
+    codeTag = GameTags.STARS,
+    difficulties = StarsDifficulty.entries.map { it.id },
+    thumbnail = ::starsThumbnail,
+)
+
+@HiltViewModel
+class StarsViewModel @Inject constructor(
+    store: SaveStore,
+    writer: SaveWriter,
+    hubStore: HubStore,
+    sessions: SessionStore,
+    stats: StatsRepository,
+) : GameViewModel<StarsState, StarsAction, StarsConfig>(starsSpec, store, writer, hubStore, sessions, stats) {
+    fun onNewGame(difficulty: StarsDifficulty) = onNewGame(difficulty.id)
 }

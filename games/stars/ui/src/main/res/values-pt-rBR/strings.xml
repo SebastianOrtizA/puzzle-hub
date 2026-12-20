@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stars_name">Estrelas</string>
+    <string name="stars_easy">Fácil 6×6</string>
+    <string name="stars_medium">Médio 8×8</string>
+    <string name="stars_hard">Difícil 10×10</string>
+    <string name="stars_solved_message">Resolvido!</string>
+    <string name="stars_a11y_summary">Tabuleiro de Estrelas, %1$d por %2$d, %3$d estrelas colocadas, %4$d em conflito</string>
+    <string name="stars_a11y_solved">Tabuleiro de Estrelas %1$d por %2$d, resolvido</string>
+    <string name="stars_a11y_cell_star">Linha %1$d, coluna %2$d, região %3$d, estrela</string>
+    <string name="stars_a11y_cell_star_conflict">Linha %1$d, coluna %2$d, região %3$d, estrela, conflito</string>
+    <string name="stars_a11y_cell_cross">Linha %1$d, coluna %2$d, região %3$d, sem estrela aqui</string>
+    <string name="stars_a11y_cell_empty">Linha %1$d, coluna %2$d, região %3$d, vazia</string>
+    <string name="stars_a11y_hinted">Destacada pela dica</string>
+    <string name="stars_a11y_hint_target">Dica: esta é a casa alvo</string>
+    <string name="stars_hint_wrong">Esta estrela está errada.</string>
+    <string name="stars_hint_place">Uma estrela vai aqui.</string>
+    <string name="stars_help_1">Coloque %1$d estrela(s) em cada linha, cada coluna e cada região colorida.</string>
+    <string name="stars_help_2">As estrelas nunca podem se tocar, nem na diagonal.</string>
+    <string name="stars_help_3">Toque numa casa para alternar entre vazia, cruz (sem estrela aqui) e estrela. As cruzes são só anotações.</string>
+    <string name="stars_help_4">A dica mostra onde olhar primeiro e depois faz a jogada.</string>
+    <string name="stars_help_diagram">Um tabuleiro 4 por 4 resolvido, com quatro regiões. Cada linha, coluna e região tem exatamente uma estrela e nenhuma se toca. As estrelas estão na linha 1 coluna 2, linha 2 coluna 4, linha 3 coluna 1 e linha 4 coluna 3.</string>
+    <string name="stars_tip_1">Comece pela menor região: ela tem menos lugares para a estrela.</string>
+    <string name="stars_tip_2">Cada estrela elimina as oito casas ao redor: ponha cruzes ali.</string>
+    <string name="stars_tip_3">Se uma região fica dentro de uma linha, nenhuma outra região pode pôr estrela nessa linha.</string>
+    <string name="stars_tip_4">Se duas regiões ocupam só duas linhas, essas linhas são delas: risque o resto dessas linhas.</string>
+    <string name="stars_tip_5">Conte cada linha e coluna: se sobrou uma única casa para a estrela, ela vai ali.</string>
+</resources>

@@ -68,6 +68,8 @@ dependencies {
     implementation(project(":games:binary:ui"))
     implementation(project(":games:solitaire:engine"))
     implementation(project(":games:solitaire:ui"))
+    implementation(project(":games:stars:engine"))
+    implementation(project(":games:stars:ui"))
     implementation(project(":games:pixel:engine"))
     implementation(project(":games:pixel:ui"))
     implementation(project(":games:sudoku:engine"))

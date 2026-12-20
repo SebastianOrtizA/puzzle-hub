@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stars_name">Étoiles</string>
+    <string name="stars_easy">Facile 6×6</string>
+    <string name="stars_medium">Moyen 8×8</string>
+    <string name="stars_hard">Difficile 10×10</string>
+    <string name="stars_solved_message">Résolu !</string>
+    <string name="stars_a11y_summary">Grille d’Étoiles, %1$d sur %2$d, %3$d étoiles placées, %4$d en conflit</string>
+    <string name="stars_a11y_solved">Grille d’Étoiles %1$d sur %2$d, résolue</string>
+    <string name="stars_a11y_cell_star">Ligne %1$d, colonne %2$d, région %3$d, étoile</string>
+    <string name="stars_a11y_cell_star_conflict">Ligne %1$d, colonne %2$d, région %3$d, étoile, conflit</string>
+    <string name="stars_a11y_cell_cross">Ligne %1$d, colonne %2$d, région %3$d, pas d’étoile ici</string>
+    <string name="stars_a11y_cell_empty">Ligne %1$d, colonne %2$d, région %3$d, vide</string>
+    <string name="stars_a11y_hinted">Mise en évidence par l’indice</string>
+    <string name="stars_a11y_hint_target">Indice : voici la case cible</string>
+    <string name="stars_hint_wrong">Cette étoile est fausse.</string>
+    <string name="stars_hint_place">Une étoile va ici.</string>
+    <string name="stars_help_1">Placez %1$d étoile(s) dans chaque ligne, chaque colonne et chaque région colorée.</string>
+    <string name="stars_help_2">Les étoiles ne peuvent jamais se toucher, même en diagonale.</string>
+    <string name="stars_help_3">Touchez une case pour passer de vide à croix (pas d’étoile ici) puis à étoile. Les croix ne sont que des notes.</string>
+    <string name="stars_help_4">L’indice montre où regarder d’abord, puis joue le coup.</string>
+    <string name="stars_help_diagram">Une grille 4 sur 4 résolue avec quatre régions. Chaque ligne, colonne et région contient exactement une étoile et aucune ne se touche. Les étoiles sont en ligne 1 colonne 2, ligne 2 colonne 4, ligne 3 colonne 1 et ligne 4 colonne 3.</string>
+    <string name="stars_tip_1">Commencez par la plus petite région : elle a le moins de places pour son étoile.</string>
+    <string name="stars_tip_2">Chaque étoile exclut les huit cases autour d’elle : mettez-y des croix.</string>
+    <string name="stars_tip_3">Si une région tient dans une seule ligne, aucune autre région ne peut y mettre d’étoile.</string>
+    <string name="stars_tip_4">Si deux régions n’occupent que deux lignes, ces lignes sont à elles : barrez le reste de ces lignes.</string>
+    <string name="stars_tip_5">Comptez chaque ligne et colonne : s’il ne reste qu’une case pour l’étoile, elle va là.</string>
+</resources>

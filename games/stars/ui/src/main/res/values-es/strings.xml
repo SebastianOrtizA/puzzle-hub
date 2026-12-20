@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stars_name">Estrellas</string>
+    <string name="stars_easy">Fácil 6×6</string>
+    <string name="stars_medium">Medio 8×8</string>
+    <string name="stars_hard">Difícil 10×10</string>
+    <string name="stars_solved_message">¡Resuelto!</string>
+    <string name="stars_a11y_summary">Tablero de Estrellas, %1$d por %2$d, %3$d estrellas puestas, %4$d en conflicto</string>
+    <string name="stars_a11y_solved">Tablero de Estrellas %1$d por %2$d, resuelto</string>
+    <string name="stars_a11y_cell_star">Fila %1$d, columna %2$d, región %3$d, estrella</string>
+    <string name="stars_a11y_cell_star_conflict">Fila %1$d, columna %2$d, región %3$d, estrella, conflicto</string>
+    <string name="stars_a11y_cell_cross">Fila %1$d, columna %2$d, región %3$d, aquí no hay estrella</string>
+    <string name="stars_a11y_cell_empty">Fila %1$d, columna %2$d, región %3$d, vacía</string>
+    <string name="stars_a11y_hinted">Resaltada por la pista</string>
+    <string name="stars_a11y_hint_target">Pista: esta es la casilla objetivo</string>
+    <string name="stars_hint_wrong">Esta estrella es incorrecta.</string>
+    <string name="stars_hint_place">Aquí va una estrella.</string>
+    <string name="stars_help_1">Pon %1$d estrella(s) en cada fila, cada columna y cada región de color.</string>
+    <string name="stars_help_2">Las estrellas nunca pueden tocarse, ni siquiera en diagonal.</string>
+    <string name="stars_help_3">Toca una casilla para pasar por vacía, cruz (aquí no hay estrella) y estrella. Las cruces son solo notas.</string>
+    <string name="stars_help_4">La pista muestra dónde mirar primero y luego hace la jugada.</string>
+    <string name="stars_help_diagram">Un tablero resuelto de 4 por 4 con cuatro regiones. Cada fila, columna y región tiene exactamente una estrella y ningunas dos se tocan. Las estrellas están en fila 1 columna 2, fila 2 columna 4, fila 3 columna 1 y fila 4 columna 3.</string>
+    <string name="stars_tip_1">Empieza por la región más pequeña: tiene menos sitios para su estrella.</string>
+    <string name="stars_tip_2">Cada estrella descarta las ocho casillas que la rodean: pon cruces ahí.</string>
+    <string name="stars_tip_3">Si una región queda dentro de una fila, ninguna otra región puede poner estrella en esa fila.</string>
+    <string name="stars_tip_4">Si dos regiones solo ocupan dos filas, esas filas son suyas: tacha el resto de esas filas.</string>
+    <string name="stars_tip_5">Cuenta cada fila y columna: si a una línea le queda una sola casilla para su estrella, ahí va.</string>
+</resources>

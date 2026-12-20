@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stars_name">Stelle</string>
+    <string name="stars_easy">Facile 6×6</string>
+    <string name="stars_medium">Medio 8×8</string>
+    <string name="stars_hard">Difficile 10×10</string>
+    <string name="stars_solved_message">Risolto!</string>
+    <string name="stars_a11y_summary">Griglia di Stelle, %1$d per %2$d, %3$d stelle messe, %4$d in conflitto</string>
+    <string name="stars_a11y_solved">Griglia di Stelle %1$d per %2$d, risolta</string>
+    <string name="stars_a11y_cell_star">Riga %1$d, colonna %2$d, regione %3$d, stella</string>
+    <string name="stars_a11y_cell_star_conflict">Riga %1$d, colonna %2$d, regione %3$d, stella, conflitto</string>
+    <string name="stars_a11y_cell_cross">Riga %1$d, colonna %2$d, regione %3$d, qui niente stella</string>
+    <string name="stars_a11y_cell_empty">Riga %1$d, colonna %2$d, regione %3$d, vuota</string>
+    <string name="stars_a11y_hinted">Evidenziata dal suggerimento</string>
+    <string name="stars_a11y_hint_target">Suggerimento: questa è la cella obiettivo</string>
+    <string name="stars_hint_wrong">Questa stella è sbagliata.</string>
+    <string name="stars_hint_place">Qui va una stella.</string>
+    <string name="stars_help_1">Metti %1$d stella/e in ogni riga, ogni colonna e ogni regione colorata.</string>
+    <string name="stars_help_2">Le stelle non possono mai toccarsi, nemmeno in diagonale.</string>
+    <string name="stars_help_3">Tocca una cella per passare da vuota a croce (qui niente stella) a stella. Le croci sono solo appunti.</string>
+    <string name="stars_help_4">Il suggerimento mostra dove guardare per primo, poi fa la mossa.</string>
+    <string name="stars_help_diagram">Una griglia 4 per 4 risolta con quattro regioni. Ogni riga, colonna e regione ha esattamente una stella e nessuna si tocca. Le stelle sono in riga 1 colonna 2, riga 2 colonna 4, riga 3 colonna 1 e riga 4 colonna 3.</string>
+    <string name="stars_tip_1">Parti dalla regione più piccola: ha meno posti per la sua stella.</string>
+    <string name="stars_tip_2">Ogni stella esclude le otto celle intorno: mettici delle croci.</string>
+    <string name="stars_tip_3">Se una regione sta dentro una sola riga, nessun’altra regione può mettere una stella in quella riga.</string>
+    <string name="stars_tip_4">Se due regioni occupano solo due righe, quelle righe sono loro: cancella il resto di quelle righe.</string>
+    <string name="stars_tip_5">Conta ogni riga e colonna: se resta una sola cella per la stella, va lì.</string>
+</resources>

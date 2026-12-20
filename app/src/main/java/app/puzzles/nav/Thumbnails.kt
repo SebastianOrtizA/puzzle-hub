@@ -2,6 +2,7 @@ package app.puzzles.nav
 
 import app.puzzles.data.Thumbnail
 import app.puzzles.games.binary.BinaryState
+import app.puzzles.games.stars.StarsState
 import app.puzzles.games.merge.MergeState
 import app.puzzles.games.mines.MinesState
 import app.puzzles.games.pixel.PixelState
@@ -75,3 +76,7 @@ internal fun solitaireThumbnail(state: SolitaireState): Thumbnail {
     }
     return Thumbnail(state.tableau.size, cells.toString())
 }
+
+/** Stars are marks; everything else is blank. */
+internal fun starsThumbnail(state: StarsState) =
+    Thumbnail(state.size, state.marks.joinToString("") { if (it == StarsState.STAR) "o" else "." })

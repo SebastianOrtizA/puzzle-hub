@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stars_name">Stars</string>
+    <string name="stars_easy">Easy 6×6</string>
+    <string name="stars_medium">Medium 8×8</string>
+    <string name="stars_hard">Hard 10×10</string>
+    <string name="stars_solved_message">Solved!</string>
+    <string name="stars_a11y_summary">Stars board, %1$d by %2$d, %3$d stars placed, %4$d conflicting</string>
+    <string name="stars_a11y_solved">Stars board %1$d by %2$d, solved</string>
+    <string name="stars_a11y_cell_star">Row %1$d, column %2$d, region %3$d, star</string>
+    <string name="stars_a11y_cell_star_conflict">Row %1$d, column %2$d, region %3$d, star, conflict</string>
+    <string name="stars_a11y_cell_cross">Row %1$d, column %2$d, region %3$d, no star here</string>
+    <string name="stars_a11y_cell_empty">Row %1$d, column %2$d, region %3$d, empty</string>
+    <string name="stars_a11y_hinted">Highlighted by the hint</string>
+    <string name="stars_a11y_hint_target">Hint: this is the target cell</string>
+    <string name="stars_hint_wrong">This star is wrong.</string>
+    <string name="stars_hint_place">A star belongs here.</string>
+    <string name="stars_help_1">Put %1$d star(s) in every row, every column and every coloured region.</string>
+    <string name="stars_help_2">Stars may never touch, not even diagonally.</string>
+    <string name="stars_help_3">Tap a cell to step through empty, a cross (no star here) and a star. Crosses are only notes.</string>
+    <string name="stars_help_4">Hint shows where to look first, then plays the move.</string>
+    <string name="stars_help_diagram">A solved 4 by 4 board with four regions. Each row, column and region holds exactly one star, and no two stars touch. Stars are in row 1 column 2, row 2 column 4, row 3 column 1 and row 4 column 3.</string>
+    <string name="stars_tip_1">Start with the smallest region: it has the fewest places for its star.</string>
+    <string name="stars_tip_2">Every star rules out the eight cells around it: put crosses there.</string>
+    <string name="stars_tip_3">If a region lies inside one row, no other region may put a star in that row.</string>
+    <string name="stars_tip_4">When two regions share only two rows, those rows are theirs: cross out the rest of those rows.</string>
+    <string name="stars_tip_5">Count each row and column: a line with one cell left for its star must get it.</string>
+</resources>
