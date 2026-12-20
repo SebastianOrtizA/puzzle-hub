@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.only
@@ -55,6 +56,8 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.takeOrElse
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import app.puzzles.core.designsystem.R as DesignR
@@ -111,7 +114,12 @@ fun GameScaffold(
     val landscape = config.screenWidthDp > config.screenHeightDp && config.screenHeightDp < LANDSCAPE_BELOW_DP
     Scaffold(
         modifier = modifier.fillMaxSize(),
-        topBar = { TopBar(title, level, chrome, onMenu = { menu = true }) },
+        topBar = {
+            Column {
+                TopBar(title, level, chrome, onMenu = { menu = true })
+                AccentBar(chrome.accent)
+            }
+        },
         bottomBar = { if (!landscape) BottomBar(shown, enabled = !chrome.busy) },
         snackbarHost = chrome.snackbars,
         containerColor = MaterialTheme.colorScheme.surface,
@@ -219,6 +227,13 @@ private fun Busy() {
     ) {
         CircularProgressIndicator()
     }
+}
+
+/** A thin line in the game's own colour: the name and the title say which game it is, the colour only helps the eye. */
+@Composable
+private fun AccentBar(accent: Color) {
+    val color = accent.takeOrElse { MaterialTheme.colorScheme.primary }
+    Box(Modifier.fillMaxWidth().height(3.dp).background(color))
 }
 
 @Composable

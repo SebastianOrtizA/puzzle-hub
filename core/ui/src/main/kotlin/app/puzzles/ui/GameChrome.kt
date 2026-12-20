@@ -1,6 +1,7 @@
 package app.puzzles.ui
 
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
 
 /** What every game screen gets from the app around its board; the defaults suit previews and tests. */
 class GameChrome(
@@ -34,6 +35,8 @@ class GameChrome(
     /** Shown in the menu. */
     val stats: @Composable () -> Unit = {},
     val snackbars: @Composable () -> Unit = {},
+    /** The colour of the thin bar under the top bar; unspecified uses the theme's primary. */
+    val accent: Color = Color.Unspecified,
 )
 
 /** Today's daily as far as it has got; [elapsedMs] is null where the game keeps no time. */

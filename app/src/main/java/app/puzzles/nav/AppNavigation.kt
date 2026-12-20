@@ -275,6 +275,7 @@ private fun <S : Any, A : Any> GameFrame(
                 dailyEpochDay = viewModel.archiveDay ?: java.time.LocalDate.now().toEpochDay().takeIf { viewModel.daily },
                 archived = viewModel.archiveDay != null,
             ),
+            accent = gameAccent(viewModel.gameId),
             helpSeen = viewModel.gameId in frame.helpSeen,
             onHelpSeen = { frame.onHelpSeen(viewModel.gameId) },
             onBack = frame.onBack,
@@ -314,5 +315,17 @@ private fun UndoNewGame(snackbars: SnackbarHostState, viewModel: GameViewModel<*
         if (offer == null) return@LaunchedEffect
         val result = snackbars.showSnackbar(message, undo, withDismissAction = true, duration = SnackbarDuration.Long)
         if (result == SnackbarResult.ActionPerformed) viewModel.undoNewGame() else viewModel.commitNewGame()
+    }
+}
+
+/** The game's own colour, from the same tokens as its Hub tile. */
+@Composable
+private fun gameAccent(gameId: String): androidx.compose.ui.graphics.Color {
+    val c = app.puzzles.design.LocalPuzzleColors.current
+    return when (gameId) {
+        "sudoku" -> c.gameSudoku
+        "mines" -> c.gameMines
+        "merge" -> c.gameMerge
+        else -> c.gameSwitches
     }
 }

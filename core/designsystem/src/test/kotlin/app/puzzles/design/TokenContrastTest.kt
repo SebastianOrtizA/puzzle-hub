@@ -28,6 +28,11 @@ class TokenContrastTest {
         listOf(c.numberN1, c.numberN2, c.numberN3, c.numberN4, c.numberN5, c.numberN6, c.numberN7, c.numberN8).map { it to c.boardBg }
     }
 
+    /** Game colours are text on the Hub (the daily label) as well as a bar and a thumbnail. */
+    @Test fun gameColoursAreReadableOnSurfaces() = check(TEXT, TEXT_HC) { c ->
+        listOf(c.gameSudoku, c.gameMines, c.gameMerge, c.gameSwitches).flatMap { fg -> listOf(c.surface, c.surfaceContainer).map { fg to it } }
+    }
+
     @Test fun majorBoardLinesStandOut() = check(MAJOR_LINE, MAJOR_LINE_HC) { listOf(it.boardLineMajor to it.boardBg) }
 
     @Test fun minorBoardLinesStandOut() = check(MINOR_LINE, MINOR_LINE_HC) { listOf(it.boardLineMinor to it.boardBg) }
