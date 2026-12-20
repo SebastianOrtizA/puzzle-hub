@@ -3,4 +3,6 @@
     <string name="app_name" translatable="false">Tinta</string>
     <string name="shortcut_continue">Continue %1$s</string>
     <string name="shortcut_daily">Daily %1$s</string>
+    <string name="widget_title">Today</string>
+    <string name="widget_description">Shows today\'s daily puzzles and opens them</string>
 </resources>

@@ -2,4 +2,6 @@
 <resources>
     <string name="shortcut_continue">Continuar %1$s</string>
     <string name="shortcut_daily">Diario %1$s</string>
+    <string name="widget_title">Hoy</string>
+    <string name="widget_description">Muestra los retos diarios de hoy y los abre</string>
 </resources>

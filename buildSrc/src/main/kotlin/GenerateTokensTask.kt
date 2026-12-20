@@ -71,8 +71,17 @@ abstract class GenerateTokensTask : DefaultTask() {
             "puzzle_icon_background" to light.getValue("primary"),
             "puzzle_icon_tile" to light.getValue("surface"),
             "puzzle_icon_accent" to dark.getValue("game.merge"),
+            "puzzle_widget_bg" to light.getValue("surfaceContainer"),
+            "puzzle_widget_text" to light.getValue("onSurface"),
+            "puzzle_widget_muted" to light.getValue("onSurfaceVariant"),
         )
-        writeColors("values-night", "puzzle_window" to dark.getValue("surface"))
+        writeColors(
+            "values-night",
+            "puzzle_window" to dark.getValue("surface"),
+            "puzzle_widget_bg" to dark.getValue("surfaceContainer"),
+            "puzzle_widget_text" to dark.getValue("onSurface"),
+            "puzzle_widget_muted" to dark.getValue("onSurfaceVariant"),
+        )
     }
 
     private fun writeColors(folder: String, vararg colors: Pair<String, String>) {

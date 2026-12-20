@@ -2,4 +2,6 @@
 <resources>
     <string name="shortcut_continue">Reprendre %1$s</string>
     <string name="shortcut_daily">Quotidien %1$s</string>
+    <string name="widget_title">Aujourd’hui</string>
+    <string name="widget_description">Affiche les défis du jour et les ouvre</string>
 </resources>

@@ -70,7 +70,9 @@ class ShortcutPublisher @Inject constructor(
 
     private fun publish() {
         val max = ShortcutManagerCompat.getMaxShortcutCountPerActivity(context).coerceAtMost(MAX_SHOWN)
-        val specs = shortcutSpecs(hubStore.read(), games, LocalDate.now().toEpochDay(), max)
+        val snapshot = hubStore.read()
+        DailyWidget.refresh(context, snapshot, games)
+        val specs = shortcutSpecs(snapshot, games, LocalDate.now().toEpochDay(), max)
         val shortcuts = specs.mapIndexed { rank, spec ->
             val name = context.getString(games.first { it.id == spec.gameId }.nameRes)
             val label = context.getString(if (spec.daily) R.string.shortcut_daily else R.string.shortcut_continue, name)
