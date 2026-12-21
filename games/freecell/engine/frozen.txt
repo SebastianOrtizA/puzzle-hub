@@ -1,0 +1,3 @@
+# Released generator folders: sha256 of every file, checked by scripts/check-frozen.sh (CI).
+# Never edit a listed file. A generator change is a new generators/vN+1 plus a DailySchedule cut-over.
+1a7d5a46c84fc5baf0aae6e0b7449a1e59a66689609510ad5966726af786901b  src/commonMain/kotlin/app/puzzles/games/freecell/generators/v1/FreecellGeneratorV1.kt

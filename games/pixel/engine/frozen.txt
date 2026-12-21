@@ -1,0 +1,4 @@
+# Released generator folders: sha256 of every file, checked by scripts/check-frozen.sh (CI).
+# Never edit a listed file. A generator change is a new generators/vN+1 plus a DailySchedule cut-over.
+4514e1c988a45b1d0b47d6f6c7a99ac4b55d952db2caf36c1acc11c7bda57844  src/commonMain/kotlin/app/puzzles/games/pixel/generators/v1/Lines.kt
+ace5ee7fe14e3ea279f6659f85312809a3ef09057ca4d7b0dd217b0f8586c33c  src/commonMain/kotlin/app/puzzles/games/pixel/generators/v1/PixelGeneratorV1.kt

@@ -1,0 +1,3 @@
+# Released generator folders: sha256 of every file, checked by scripts/check-frozen.sh (CI).
+# Never edit a listed file. A generator change is a new generators/vN+1 plus a DailySchedule cut-over.
+bd8a9ecd6bf4b1a228b4e74c547e8cf214c8ded608849f9a033cc7638f894c9d  src/commonMain/kotlin/app/puzzles/games/solitaire/generators/v1/SolitaireGeneratorV1.kt

@@ -1,0 +1,3 @@
+# Released generator folders: sha256 of every file, checked by scripts/check-frozen.sh (CI).
+# Never edit a listed file. A generator change is a new generators/vN+1 plus a DailySchedule cut-over.
+3ad5e4d4f24c9d31e51b0823850cde389006cd7c2138b60a0eba7106ba4f86c1  src/commonMain/kotlin/app/puzzles/games/stars/generators/v1/Rules.kt

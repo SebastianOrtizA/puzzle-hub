@@ -1,0 +1,4 @@
+# Released generator folders: sha256 of every file, checked by scripts/check-frozen.sh (CI).
+# Never edit a listed file. A generator change is a new generators/vN+1 plus a DailySchedule cut-over.
+22e2d95189955b0c06edee7041b620ff60829fae649a0d1095d64747e6bea0e7  src/commonMain/kotlin/app/puzzles/games/binary/generators/v1/BinaryGeneratorV1.kt
+08cfb8123d9e8455a91f5b664b97bf17b866a1a40fdfd4c0c793c2c30efe270a  src/commonMain/kotlin/app/puzzles/games/binary/generators/v1/Logic.kt
