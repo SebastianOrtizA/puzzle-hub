@@ -21,6 +21,11 @@ import app.puzzles.games.solitaire.SolitaireAction
 import app.puzzles.games.solitaire.SolitaireConfig
 import app.puzzles.games.solitaire.SolitaireEngine
 import app.puzzles.games.solitaire.SolitaireState
+import app.puzzles.games.codebreaker.CodeBreakerAction
+import app.puzzles.games.codebreaker.CodeBreakerConfig
+import app.puzzles.games.codebreaker.CodeBreakerEngine
+import app.puzzles.games.codebreaker.CodeBreakerState
+import app.puzzles.games.codebreaker.Difficulty as CodeBreakerDifficulty
 import app.puzzles.games.stars.Difficulty as StarsDifficulty
 import app.puzzles.games.stars.StarsAction
 import app.puzzles.games.stars.StarsConfig
@@ -63,6 +68,7 @@ object GameTags {
     const val SOLITAIRE = "SOL"
     const val STARS = "STR"
     const val FREECELL = "FRC"
+    const val CODEBREAKER = "CBR"
 
     /** The game id a tag names, or null. */
     fun gameOf(tag: String): String? = when (tag) {
@@ -75,6 +81,7 @@ object GameTags {
         SOLITAIRE -> "solitaire"
         STARS -> "stars"
         FREECELL -> "freecell"
+        CODEBREAKER -> "codebreaker"
         else -> null
     }
 }
@@ -305,4 +312,29 @@ class FreecellViewModel @Inject constructor(
     stats: StatsRepository,
 ) : GameViewModel<FreecellState, FreecellAction, FreecellConfig>(freecellSpec, store, writer, hubStore, sessions, stats) {
     fun onNewGame(cells: FreecellCells) = onNewGame(cells.id)
+}
+
+private val CodeBreakerDifficulty.id get() = name.lowercase()
+
+private val codeBreakerSpec = GameSpec(
+    engine = CodeBreakerEngine,
+    difficultyOf = { state: CodeBreakerState -> state.difficulty.id },
+    configFor = { id -> CodeBreakerConfig(CodeBreakerDifficulty.entries.first { it.id == id }) },
+    defaultDifficulty = CodeBreakerDifficulty.EASY.id,
+    dailyDifficulty = CodeBreakerDifficulty.MEDIUM.id,
+    codeTag = GameTags.CODEBREAKER,
+    difficulties = CodeBreakerDifficulty.entries.map { it.id },
+    isLost = { it.isLost },
+    thumbnail = ::codeBreakerThumbnail,
+)
+
+@HiltViewModel
+class CodeBreakerViewModel @Inject constructor(
+    store: SaveStore,
+    writer: SaveWriter,
+    hubStore: HubStore,
+    sessions: SessionStore,
+    stats: StatsRepository,
+) : GameViewModel<CodeBreakerState, CodeBreakerAction, CodeBreakerConfig>(codeBreakerSpec, store, writer, hubStore, sessions, stats) {
+    fun onNewGame(difficulty: CodeBreakerDifficulty) = onNewGame(difficulty.id)
 }

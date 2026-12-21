@@ -72,6 +72,8 @@ dependencies {
     implementation(project(":games:stars:ui"))
     implementation(project(":games:freecell:engine"))
     implementation(project(":games:freecell:ui"))
+    implementation(project(":games:codebreaker:engine"))
+    implementation(project(":games:codebreaker:ui"))
     implementation(project(":games:pixel:engine"))
     implementation(project(":games:pixel:ui"))
     implementation(project(":games:sudoku:engine"))

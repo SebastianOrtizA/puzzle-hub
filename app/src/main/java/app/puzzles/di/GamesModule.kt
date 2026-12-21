@@ -8,6 +8,9 @@ import app.puzzles.games.binary.ui.nameRes as binaryNameRes
 import app.puzzles.games.freecell.Cells as FreecellCells
 import app.puzzles.games.freecell.ui.R as FreecellR
 import app.puzzles.games.freecell.ui.nameRes as freecellNameRes
+import app.puzzles.games.codebreaker.Difficulty as CodeBreakerDifficulty
+import app.puzzles.games.codebreaker.ui.R as CodeBreakerR
+import app.puzzles.games.codebreaker.ui.nameRes as codeBreakerNameRes
 import app.puzzles.games.stars.Difficulty as StarsDifficulty
 import app.puzzles.games.stars.ui.R as StarsR
 import app.puzzles.games.stars.ui.nameRes as starsNameRes
@@ -105,6 +108,16 @@ object GamesModule {
         thumbnail = Thumbnail(width = 8, cells = "cx..cx.." + "cxx.cxx." + "cxxxcxxx" + "cxxxcxxx" + ".xxx.xxx"),
         accent = { it.gameFreecell },
         difficultyNames = FreecellCells.entries.associate { it.name.lowercase() to it.freecellNameRes },
+    )
+
+    @Provides @IntoSet
+    fun codeBreaker() = HubGame(
+        id = "codebreaker",
+        nameRes = CodeBreakerR.string.codebreaker_name,
+        sortOrder = 90,
+        thumbnail = Thumbnail(width = 4, cells = "cccc" + "xxxx" + "xxxx" + "xxxx" + "...." + "...."),
+        accent = { it.gameCodebreaker },
+        difficultyNames = CodeBreakerDifficulty.entries.associate { it.name.lowercase() to it.codeBreakerNameRes },
     )
 
     @Provides @IntoSet

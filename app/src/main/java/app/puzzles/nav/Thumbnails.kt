@@ -3,6 +3,7 @@ package app.puzzles.nav
 import app.puzzles.data.Thumbnail
 import app.puzzles.games.binary.BinaryState
 import app.puzzles.games.stars.StarsState
+import app.puzzles.games.codebreaker.CodeBreakerState
 import app.puzzles.games.freecell.FreecellState
 import app.puzzles.games.merge.MergeState
 import app.puzzles.games.mines.MinesState
@@ -90,4 +91,12 @@ internal fun freecellThumbnail(state: FreecellState): Thumbnail {
         for (pile in state.tableau.indices) cells.append(if (row < state.tableau[pile].size) 'x' else '.')
     }
     return Thumbnail(state.tableau.size, cells.toString())
+}
+
+/** The hidden code on the first row, then one row of pegs per guess. */
+internal fun codeBreakerThumbnail(state: CodeBreakerState): Thumbnail {
+    val pegs = state.difficulty.pegs
+    val cells = StringBuilder("c".repeat(pegs))
+    for (row in 0 until state.difficulty.maxGuesses) cells.append((if (row < state.guesses.size) "x" else ".").repeat(pegs))
+    return Thumbnail(pegs, cells.toString())
 }

@@ -45,6 +45,7 @@ import app.puzzles.games.binary.ui.BinaryGameScreen
 import app.puzzles.games.solitaire.ui.SolitaireGameScreen
 import app.puzzles.games.freecell.ui.FreecellGameScreen
 import app.puzzles.games.stars.ui.StarsGameScreen
+import app.puzzles.games.codebreaker.ui.CodeBreakerGameScreen
 import app.puzzles.games.pixel.ui.PixelGameScreen
 import app.puzzles.games.merge.ui.MergeGameScreen
 import app.puzzles.games.mines.ui.MinesGameScreen
@@ -135,6 +136,7 @@ fun AppNavigation(launch: app.puzzles.LaunchRequest?, onLaunchHandled: () -> Uni
                     "solitaire" -> SolitaireRoute(feedback, frame)
                     "stars" -> StarsRoute(feedback, frame)
                     "freecell" -> FreecellRoute(feedback, frame)
+                    "codebreaker" -> CodeBreakerRoute(feedback, frame)
                     else -> SwitchesRoute(feedback, frame)
                 }
             }
@@ -395,6 +397,7 @@ private fun gameAccent(gameId: String): androidx.compose.ui.graphics.Color {
         "solitaire" -> c.gameSolitaire
         "stars" -> c.gameStars
         "freecell" -> c.gameFreecell
+        "codebreaker" -> c.gameCodebreaker
         else -> c.gameSwitches
     }
 }
@@ -403,6 +406,19 @@ private fun gameAccent(gameId: String): androidx.compose.ui.graphics.Color {
 private fun PixelRoute(feedback: (List<GameEvent>) -> Unit, frame: FrameOptions, viewModel: PixelViewModel = hiltViewModel()) {
     GameFrame(viewModel, frame) { history, chrome ->
         PixelGameScreen(
+            history = history,
+            onHistoryChange = viewModel::onHistoryChange,
+            onNewGame = viewModel::onNewGame,
+            chrome = chrome,
+            onEvents = feedback,
+        )
+    }
+}
+
+@Composable
+private fun CodeBreakerRoute(feedback: (List<GameEvent>) -> Unit, frame: FrameOptions, viewModel: CodeBreakerViewModel = hiltViewModel()) {
+    GameFrame(viewModel, frame) { history, chrome ->
+        CodeBreakerGameScreen(
             history = history,
             onHistoryChange = viewModel::onHistoryChange,
             onNewGame = viewModel::onNewGame,

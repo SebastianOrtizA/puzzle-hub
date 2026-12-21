@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="codebreaker_name">Code Breaker</string>
+    <string name="codebreaker_easy">Easy 4 pegs</string>
+    <string name="codebreaker_medium">Medium 4 pegs, repeats</string>
+    <string name="codebreaker_hard">Hard 5 pegs</string>
+    <string name="codebreaker_guesses">Guesses</string>
+    <string name="codebreaker_submit">Check code</string>
+    <string name="codebreaker_clear">Clear row</string>
+    <string name="codebreaker_solved_message">Code cracked in %1$d!</string>
+    <string name="codebreaker_lost_message">Out of guesses. The code is shown at the top.</string>
+    <string name="codebreaker_hint_try">Try this code: it fits every clue so far.</string>
+    <string name="codebreaker_colour_0">Red circle</string>
+    <string name="codebreaker_colour_1">Orange square</string>
+    <string name="codebreaker_colour_2">Yellow triangle</string>
+    <string name="codebreaker_colour_3">Green diamond</string>
+    <string name="codebreaker_colour_4">Teal plus</string>
+    <string name="codebreaker_colour_5">Blue cross</string>
+    <string name="codebreaker_colour_6">Purple star</string>
+    <string name="codebreaker_colour_7">Pink ring</string>
+    <string name="codebreaker_a11y_summary">Code Breaker, code of %1$d pegs from %2$d colours, %3$d of %4$d guesses used</string>
+    <string name="codebreaker_a11y_cracked">Code cracked in %1$d guesses</string>
+    <string name="codebreaker_a11y_lost">Out of guesses after %1$d, code not cracked</string>
+    <string name="codebreaker_a11y_peg">Peg %1$d: %2$s</string>
+    <string name="codebreaker_a11y_row">Guess %1$d: %2$s. %3$d in the right place, %4$d in the wrong place</string>
+    <string name="codebreaker_a11y_secret">The code</string>
+    <string name="codebreaker_a11y_secret_hidden">The code is hidden</string>
+    <string name="codebreaker_a11y_slot_empty">Slot %1$d, empty</string>
+    <string name="codebreaker_a11y_slot_filled">Slot %1$d: %2$s. Tap to clear</string>
+    <string name="codebreaker_help_1">A hidden code of %1$d pegs is made from %2$d colours. Tap colours to fill a row, then check it.</string>
+    <string name="codebreaker_help_repeat">A colour may appear more than once in the code.</string>
+    <string name="codebreaker_help_norepeat">Every colour appears at most once in the code.</string>
+    <string name="codebreaker_help_3">A dark pin means one peg has the right colour in the right place. A ring means the right colour in the wrong place. The pins do not say which pegs they belong to.</string>
+    <string name="codebreaker_help_4">Crack the code in %1$d guesses. Hint suggests a code that fits every clue so far.</string>
+    <string name="codebreaker_help_diagram">A four-peg code is guessed twice. The first guess scores one dark pin and one ring. The second guess is the code and scores four dark pins.</string>
+    <string name="codebreaker_tip_1">Start with a guess that uses different colours, to learn which ones are in the code.</string>
+    <string name="codebreaker_tip_2">Every guess you make should still be possible: it must agree with all the pins so far.</string>
+    <string name="codebreaker_tip_3">No pins at all is good news: none of those colours is in the code.</string>
+    <string name="codebreaker_tip_4">Change one peg at a time and watch how the pins change.</string>
+    <string name="codebreaker_tip_5">Pins add up: dark pins plus rings tell how many of the guessed colours are in the code.</string>
+</resources>

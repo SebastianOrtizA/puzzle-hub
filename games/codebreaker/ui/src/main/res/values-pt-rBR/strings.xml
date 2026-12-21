@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="codebreaker_name">Code Breaker</string>
+    <string name="codebreaker_easy">Fácil 4 peças</string>
+    <string name="codebreaker_medium">Médio 4 peças, repetições</string>
+    <string name="codebreaker_hard">Difícil 5 peças</string>
+    <string name="codebreaker_guesses">Tentativas</string>
+    <string name="codebreaker_submit">Verificar código</string>
+    <string name="codebreaker_clear">Limpar linha</string>
+    <string name="codebreaker_solved_message">Código descoberto em %1$d!</string>
+    <string name="codebreaker_lost_message">Acabaram as tentativas. O código aparece no topo.</string>
+    <string name="codebreaker_hint_try">Tente este código: ele combina com todas as pistas até agora.</string>
+    <string name="codebreaker_colour_0">Círculo vermelho</string>
+    <string name="codebreaker_colour_1">Quadrado laranja</string>
+    <string name="codebreaker_colour_2">Triângulo amarelo</string>
+    <string name="codebreaker_colour_3">Losango verde</string>
+    <string name="codebreaker_colour_4">Mais turquesa</string>
+    <string name="codebreaker_colour_5">Cruz azul</string>
+    <string name="codebreaker_colour_6">Estrela roxa</string>
+    <string name="codebreaker_colour_7">Anel rosa</string>
+    <string name="codebreaker_a11y_summary">Code Breaker, código de %1$d peças com %2$d cores, %3$d de %4$d tentativas usadas</string>
+    <string name="codebreaker_a11y_cracked">Código descoberto em %1$d tentativas</string>
+    <string name="codebreaker_a11y_lost">Sem tentativas após %1$d, código não descoberto</string>
+    <string name="codebreaker_a11y_peg">Peça %1$d: %2$s</string>
+    <string name="codebreaker_a11y_row">Tentativa %1$d: %2$s. %3$d no lugar certo, %4$d no lugar errado</string>
+    <string name="codebreaker_a11y_secret">O código</string>
+    <string name="codebreaker_a11y_secret_hidden">O código está oculto</string>
+    <string name="codebreaker_a11y_slot_empty">Espaço %1$d, vazio</string>
+    <string name="codebreaker_a11y_slot_filled">Espaço %1$d: %2$s. Toque para limpar</string>
+    <string name="codebreaker_help_1">Um código oculto de %1$d peças é feito com %2$d cores. Toque nas cores para preencher uma linha e depois verifique.</string>
+    <string name="codebreaker_help_repeat">Uma cor pode aparecer mais de uma vez no código.</string>
+    <string name="codebreaker_help_norepeat">Cada cor aparece no máximo uma vez no código.</string>
+    <string name="codebreaker_help_3">Um pino escuro indica uma peça da cor certa no lugar certo. Um anel indica a cor certa no lugar errado. Os pinos não dizem a que peças se referem.</string>
+    <string name="codebreaker_help_4">Descubra o código em %1$d tentativas. A dica sugere um código que combina com todas as pistas até agora.</string>
+    <string name="codebreaker_help_diagram">Um código de quatro peças é tentado duas vezes. A primeira tentativa dá um pino escuro e um anel. A segunda é o código e dá quatro pinos escuros.</string>
+    <string name="codebreaker_tip_1">Comece com cores diferentes para saber quais estão no código.</string>
+    <string name="codebreaker_tip_2">Toda tentativa deve continuar possível: precisa concordar com todos os pinos anteriores.</string>
+    <string name="codebreaker_tip_3">Nenhum pino é boa notícia: nenhuma dessas cores está no código.</string>
+    <string name="codebreaker_tip_4">Mude uma peça por vez e observe os pinos.</string>
+    <string name="codebreaker_tip_5">Os pinos se somam: escuros mais anéis dizem quantas cores testadas estão no código.</string>
+</resources>

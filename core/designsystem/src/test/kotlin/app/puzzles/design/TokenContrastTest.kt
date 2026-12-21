@@ -33,9 +33,14 @@ class TokenContrastTest {
         listOf(c.regionR0, c.regionR1, c.regionR2, c.regionR3, c.regionR4, c.regionR5, c.regionR6, c.regionR7, c.regionR8, c.regionR9).map { c.cellGiven to it }
     }
 
+    /** Pegs carry a symbol in the given-cell colour. */
+    @Test fun pegsKeepSymbolsReadable() = check(TEXT, TEXT_HC) { c ->
+        listOf(c.pegP0, c.pegP1, c.pegP2, c.pegP3, c.pegP4, c.pegP5, c.pegP6, c.pegP7).map { c.cellGiven to it }
+    }
+
     /** Game colours are text on the Hub (the daily label) as well as a bar and a thumbnail. */
     @Test fun gameColoursAreReadableOnSurfaces() = check(TEXT, TEXT_HC) { c ->
-        listOf(c.gameSudoku, c.gameMines, c.gameMerge, c.gameSwitches, c.gameBinary, c.gamePixel, c.gameSolitaire, c.gameStars, c.gameFreecell).flatMap { fg -> listOf(c.surface, c.surfaceContainer).map { fg to it } }
+        listOf(c.gameSudoku, c.gameMines, c.gameMerge, c.gameSwitches, c.gameBinary, c.gamePixel, c.gameSolitaire, c.gameStars, c.gameFreecell, c.gameCodebreaker).flatMap { fg -> listOf(c.surface, c.surfaceContainer).map { fg to it } }
     }
 
     @Test fun majorBoardLinesStandOut() = check(MAJOR_LINE, MAJOR_LINE_HC) { listOf(it.boardLineMajor to it.boardBg) }

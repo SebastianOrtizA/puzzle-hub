@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="codebreaker_name">Code Breaker</string>
+    <string name="codebreaker_easy">Facile 4 pions</string>
+    <string name="codebreaker_medium">Moyen 4 pions, doublons</string>
+    <string name="codebreaker_hard">Difficile 5 pions</string>
+    <string name="codebreaker_guesses">Essais</string>
+    <string name="codebreaker_submit">Vérifier le code</string>
+    <string name="codebreaker_clear">Effacer la ligne</string>
+    <string name="codebreaker_solved_message">Code trouvé en %1$d !</string>
+    <string name="codebreaker_lost_message">Plus d’essais. Le code est affiché en haut.</string>
+    <string name="codebreaker_hint_try">Essayez ce code : il correspond à tous les indices jusqu’ici.</string>
+    <string name="codebreaker_colour_0">Cercle rouge</string>
+    <string name="codebreaker_colour_1">Carré orange</string>
+    <string name="codebreaker_colour_2">Triangle jaune</string>
+    <string name="codebreaker_colour_3">Losange vert</string>
+    <string name="codebreaker_colour_4">Plus turquoise</string>
+    <string name="codebreaker_colour_5">Croix bleue</string>
+    <string name="codebreaker_colour_6">Étoile violette</string>
+    <string name="codebreaker_colour_7">Anneau rose</string>
+    <string name="codebreaker_a11y_summary">Code Breaker, code de %1$d pions parmi %2$d couleurs, %3$d essais sur %4$d utilisés</string>
+    <string name="codebreaker_a11y_cracked">Code trouvé en %1$d essais</string>
+    <string name="codebreaker_a11y_lost">Plus d’essais après %1$d, code non trouvé</string>
+    <string name="codebreaker_a11y_peg">Pion %1$d : %2$s</string>
+    <string name="codebreaker_a11y_row">Essai %1$d : %2$s. %3$d bien placés, %4$d mal placés</string>
+    <string name="codebreaker_a11y_secret">Le code</string>
+    <string name="codebreaker_a11y_secret_hidden">Le code est caché</string>
+    <string name="codebreaker_a11y_slot_empty">Emplacement %1$d, vide</string>
+    <string name="codebreaker_a11y_slot_filled">Emplacement %1$d : %2$s. Touchez pour effacer</string>
+    <string name="codebreaker_help_1">Un code caché de %1$d pions est formé de %2$d couleurs. Touchez des couleurs pour remplir une ligne, puis vérifiez-la.</string>
+    <string name="codebreaker_help_repeat">Une couleur peut apparaître plusieurs fois dans le code.</string>
+    <string name="codebreaker_help_norepeat">Chaque couleur apparaît au plus une fois dans le code.</string>
+    <string name="codebreaker_help_3">Une fiche sombre indique un pion de la bonne couleur au bon endroit. Un anneau indique la bonne couleur au mauvais endroit. Les fiches ne disent pas à quels pions elles se rapportent.</string>
+    <string name="codebreaker_help_4">Trouvez le code en %1$d essais. L’indice propose un code qui correspond à tous les indices jusqu’ici.</string>
+    <string name="codebreaker_help_diagram">Un code de quatre pions est essayé deux fois. Le premier essai donne une fiche sombre et un anneau. Le second est le code et donne quatre fiches sombres.</string>
+    <string name="codebreaker_tip_1">Commencez avec des couleurs différentes pour savoir lesquelles sont dans le code.</string>
+    <string name="codebreaker_tip_2">Chaque essai doit rester possible : il doit s’accorder avec toutes les fiches précédentes.</string>
+    <string name="codebreaker_tip_3">Aucune fiche est une bonne nouvelle : aucune de ces couleurs n’est dans le code.</string>
+    <string name="codebreaker_tip_4">Changez un seul pion à la fois et observez les fiches.</string>
+    <string name="codebreaker_tip_5">Les fiches s’additionnent : sombres plus anneaux donnent le nombre de couleurs essayées présentes dans le code.</string>
+</resources>

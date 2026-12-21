@@ -1,0 +1,3 @@
+# Released generator folders: sha256 of every file, checked by scripts/check-frozen.sh (CI).
+# Never edit a listed file. A generator change is a new generators/vN+1 plus a DailySchedule cut-over.
+5cfb332580d5cdf6e9cd374c50f5ed941874589ba631b32c5eedfdd2aecbf69b  src/commonMain/kotlin/app/puzzles/games/codebreaker/generators/v1/CodeGeneratorV1.kt

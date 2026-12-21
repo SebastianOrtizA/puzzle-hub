@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="codebreaker_name">Code Breaker</string>
+    <string name="codebreaker_easy">Facile 4 pedine</string>
+    <string name="codebreaker_medium">Medio 4 pedine, ripetizioni</string>
+    <string name="codebreaker_hard">Difficile 5 pedine</string>
+    <string name="codebreaker_guesses">Tentativi</string>
+    <string name="codebreaker_submit">Controlla il codice</string>
+    <string name="codebreaker_clear">Cancella la riga</string>
+    <string name="codebreaker_solved_message">Codice scoperto in %1$d!</string>
+    <string name="codebreaker_lost_message">Tentativi finiti. Il codice è mostrato in alto.</string>
+    <string name="codebreaker_hint_try">Prova questo codice: è coerente con tutti gli indizi finora.</string>
+    <string name="codebreaker_colour_0">Cerchio rosso</string>
+    <string name="codebreaker_colour_1">Quadrato arancione</string>
+    <string name="codebreaker_colour_2">Triangolo giallo</string>
+    <string name="codebreaker_colour_3">Rombo verde</string>
+    <string name="codebreaker_colour_4">Più turchese</string>
+    <string name="codebreaker_colour_5">Croce blu</string>
+    <string name="codebreaker_colour_6">Stella viola</string>
+    <string name="codebreaker_colour_7">Anello rosa</string>
+    <string name="codebreaker_a11y_summary">Code Breaker, codice di %1$d pedine tra %2$d colori, %3$d tentativi su %4$d usati</string>
+    <string name="codebreaker_a11y_cracked">Codice scoperto in %1$d tentativi</string>
+    <string name="codebreaker_a11y_lost">Tentativi finiti dopo %1$d, codice non scoperto</string>
+    <string name="codebreaker_a11y_peg">Pedina %1$d: %2$s</string>
+    <string name="codebreaker_a11y_row">Tentativo %1$d: %2$s. %3$d al posto giusto, %4$d al posto sbagliato</string>
+    <string name="codebreaker_a11y_secret">Il codice</string>
+    <string name="codebreaker_a11y_secret_hidden">Il codice è nascosto</string>
+    <string name="codebreaker_a11y_slot_empty">Posto %1$d, vuoto</string>
+    <string name="codebreaker_a11y_slot_filled">Posto %1$d: %2$s. Tocca per cancellare</string>
+    <string name="codebreaker_help_1">Un codice nascosto di %1$d pedine è formato da %2$d colori. Tocca i colori per riempire una riga, poi controllala.</string>
+    <string name="codebreaker_help_repeat">Un colore può comparire più di una volta nel codice.</string>
+    <string name="codebreaker_help_norepeat">Ogni colore compare al massimo una volta nel codice.</string>
+    <string name="codebreaker_help_3">Un segnaposto scuro indica una pedina del colore giusto al posto giusto. Un anello indica il colore giusto al posto sbagliato. I segnaposto non dicono a quali pedine si riferiscono.</string>
+    <string name="codebreaker_help_4">Scopri il codice in %1$d tentativi. L’aiuto propone un codice coerente con tutti gli indizi finora.</string>
+    <string name="codebreaker_help_diagram">Un codice di quattro pedine viene tentato due volte. Il primo tentativo dà un segnaposto scuro e un anello. Il secondo è il codice e dà quattro segnaposto scuri.</string>
+    <string name="codebreaker_tip_1">Comincia con colori diversi per capire quali sono nel codice.</string>
+    <string name="codebreaker_tip_2">Ogni tentativo deve restare possibile: deve concordare con tutti i segnaposto precedenti.</string>
+    <string name="codebreaker_tip_3">Nessun segnaposto è una buona notizia: nessuno di quei colori è nel codice.</string>
+    <string name="codebreaker_tip_4">Cambia una sola pedina alla volta e osserva i segnaposto.</string>
+    <string name="codebreaker_tip_5">I segnaposto si sommano: scuri più anelli dicono quanti colori provati sono nel codice.</string>
+</resources>

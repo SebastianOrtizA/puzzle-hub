@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="codebreaker_name">Code Breaker</string>
+    <string name="codebreaker_easy">Fácil 4 fichas</string>
+    <string name="codebreaker_medium">Medio 4 fichas, con repetidos</string>
+    <string name="codebreaker_hard">Difícil 5 fichas</string>
+    <string name="codebreaker_guesses">Intentos</string>
+    <string name="codebreaker_submit">Comprobar código</string>
+    <string name="codebreaker_clear">Borrar fila</string>
+    <string name="codebreaker_solved_message">¡Código descifrado en %1$d!</string>
+    <string name="codebreaker_lost_message">Sin intentos. El código se muestra arriba.</string>
+    <string name="codebreaker_hint_try">Prueba este código: encaja con todas las pistas hasta ahora.</string>
+    <string name="codebreaker_colour_0">Círculo rojo</string>
+    <string name="codebreaker_colour_1">Cuadrado naranja</string>
+    <string name="codebreaker_colour_2">Triángulo amarillo</string>
+    <string name="codebreaker_colour_3">Rombo verde</string>
+    <string name="codebreaker_colour_4">Más turquesa</string>
+    <string name="codebreaker_colour_5">Cruz azul</string>
+    <string name="codebreaker_colour_6">Estrella morada</string>
+    <string name="codebreaker_colour_7">Anillo rosa</string>
+    <string name="codebreaker_a11y_summary">Code Breaker, código de %1$d fichas con %2$d colores, %3$d de %4$d intentos usados</string>
+    <string name="codebreaker_a11y_cracked">Código descifrado en %1$d intentos</string>
+    <string name="codebreaker_a11y_lost">Sin intentos tras %1$d, código no descifrado</string>
+    <string name="codebreaker_a11y_peg">Ficha %1$d: %2$s</string>
+    <string name="codebreaker_a11y_row">Intento %1$d: %2$s. %3$d en su sitio, %4$d en otro sitio</string>
+    <string name="codebreaker_a11y_secret">El código</string>
+    <string name="codebreaker_a11y_secret_hidden">El código está oculto</string>
+    <string name="codebreaker_a11y_slot_empty">Hueco %1$d, vacío</string>
+    <string name="codebreaker_a11y_slot_filled">Hueco %1$d: %2$s. Toca para borrar</string>
+    <string name="codebreaker_help_1">Un código oculto de %1$d fichas se forma con %2$d colores. Toca colores para llenar una fila y luego compruébala.</string>
+    <string name="codebreaker_help_repeat">Un color puede aparecer más de una vez en el código.</string>
+    <string name="codebreaker_help_norepeat">Cada color aparece como mucho una vez en el código.</string>
+    <string name="codebreaker_help_3">Una clavija oscura indica una ficha del color correcto en su sitio. Un anillo indica el color correcto en otro sitio. Las clavijas no dicen a qué fichas corresponden.</string>
+    <string name="codebreaker_help_4">Descifra el código en %1$d intentos. La pista sugiere un código que encaja con todas las pistas hasta ahora.</string>
+    <string name="codebreaker_help_diagram">Se intenta dos veces un código de cuatro fichas. El primer intento da una clavija oscura y un anillo. El segundo es el código y da cuatro clavijas oscuras.</string>
+    <string name="codebreaker_tip_1">Empieza con colores distintos para saber cuáles están en el código.</string>
+    <string name="codebreaker_tip_2">Cada intento debe seguir siendo posible: tiene que coincidir con todas las clavijas anteriores.</string>
+    <string name="codebreaker_tip_3">Ninguna clavija es buena noticia: ninguno de esos colores está en el código.</string>
+    <string name="codebreaker_tip_4">Cambia una sola ficha cada vez y observa cómo cambian las clavijas.</string>
+    <string name="codebreaker_tip_5">Las clavijas se suman: oscuras más anillos dicen cuántos colores probados están en el código.</string>
+</resources>
