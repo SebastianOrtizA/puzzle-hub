@@ -4,6 +4,7 @@ import app.puzzles.data.Thumbnail
 import app.puzzles.games.binary.BinaryState
 import app.puzzles.games.stars.StarsState
 import app.puzzles.games.codebreaker.CodeBreakerState
+import app.puzzles.games.killer.KillerState
 import app.puzzles.games.freecell.FreecellState
 import app.puzzles.games.merge.MergeState
 import app.puzzles.games.mines.MinesState
@@ -99,4 +100,16 @@ internal fun codeBreakerThumbnail(state: CodeBreakerState): Thumbnail {
     val cells = StringBuilder("c".repeat(pegs))
     for (row in 0 until state.difficulty.maxGuesses) cells.append((if (row < state.guesses.size) "x" else ".").repeat(pegs))
     return Thumbnail(pegs, cells.toString())
+}
+
+/** Givens (cages of one cell) are marks, entries are lighter marks. */
+internal fun killerThumbnail(state: KillerState): Thumbnail {
+    val cells = CharArray(state.values.size) {
+        when {
+            state.givens[it] != 0 -> 'o'
+            state.values[it] != 0 -> 'x'
+            else -> '.'
+        }
+    }
+    return Thumbnail(SUDOKU_SIDE, String(cells), block = SUDOKU_BOX)
 }

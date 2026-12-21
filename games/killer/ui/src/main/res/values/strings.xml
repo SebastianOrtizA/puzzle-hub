@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="killer_name">Killer Sudoku</string>
+    <string name="killer_easy">Easy</string>
+    <string name="killer_medium">Medium</string>
+    <string name="killer_hard">Hard</string>
+    <string name="killer_notes">Notes</string>
+    <string name="killer_erase">Erase</string>
+    <string name="killer_solved_message">Solved!</string>
+    <string name="killer_a11y_summary">Killer Sudoku board, %1$d of %2$d filled, %3$d conflicting</string>
+    <string name="killer_a11y_solved">Killer Sudoku board, solved</string>
+    <string name="killer_a11y_cell_given">Row %1$d, column %2$d, %3$d, given</string>
+    <string name="killer_a11y_cell_filled">Row %1$d, column %2$d, %3$d, cage sum %4$d</string>
+    <string name="killer_a11y_cell_conflict">Row %1$d, column %2$d, %3$d, cage sum %4$d, conflict</string>
+    <string name="killer_a11y_cell_empty">Row %1$d, column %2$d, empty, cage sum %3$d</string>
+    <string name="killer_a11y_cell_notes">Row %1$d, column %2$d, cage sum %3$d, notes %4$s</string>
+    <string name="killer_a11y_hinted">Highlighted by the hint</string>
+    <string name="killer_a11y_hint_target">Hint: this is the target cell</string>
+    <string name="killer_hint_wrong">This digit is wrong.</string>
+    <string name="killer_hint_single">Only one digit fits this cell: check its row, column, box and cage.</string>
+    <string name="killer_hint_next">This cage is a good place to look: what digits can add up to its sum?</string>
+    <string name="killer_help_1">Fill the grid so that every row, column and 3×3 box holds the digits 1 to 9 once.</string>
+    <string name="killer_help_2">The dashed outlines are cages. The small number is the sum of the digits in the cage, and a digit never repeats inside a cage.</string>
+    <string name="killer_help_3">A cage of one cell is already filled in for you.</string>
+    <string name="killer_help_4">Select a cell, then tap a digit. Turn on Notes to pencil in the digits a cell could be.</string>
+    <string name="killer_help_5">Hint shows where to look, then plays the move. Press and hold a digit to lock it, then tap cells to fill them.</string>
+    <string name="killer_help_diagram">A cage of two cells with the sum 3. The only digits that fit are 1 and 2.</string>
+    <string name="killer_a11y_digit">%1$d, %2$d left</string>
+    <string name="killer_a11y_digit_locked">%1$d, locked, %2$d left</string>
+    <string name="killer_lock_digit">Lock digit</string>
+    <string name="killer_tip_1">Learn the short sums: a cage of two cells adding to 3 must be 1 and 2, and one adding to 17 must be 8 and 9.</string>
+    <string name="killer_tip_2">Add up the cages that fill a whole row, column or box: they must total 45.</string>
+    <string name="killer_tip_3">If a cage can only hold a few digit sets, notes help: mark only the digits that can reach the sum.</string>
+    <string name="killer_tip_4">A digit cannot repeat in a cage, so a three-cell cage with the sum 6 is exactly 1, 2 and 3.</string>
+    <string name="killer_tip_5">A cage that passes its sum or does not reach it is marked as a conflict: undo back to before the mistake.</string>
+</resources>

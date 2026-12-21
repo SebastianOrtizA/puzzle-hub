@@ -10,6 +10,9 @@ import app.puzzles.games.freecell.ui.R as FreecellR
 import app.puzzles.games.freecell.ui.nameRes as freecellNameRes
 import app.puzzles.games.codebreaker.Difficulty as CodeBreakerDifficulty
 import app.puzzles.games.codebreaker.ui.R as CodeBreakerR
+import app.puzzles.games.killer.Difficulty as KillerDifficulty
+import app.puzzles.games.killer.ui.R as KillerR
+import app.puzzles.games.killer.ui.nameRes as killerNameRes
 import app.puzzles.games.codebreaker.ui.nameRes as codeBreakerNameRes
 import app.puzzles.games.stars.Difficulty as StarsDifficulty
 import app.puzzles.games.stars.ui.R as StarsR
@@ -49,6 +52,16 @@ object GamesModule {
         thumbnail = Thumbnail(width = 9, cells = SUDOKU_SAMPLE, block = 3),
         accent = { it.gameSudoku },
         difficultyNames = Difficulty.entries.associate { it.name.lowercase() to it.nameRes },
+    )
+
+    @Provides @IntoSet
+    fun killer() = HubGame(
+        id = "killer",
+        nameRes = KillerR.string.killer_name,
+        sortOrder = 15,
+        thumbnail = Thumbnail(width = 9, cells = SUDOKU_SAMPLE, block = 3),
+        accent = { it.gameKiller },
+        difficultyNames = KillerDifficulty.entries.associate { it.name.lowercase() to it.killerNameRes },
     )
 
     @Provides @IntoSet

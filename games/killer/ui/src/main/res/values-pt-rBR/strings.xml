@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="killer_name">Killer Sudoku</string>
+    <string name="killer_easy">Fácil</string>
+    <string name="killer_medium">Médio</string>
+    <string name="killer_hard">Difícil</string>
+    <string name="killer_notes">Notas</string>
+    <string name="killer_erase">Apagar</string>
+    <string name="killer_solved_message">Resolvido!</string>
+    <string name="killer_a11y_summary">Tabuleiro Killer Sudoku, %1$d de %2$d preenchidas, %3$d em conflito</string>
+    <string name="killer_a11y_solved">Tabuleiro Killer Sudoku, resolvido</string>
+    <string name="killer_a11y_cell_given">Linha %1$d, coluna %2$d, %3$d, dado</string>
+    <string name="killer_a11y_cell_filled">Linha %1$d, coluna %2$d, %3$d, soma da gaiola %4$d</string>
+    <string name="killer_a11y_cell_conflict">Linha %1$d, coluna %2$d, %3$d, soma da gaiola %4$d, conflito</string>
+    <string name="killer_a11y_cell_empty">Linha %1$d, coluna %2$d, vazia, soma da gaiola %3$d</string>
+    <string name="killer_a11y_cell_notes">Linha %1$d, coluna %2$d, soma da gaiola %3$d, notas %4$s</string>
+    <string name="killer_a11y_hinted">Destacada pela dica</string>
+    <string name="killer_a11y_hint_target">Dica: esta é a célula alvo</string>
+    <string name="killer_hint_wrong">Este dígito está errado.</string>
+    <string name="killer_hint_single">Só um dígito cabe nesta célula: veja sua linha, coluna, bloco e gaiola.</string>
+    <string name="killer_hint_next">Esta gaiola é um bom lugar para olhar: quais dígitos podem dar a sua soma?</string>
+    <string name="killer_help_1">Preencha a grade de modo que cada linha, coluna e bloco 3×3 tenha os dígitos de 1 a 9 uma vez.</string>
+    <string name="killer_help_2">Os contornos tracejados são gaiolas. O número pequeno é a soma dos dígitos da gaiola, e um dígito não se repete dentro de uma gaiola.</string>
+    <string name="killer_help_3">Uma gaiola de uma única célula já vem preenchida.</string>
+    <string name="killer_help_4">Selecione uma célula e toque em um dígito. Ative Notas para anotar os dígitos possíveis de uma célula.</string>
+    <string name="killer_help_5">A dica mostra onde olhar e depois faz a jogada. Mantenha um dígito pressionado para travá-lo e toque nas células para preenchê-las.</string>
+    <string name="killer_help_diagram">Uma gaiola de duas células com soma 3. Os únicos dígitos possíveis são 1 e 2.</string>
+    <string name="killer_a11y_digit">%1$d, faltam %2$d</string>
+    <string name="killer_a11y_digit_locked">%1$d, travado, faltam %2$d</string>
+    <string name="killer_lock_digit">Travar dígito</string>
+    <string name="killer_tip_1">Aprenda as somas curtas: duas células com soma 3 são 1 e 2, e com soma 17 são 8 e 9.</string>
+    <string name="killer_tip_2">Some as gaiolas que preenchem uma linha, coluna ou bloco inteiro: o total é 45.</string>
+    <string name="killer_tip_3">Se uma gaiola admite poucos conjuntos de dígitos, use notas: marque só os dígitos que podem alcançar a soma.</string>
+    <string name="killer_tip_4">Um dígito não se repete numa gaiola: três células com soma 6 são exatamente 1, 2 e 3.</string>
+    <string name="killer_tip_5">Uma gaiola que passa da soma ou não chega a ela é marcada como conflito: desfaça até antes do erro.</string>
+</resources>

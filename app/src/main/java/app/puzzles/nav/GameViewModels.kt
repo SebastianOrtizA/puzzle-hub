@@ -26,6 +26,11 @@ import app.puzzles.games.codebreaker.CodeBreakerConfig
 import app.puzzles.games.codebreaker.CodeBreakerEngine
 import app.puzzles.games.codebreaker.CodeBreakerState
 import app.puzzles.games.codebreaker.Difficulty as CodeBreakerDifficulty
+import app.puzzles.games.killer.Difficulty as KillerDifficulty
+import app.puzzles.games.killer.KillerAction
+import app.puzzles.games.killer.KillerConfig
+import app.puzzles.games.killer.KillerEngine
+import app.puzzles.games.killer.KillerState
 import app.puzzles.games.stars.Difficulty as StarsDifficulty
 import app.puzzles.games.stars.StarsAction
 import app.puzzles.games.stars.StarsConfig
@@ -69,6 +74,7 @@ object GameTags {
     const val STARS = "STR"
     const val FREECELL = "FRC"
     const val CODEBREAKER = "CBR"
+    const val KILLER = "KIL"
 
     /** The game id a tag names, or null. */
     fun gameOf(tag: String): String? = when (tag) {
@@ -82,6 +88,7 @@ object GameTags {
         STARS -> "stars"
         FREECELL -> "freecell"
         CODEBREAKER -> "codebreaker"
+        KILLER -> "killer"
         else -> null
     }
 }
@@ -337,4 +344,28 @@ class CodeBreakerViewModel @Inject constructor(
     stats: StatsRepository,
 ) : GameViewModel<CodeBreakerState, CodeBreakerAction, CodeBreakerConfig>(codeBreakerSpec, store, writer, hubStore, sessions, stats) {
     fun onNewGame(difficulty: CodeBreakerDifficulty) = onNewGame(difficulty.id)
+}
+
+private val KillerDifficulty.id get() = name.lowercase()
+
+private val killerSpec = GameSpec(
+    engine = KillerEngine,
+    difficultyOf = { state: KillerState -> state.difficulty.id },
+    configFor = { id -> KillerConfig(KillerDifficulty.entries.first { it.id == id }) },
+    defaultDifficulty = KillerDifficulty.EASY.id,
+    dailyDifficulty = KillerDifficulty.MEDIUM.id,
+    codeTag = GameTags.KILLER,
+    difficulties = KillerDifficulty.entries.map { it.id },
+    thumbnail = ::killerThumbnail,
+)
+
+@HiltViewModel
+class KillerViewModel @Inject constructor(
+    store: SaveStore,
+    writer: SaveWriter,
+    hubStore: HubStore,
+    sessions: SessionStore,
+    stats: StatsRepository,
+) : GameViewModel<KillerState, KillerAction, KillerConfig>(killerSpec, store, writer, hubStore, sessions, stats) {
+    fun onNewGame(difficulty: KillerDifficulty) = onNewGame(difficulty.id)
 }

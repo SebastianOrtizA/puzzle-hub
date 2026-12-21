@@ -21,10 +21,13 @@ data class SudokuBoardModel(
     val conflicts: Set<Int> = emptySet(),
     val selected: Int? = null,
     val hint: Set<Int> = emptySet(),
+    /** Cells whose top-left corner is taken by a label (a cage sum): their pencil marks start lower. */
+    val labelled: Set<Int> = emptySet(),
 )
 
 private const val SIDE = 9
 private const val BOX = 3
+private const val LABEL_ROOM = 0.22f
 
 /**
  * Draws a 9x9 board filling the scope. Givens are bold, entered digits regular (not colour alone),
@@ -37,7 +40,7 @@ fun DrawScope.drawSudokuBoard(model: SudokuBoardModel, colors: PuzzleColors, tex
         val topLeft = Offset(i % SIDE * cell, i / SIDE * cell)
         background(model, i, colors)?.let { drawRect(it, topLeft, Size(cell, cell)) }
         val value = model.values[i]
-        if (value != 0) digit(model, i, topLeft, cell, colors, text) else notes(model.notes[i], topLeft, cell, colors, text)
+        if (value != 0) digit(model, i, topLeft, cell, colors, text) else notes(model.notes[i], topLeft, cell, if (i in model.labelled) LABEL_ROOM else 0f, colors, text)
     }
     gridLines(cell, colors)
     model.selected?.let {
@@ -89,13 +92,14 @@ private fun DrawScope.digit(
     }
 }
 
-private fun DrawScope.notes(mask: Int, topLeft: Offset, cell: Float, colors: PuzzleColors, text: TextMeasurer) {
+private fun DrawScope.notes(mask: Int, topLeft: Offset, cell: Float, room: Float, colors: PuzzleColors, text: TextMeasurer) {
     if (mask == 0) return
     val slot = cell / BOX
-    val style = TextStyle(fontFamily = PuzzleFontFamily, color = colors.onSurfaceVariant, fontSize = (slot * 0.8f).toSp())
+    val slotHeight = cell * (1f - room) / BOX
+    val style = TextStyle(fontFamily = PuzzleFontFamily, color = colors.onSurfaceVariant, fontSize = (minOf(slot, slotHeight) * 0.8f).toSp())
     for (d in 1..SIDE) {
         if (mask and (1 shl (d - 1)) == 0) continue
-        centred(text, d, style, topLeft + Offset(((d - 1) % BOX + 0.5f) * slot, ((d - 1) / BOX + 0.5f) * slot))
+        centred(text, d, style, topLeft + Offset(((d - 1) % BOX + 0.5f) * slot, cell * room + ((d - 1) / BOX + 0.5f) * slotHeight))
     }
 }
 

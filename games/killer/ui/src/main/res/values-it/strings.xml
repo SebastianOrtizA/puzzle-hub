@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="killer_name">Killer Sudoku</string>
+    <string name="killer_easy">Facile</string>
+    <string name="killer_medium">Medio</string>
+    <string name="killer_hard">Difficile</string>
+    <string name="killer_notes">Note</string>
+    <string name="killer_erase">Cancella</string>
+    <string name="killer_solved_message">Risolto!</string>
+    <string name="killer_a11y_summary">Griglia Killer Sudoku, %1$d caselle su %2$d riempite, %3$d in conflitto</string>
+    <string name="killer_a11y_solved">Griglia Killer Sudoku, risolta</string>
+    <string name="killer_a11y_cell_given">Riga %1$d, colonna %2$d, %3$d, dato</string>
+    <string name="killer_a11y_cell_filled">Riga %1$d, colonna %2$d, %3$d, somma della gabbia %4$d</string>
+    <string name="killer_a11y_cell_conflict">Riga %1$d, colonna %2$d, %3$d, somma della gabbia %4$d, conflitto</string>
+    <string name="killer_a11y_cell_empty">Riga %1$d, colonna %2$d, vuota, somma della gabbia %3$d</string>
+    <string name="killer_a11y_cell_notes">Riga %1$d, colonna %2$d, somma della gabbia %3$d, note %4$s</string>
+    <string name="killer_a11y_hinted">Evidenziata dall’aiuto</string>
+    <string name="killer_a11y_hint_target">Aiuto: questa è la casella obiettivo</string>
+    <string name="killer_hint_wrong">Questa cifra è sbagliata.</string>
+    <string name="killer_hint_single">In questa casella sta una sola cifra: guarda riga, colonna, riquadro e gabbia.</string>
+    <string name="killer_hint_next">Questa gabbia è un buon punto da cui partire: quali cifre possono dare la sua somma?</string>
+    <string name="killer_help_1">Riempi la griglia in modo che ogni riga, colonna e riquadro 3×3 contenga una volta le cifre da 1 a 9.</string>
+    <string name="killer_help_2">I contorni tratteggiati sono gabbie. Il numero piccolo è la somma delle cifre della gabbia, e una cifra non si ripete in una gabbia.</string>
+    <string name="killer_help_3">Una gabbia di una sola casella è già riempita.</string>
+    <string name="killer_help_4">Seleziona una casella, poi tocca una cifra. Attiva Note per segnare le cifre possibili di una casella.</string>
+    <string name="killer_help_5">L’aiuto mostra dove guardare, poi gioca la mossa. Tieni premuta una cifra per bloccarla, poi tocca le caselle per riempirle.</string>
+    <string name="killer_help_diagram">Una gabbia di due caselle con somma 3. Le uniche cifre possibili sono 1 e 2.</string>
+    <string name="killer_a11y_digit">%1$d, ne restano %2$d</string>
+    <string name="killer_a11y_digit_locked">%1$d, bloccata, ne restano %2$d</string>
+    <string name="killer_lock_digit">Blocca cifra</string>
+    <string name="killer_tip_1">Impara le somme brevi: due caselle con somma 3 sono 1 e 2, con somma 17 sono 8 e 9.</string>
+    <string name="killer_tip_2">Somma le gabbie che riempiono un’intera riga, colonna o riquadro: il totale è 45.</string>
+    <string name="killer_tip_3">Se una gabbia ammette pochi gruppi di cifre, usa le note: segna solo le cifre che possono raggiungere la somma.</string>
+    <string name="killer_tip_4">Una cifra non si ripete in una gabbia: tre caselle con somma 6 sono esattamente 1, 2 e 3.</string>
+    <string name="killer_tip_5">Una gabbia che supera la somma o non la raggiunge è segnata come conflitto: annulla fino a prima dell’errore.</string>
+</resources>

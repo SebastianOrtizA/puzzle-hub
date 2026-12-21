@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="killer_name">Killer Sudoku</string>
+    <string name="killer_easy">Facile</string>
+    <string name="killer_medium">Moyen</string>
+    <string name="killer_hard">Difficile</string>
+    <string name="killer_notes">Notes</string>
+    <string name="killer_erase">Effacer</string>
+    <string name="killer_solved_message">Résolu !</string>
+    <string name="killer_a11y_summary">Grille Killer Sudoku, %1$d cases sur %2$d remplies, %3$d en conflit</string>
+    <string name="killer_a11y_solved">Grille Killer Sudoku, résolue</string>
+    <string name="killer_a11y_cell_given">Ligne %1$d, colonne %2$d, %3$d, donné</string>
+    <string name="killer_a11y_cell_filled">Ligne %1$d, colonne %2$d, %3$d, somme de la cage %4$d</string>
+    <string name="killer_a11y_cell_conflict">Ligne %1$d, colonne %2$d, %3$d, somme de la cage %4$d, conflit</string>
+    <string name="killer_a11y_cell_empty">Ligne %1$d, colonne %2$d, vide, somme de la cage %3$d</string>
+    <string name="killer_a11y_cell_notes">Ligne %1$d, colonne %2$d, somme de la cage %3$d, notes %4$s</string>
+    <string name="killer_a11y_hinted">Signalée par l’indice</string>
+    <string name="killer_a11y_hint_target">Indice : voici la case cible</string>
+    <string name="killer_hint_wrong">Ce chiffre est faux.</string>
+    <string name="killer_hint_single">Un seul chiffre convient à cette case : regardez sa ligne, sa colonne, son bloc et sa cage.</string>
+    <string name="killer_hint_next">Cette cage est un bon endroit pour chercher : quels chiffres peuvent donner sa somme ?</string>
+    <string name="killer_help_1">Remplissez la grille pour que chaque ligne, colonne et bloc de 3×3 contienne une fois les chiffres de 1 à 9.</string>
+    <string name="killer_help_2">Les contours en pointillés sont des cages. Le petit nombre est la somme des chiffres de la cage, et un chiffre ne se répète pas dans une cage.</string>
+    <string name="killer_help_3">Une cage d’une seule case est déjà remplie.</string>
+    <string name="killer_help_4">Sélectionnez une case, puis touchez un chiffre. Activez Notes pour noter les chiffres possibles d’une case.</string>
+    <string name="killer_help_5">L’indice montre où regarder, puis joue le coup. Maintenez un chiffre pour le verrouiller, puis touchez des cases pour les remplir.</string>
+    <string name="killer_help_diagram">Une cage de deux cases de somme 3. Les seuls chiffres possibles sont 1 et 2.</string>
+    <string name="killer_a11y_digit">%1$d, %2$d restants</string>
+    <string name="killer_a11y_digit_locked">%1$d, verrouillé, %2$d restants</string>
+    <string name="killer_lock_digit">Verrouiller le chiffre</string>
+    <string name="killer_tip_1">Apprenez les petites sommes : deux cases de somme 3 sont 1 et 2, et de somme 17 sont 8 et 9.</string>
+    <string name="killer_tip_2">Additionnez les cages qui remplissent toute une ligne, colonne ou un bloc : le total est 45.</string>
+    <string name="killer_tip_3">Si une cage n’admet que peu d’ensembles de chiffres, utilisez les notes : ne marquez que les chiffres qui peuvent atteindre la somme.</string>
+    <string name="killer_tip_4">Un chiffre ne se répète pas dans une cage : trois cases de somme 6 sont exactement 1, 2 et 3.</string>
+    <string name="killer_tip_5">Une cage qui dépasse sa somme ou ne l’atteint pas est marquée en conflit : annulez jusqu’avant l’erreur.</string>
+</resources>
