@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -16,7 +18,7 @@ android {
         minSdk = 26
         targetSdk = 36
         versionCode = 1
-        versionName = "0.1.0"
+        versionName = "0.9.0"
     }
 
     flavorDimensions += "distribution"
@@ -25,8 +27,29 @@ android {
         create("play") { dimension = "distribution" }   // Play AAB: adds billing via :tipjar:play (later)
     }
 
+    // Upload key: from git-ignored keystore.properties (storeFile, storePassword, keyAlias, keyPassword) or TINTA_KEYSTORE,
+    // TINTA_KEYSTORE_PASSWORD, TINTA_KEY_ALIAS, TINTA_KEY_PASSWORD. Without either, release builds stay unsigned (CI, F-Droid).
+    val keystoreProps = Properties().apply {
+        rootProject.file("keystore.properties").takeIf { it.exists() }?.inputStream()?.use { load(it) }
+    }
+
+    fun signingValue(prop: String, env: String): String? = keystoreProps.getProperty(prop) ?: System.getenv(env)
+
+    val uploadStore = signingValue("storeFile", "TINTA_KEYSTORE")
+    signingConfigs {
+        if (uploadStore != null) {
+            create("release") {
+                storeFile = file(uploadStore)
+                storePassword = signingValue("storePassword", "TINTA_KEYSTORE_PASSWORD")
+                keyAlias = signingValue("keyAlias", "TINTA_KEY_ALIAS")
+                keyPassword = signingValue("keyPassword", "TINTA_KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
+            signingConfigs.findByName("release")?.let { signingConfig = it }
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
