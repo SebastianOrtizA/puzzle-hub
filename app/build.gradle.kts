@@ -17,8 +17,9 @@ android {
         applicationId = "com.sebastianortiz.puzzlehub" // permanent once on Play; brand-free on purpose (see docs/brand/name-and-icon.md)
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.9.0"
+        // CI release workflow sets these (commit count, tag); local builds fall back to the defaults.
+        versionCode = System.getenv("TINTA_VERSION_CODE")?.toIntOrNull() ?: 1
+        versionName = System.getenv("TINTA_VERSION_NAME") ?: "0.9.0"
     }
 
     flavorDimensions += "distribution"

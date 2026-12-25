@@ -34,3 +34,24 @@ Notes if a reviewer asks:
 | Health features | None |
 | Data deletion URL | Not required (no accounts) |
 | Advertising ID | Not used. Declare "No" (the app does not use the `AD_ID` permission) |
+
+## Automatic upload to the closed test
+
+`.github/workflows/release.yml`: push a tag `vX.Y.Z` from a commit on `main` and it builds the signed AAB and uploads it to the Play track `alpha`
+(Closed testing, default track). `versionCode` = number of commits on `main` (always increases); `versionName` = the tag without `v`.
+Release notes come from `distribution/whatsnew/whatsnew-<locale>` (max 500 characters each): **edit them before each tag**.
+
+```
+git tag v0.9.1 && git push origin v0.9.1
+```
+
+One-time setup (GitHub: Settings > Secrets and variables > Actions, and Settings > Environments > `play-release`, add yourself as required reviewer):
+
+| Secret | Value |
+| --- | --- |
+| `TINTA_KEYSTORE_BASE64` | `[Convert]::ToBase64String([IO.File]::ReadAllBytes("D:\Projects\Keystore\tinta-upload.jks"))` |
+| `TINTA_KEYSTORE_PASSWORD`, `TINTA_KEY_PASSWORD` | the upload key passwords |
+| `TINTA_KEY_ALIAS` | `tinta-upload` |
+| `PLAY_SERVICE_ACCOUNT_JSON` | full JSON of a Google Cloud service account that has release permission in Play Console (Users and permissions) |
+
+Local signed build is unchanged: `keystore.properties` + `.\gradlew.bat :app:bundlePlayRelease`.
