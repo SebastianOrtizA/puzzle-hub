@@ -44,7 +44,7 @@ jobs:
 
       - name: Version
         run: |
-          [ "$GITHUB_REF_TYPE" = tag ] && echo "TINTA_VERSION_NAME=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
+          if [ "$GITHUB_REF_TYPE" = tag ]; then echo "TINTA_VERSION_NAME=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"; fi
           echo "TINTA_VERSION_CODE=$(git rev-list --count HEAD)" >> "$GITHUB_ENV"
 
       - name: Unit tests
@@ -64,7 +64,7 @@ jobs:
 
       - name: Guard - bundle has no network permission
         run: |
-          grep -q INTERNET app/build/intermediates/merged_manifest/playRelease/processPlayReleaseMainManifest/AndroidManifest.xml && { echo "INTERNET found"; exit 1; } || true
+          if grep -q INTERNET app/build/intermediates/merged_manifest/playRelease/processPlayReleaseMainManifest/AndroidManifest.xml; then echo "INTERNET found"; exit 1; fi
 
       - uses: r0adkll/upload-google-play@v1
         with:
