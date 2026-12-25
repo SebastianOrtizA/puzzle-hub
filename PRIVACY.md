@@ -2,7 +2,7 @@
 
 *Effective 20 December 2026. [Español abajo](#política-de-privacidad-de-tinta).*
 
-Tinta is a collection of offline logic games (Sudoku, Mines, Merge, Switches). It has no accounts, no ads, no analytics,
+Tinta is a collection of offline logic and card games. It has no accounts, no ads, no analytics,
 no crash reporting and no tracking. The app does not have the internet permission, so it cannot send anything off your
 device.
 
@@ -46,7 +46,7 @@ https://github.com/SebastianOrtizA/puzzle-hub/issues.
 
 *En vigor desde el 20 de diciembre de 2026. [English above](#tinta-privacy-policy).*
 
-Tinta es una colección de juegos de lógica sin conexión (Sudoku, Minas, Merge, Switches). No tiene cuentas, anuncios,
+Tinta es una colección de juegos de lógica y de cartas sin conexión. No tiene cuentas, anuncios,
 analíticas, informes de fallos ni rastreo. La app no tiene el permiso de internet, así que no puede enviar nada fuera de
 tu dispositivo.
 
